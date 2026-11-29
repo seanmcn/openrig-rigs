@@ -106,6 +106,32 @@ runtime keeps its role's other profile, so the two still run different models (`
 `code-reviewer-codex` suggest different ones), and the clerk records why the pair shared a runtime. When both plans are
 out, the team waits.
 
+## Security advisories and content filters
+
+A runtime's provider may screen a conversation for cybersecurity risk. Codex ends a flagged turn with "This content was
+flagged for possible cybersecurity risk" (on screen, "This content can't be shown"), and the flag stays with the
+conversation: every turn re-sends it, so each later turn fails within seconds, whatever it asks.
+
+- **Advisory fixes are checked by version, never by write-up.** A slice that clears a security advisory or CVE is
+  proven by the advisory's ID and fixed version range, which the spec or the package manager's audit
+  (`pnpm audit --json`, `npm audit --json`) gives: check that the lockfile resolves each package at or above the fixed
+  version, and record the audit before and after as proof. No seat fetches, opens, quotes or asks a subagent to read an
+  advisory's description, a CVE entry, a changelog that describes the vulnerability, or a proof-of-concept, and the
+  lead writes none of them into a spec. Reproducing the vulnerability is never part of a slice's proof.
+- **A flagged seat starts fresh.** A row to it can't help: its turn fails before it reads the row, and it can't say
+  so itself. It shows up as a stalled row instead, which the stuck sweep reports to the lead: when a finding names a
+  seat, look at its screen first (`tmux capture-pane -p -t <seat> | tail -20`). Once a seat's turn ends on the
+  notice, the lead or the clerk, whichever sees it first, relaunches it, without waiting for the slice to finish:
+
+  ```sh
+  rig seat launch <seat> --fresh --stop --reason "content filter flagged its conversation"
+  ```
+
+  It keeps its address and its open rows, and picks the slice up from the record. Add a line to the slice progress
+  saying whose review or check was filtered and restarted, so the pull request's record explains the gap. If the
+  fresh seat is flagged again on the same slice, the clerk moves that seat's part of the slice to a seat of the same
+  role on the other runtime, as a one-runtime pair when it is a reviewer, and tells the lead.
+
 ## Taken issues
 
 An issue with an assignee is taken: someone is working on it outside this team, such as the person fixing it on their
