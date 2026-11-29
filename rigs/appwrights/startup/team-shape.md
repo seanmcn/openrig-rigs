@@ -5,17 +5,20 @@ Seats are found by role, never by a name you remember: the team may have grown s
 
 | Role | Profiles | Pod | Seats in the default team | Can grow | Also does |
 | --- | --- | --- | --- | --- | --- |
-| Lead | `lead-claude`, `lead-codex` | `orch` | `lead` | No | the planner's job: triage, charting, cutting slices and writing their specs |
-| Clerk | `clerk-claude`, `clerk-codex` | `orch` | `clerk` | No | the lead's watchdog |
-| Builder | `builder-claude`, `builder-codex` | `dev` | `builder-1` | Yes | every kind of slice: API, database, policy and the app |
-| QA | `qa-claude`, `qa-codex` | `quality` | `qa-1` | Yes, with the builders | web and iOS proof |
+| Lead | `lead-claude`, `lead-codex` | `orch` | `lead` | No | the seat the person talks to |
+| Clerk | `clerk-claude`, `clerk-codex` | `orch` | `clerk` | No | the watchdog of the lead, the planner and the release manager |
+| Planner | `planner-claude`, `planner-codex` | `orch` | `planner` | No | keeps the slices ready ahead |
+| Builder | `builder-claude`, `builder-codex` | `dev` | `builder-1` | Yes | every kind of slice: API, database, policy and the app; opens its pull request as a draft |
+| QA | `qa-claude`, `qa-codex` | `quality` | `qa-1` | Yes, with the builders | web and iOS proof, and CI's run at each commit |
 | Code reviewer | `code-reviewer-claude`, `code-reviewer-codex` | `review` | `reviewer-1` on Claude Code, `reviewer-2` on Codex | Yes, keeping both runtimes | |
-| Judge | `judge-claude`, `judge-codex` | `review` | `judge` | No | the release manager's job: publishing and keeping each pull request mergeable |
+| Judge | `judge-claude`, `judge-codex` | `review` | `judge` | No | sends the builder one list from both reviews |
+| Release manager | `release-manager-claude`, `release-manager-codex` | `release` | `manager` | No | merges where the repository allows |
 
 Each role has one profile per runtime: the `-claude` one for a seat on Claude Code, the `-codex` one for a seat on
 Codex. Both carry the same guidance; they differ only in the model and effort they suggest. A seat keeps its role
 whichever runtime it runs on. The default team has one builder, one QA seat and one review pair. A rig grows the
-builders, QA seats and code reviewers its work needs; the lead, the clerk and the judge stay one seat each.
+builders, QA seats and code reviewers its work needs; the lead, the clerk, the planner, the judge and the release
+manager stay one seat each.
 
 ## Find a role's seats
 
@@ -55,9 +58,10 @@ runtime, and take the member, its edge and its `configurations.yaml` line out of
 ## Slices in flight
 
 The team hands on up to the team settings' "Slices in flight" at once. A slice counts from its build row until the
-judge's release row says it is published. The clerk hands on the next slice in the mission graph's ready set only while
-fewer than that many are in flight and a builder can take it (below), and holds the rest. With several builders, set it
-to about two for each builder.
+judge's release row, sent once it has judged the slice and handed it to the release manager. The clerk hands on the
+next slice in the mission graph's ready set only while fewer than that many are in flight and a builder can take it
+(below), and holds the rest. With several builders, set it to about two for each builder. The planner keeps the team
+settings' "Slices ready ahead" locked and ready beyond those, so a builder that frees up always has one to take.
 
 A seat may hold rows on more than one slice: a builder building one and answering findings on another that is in
 review, QA and the reviewers checking one while the next is built. **The earlier slice comes first:** a fix round on the
@@ -65,9 +69,9 @@ slice nearer publishing goes before new work on a later one, so each seat's work
 
 ## Which seats a slice holds
 
-The clerk is the only role that assigns seats, by the rules below, so it always knows which seat holds what. The lead
-decides what is built and when; the clerk decides which seats do it. Anything these rules don't settle goes to the
-lead.
+The clerk is the only role that assigns seats, by the rules below, so it always knows which seat holds what. The
+planner decides what is built and in what order, and the lead has the last word on it; the clerk decides which seats
+do it. Anything these rules don't settle goes to the lead.
 
 A seat's **open slices** are the slices it holds an open row on
 (`rig queue list --destination <seat> --state pending,in-progress,blocked`). Where several seats of a role could take
@@ -80,14 +84,14 @@ a slice, the clerk picks the one with the fewest open slices, and the lowest num
   slice until the judge has judged it, QA parking its row between commits.
 - **Review pair:** when QA first records PASS on the slice, the builder asks the clerk, which names two code reviewers
   on different runtimes, each the one with the fewest open slices on its runtime, and sends each a row for the slice.
-  They hold it, parked between commits, through every fix round, until the judge has judged the slice and published
-  it.
-- **After publishing:** a failing CI run or a conflict goes to the lead, which decides the fix or when to rebase and
-  sends it to the clerk. The clerk gives it to the slice's own builder and QA seat, and to its own review pair again
-  when the slice's own diff changes. Their slice progress and their memory of it are there; only when one of them has
-  been removed does the clerk name another, by the rules above.
-- **Judge:** every slice's judge is `judge`. It passes the hard or risky slices to the lead (below), and publishes the
-  rest.
+  They hold it, parked between commits, through every fix round, until the judge has judged the slice and handed it
+  to the release manager.
+- **After publishing:** a failing CI run or a conflict goes from the release manager to the lead, which decides the
+  fix or when to rebase and sends it to the clerk. The clerk gives it to the slice's own builder and QA seat, and to
+  its own review pair again when the slice's own diff changes. Their slice progress and their memory of it are there;
+  only when one of them has been removed does the clerk name another, by the rules above.
+- **Judge and release manager:** every slice's judge is `judge`, and its release manager `manager`. The judge passes
+  the hard or risky slices to the lead (below), and hands the rest to the release manager, which publishes them.
 
 Every row about a slice names its seats, as the clerk's handoff does: send a slice's rows to its own builder, QA seat
 and reviewers, never to another seat of the same role. A seat closes its row on a slice when the clerk tells it the
@@ -117,7 +121,7 @@ conversation: every turn re-sends it, so each later turn fails within seconds, w
   (`pnpm audit --json`, `npm audit --json`) gives: check that the lockfile resolves each package at or above the fixed
   version, and record the audit before and after as proof. No seat fetches, opens, quotes or asks a subagent to read an
   advisory's description, a CVE entry, a changelog that describes the vulnerability, or a proof-of-concept, and the
-  lead writes none of them into a spec. Reproducing the vulnerability is never part of a slice's proof.
+  planner writes none of them into a spec. Reproducing the vulnerability is never part of a slice's proof.
 - **A flagged seat starts fresh.** A row to it can't help: its turn fails before it reads the row, and it can't say
   so itself. It shows up as a stalled row instead, which the stuck sweep reports to the lead: when a finding names a
   seat, look at its screen first (`tmux capture-pane -p -t <seat> | tail -20`). Once a seat's turn ends on the
@@ -142,23 +146,37 @@ issue with:
 gh issue view <issue link> --json assignees --jq '[.assignees[].login] | join(", ")'
 ```
 
-Nothing printed means nobody has taken it. The only exception is a ticket the lead claimed for its own `wayfinder`
+Nothing printed means nobody has taken it. The only exception is a ticket the planner claimed for its own `wayfinder`
 map, which `wayfinder` assigns as it works: that one is the team's.
 
 A slice's `SPEC.md` lists the issues it answers under `issues:`. Since someone may take one at any time, they are
 checked:
 
-- by the lead, before it plans an issue;
+- by the planner, before it plans an issue;
 - by the clerk, before it hands a slice on, and at each time-limit check for every open build;
-- by the judge, before it first publishes a slice.
+- by the release manager, before it publishes a slice.
 
 A seat that finds one taken sends the lead a row naming the slice, the issue and who has it. The lead stops the slice,
-or re-cuts it without that issue, and tells the person.
+or has the planner re-cut it without that issue, and tells the person.
+
+## A slice's pull request
+
+Each slice has one pull request per repository its `SPEC.md` lists under `repos:`, from its first commit:
+
+- **Draft:** the builder opens it as a draft at the slice's first commit, with the `Closes` lines for its issues and a
+  line saying it is in progress. Every later commit is a push to it, so CI runs on each one, and QA's PASS includes
+  CI's run at the commit it checked.
+- **Published:** once the judge has judged the slice, the release manager writes its description from the record,
+  adds its risk labels and marks it ready. From then on, a fix or a rebase comes through the lead and the clerk.
+- **Merged:** by the release manager where the repository's `AGENTS.md` allows it, otherwise by the person. The
+  release manager then closes the slice.
+- **Stopped:** the release manager closes it with a one-line reason and deletes its branch. A paused slice's pull
+  request stays open as it is, with a comment saying it is paused.
 
 ## Slices the judge passes to the lead
 
-The judge publishes a routine slice itself. It passes a slice to the lead instead, with the proof and what it
-recommends, when any of these holds:
+The judge hands a routine slice to the release manager itself. It passes a slice to the lead instead, with the proof
+and what it recommends, when any of these holds:
 
 - a disagreement between the builder and a reviewer or QA is still not settled after one fix round;
 - QA records NOT-CLEAR on one of the slice's commits: it couldn't tell;
@@ -194,8 +212,9 @@ It keeps its address and gets its start steps again, but remembers nothing of th
 put whatever the next seat would need into the record: the slice progress, the spec or the proof. A seat never
 relaunches itself. While it still holds the next slice, it carries on in the same session.
 
-**The lead, the clerk and the judge are long-lived:** they hold work across slices. Each registers one reminder on its
-own session when it starts, unless `rig watchdog list` already shows it:
+**The lead, the clerk, the planner, the judge and the release manager are long-lived:** they hold work across slices.
+The clerk relaunches the lead, the planner or the release manager if its seat stays down. Each registers one reminder
+on its own session when it starts, unless `rig watchdog list` already shows it:
 
 ```sh
 rig watchdog register --policy context-usage-threshold --target-session <your session> --registered-by <your session> \
@@ -204,8 +223,9 @@ rig watchdog register --policy context-usage-threshold --target-session <your se
 ```
 
 When it fires, hand the seat to a fresh successor as OpenRig's `retiring-and-inheriting-a-seat` skill says, rather
-than waiting for compaction. The reminder covers one session, so the successor registers its own. The judge holds a
-parked row on each pull request it waits on, and those carry over to its successor.
+than waiting for compaction. The reminder covers one session, so the successor registers its own. The release manager
+holds a parked row on each pull request it waits on, and the planner one on each goal, and those carry over to a
+successor.
 
 ## Worktrees
 
@@ -225,8 +245,8 @@ Make one from the clone, at a fresh base: `git -C <clone> fetch origin`, then
 `git -C <clone> worktree add -b <branch> <path> origin/<base branch>`. A fresh worktree has no dependencies: install
 them the way the repository documents it (its install target, and its pinned tool versions) before its first check, or
 that check fails for a reason that isn't the change. QA and the reviewers remove their own with `git worktree remove`
-once their row closes. The judge removes a slice's worktree, and its local branch, once the slice is delivered
-("Close the slice" in its role file).
+once their row closes. The release manager removes a slice's worktree, and its local branch, once the slice is
+delivered or stopped ("Close the slice" in its role file).
 
 ## One machine, shared
 
@@ -235,9 +255,11 @@ The seats run on one machine, so a fixed port and the machine's capacity are sha
 - **Fixed ports.** Before you start a server on a fixed port, check nothing is listening on it
   (`lsof -iTCP:<port> -sTCP:LISTEN`). If something is, use another port where the repository lets you choose one;
   otherwise wait for it, as "Waits" says, and never stop another seat's process.
-- **Heavy suites.** Run a repository's full suite, and any suite that starts containers, one at a time across the rig.
-  If another seat's run is going (`docker ps`, or the process list), wait for it rather than starting yours beside it:
-  two at once make both time out, and the failure says nothing about the change.
+- **Heavy suites.** Run no more heavy suites at once, across the rig, than the team settings' "Heavy suites at once".
+  The rig's own files name which suites are heavy; where they name none, a repository's full suite and any suite that
+  starts containers are. Before you start one, count the runs going (`docker ps`, or the process list); at the limit,
+  wait for one to end rather than starting yours beside it: too many at once make them time out, and the failure says
+  nothing about the change. Anything else, such as unit tests or a single test file, runs whenever you need it.
 
 ## Proof in a workspace of the rig's own
 
@@ -260,8 +282,8 @@ the thing you wait for:
 
 Block on what the work itself waits for, not on whatever is busy now. A block on a row still takes a `--wake-after` as
 a backstop, in case its seat forgets to close it: within a slice (the builder's commit rows and rebase row, QA's and
-the reviewers' parked slice rows) it is 15m. Waits outside a slice keep their own times, such as the judge's CI and
-merge waits and the lead's 24h on a goal.
+the reviewers' parked slice rows) it is 15m. Waits outside a slice keep their own times, such as the release manager's
+CI and merge waits and the planner's 24h on a goal. QA's wait on CI at a commit is timed like the release manager's.
 
 When a wake fires, run `rig queue show <row> --full --json` first, then check, and block again or carry on. A row you
 hold while it still waits is blocked again before your turn ends: a claimed row left open trips the stuck sweep, which

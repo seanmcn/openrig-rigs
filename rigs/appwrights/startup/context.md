@@ -30,8 +30,8 @@ challenge" in your startup text, exactly as given. It tells OpenRig and the lead
 your `rig` commands fail in the sandbox, say so instead.
 
 Then the clerk takes the person's goal, usually delivered as a queue row from the kernel operator, and hands it to the
-lead, which cuts it into slices. Nobody asks for that goal again. With no goal, the team waits
-for one, and the lead looks for work only when the person asks it to. Everyone else waits for work. The lead and the
-clerk bring it as queue rows, and an idle seat is fine.
+planner, which cuts it into slices. Nobody asks for that goal again. With no goal, the team waits
+for one, and the lead looks for work only when the person asks it to. Everyone else waits for work. The planner, the
+clerk and the lead bring it as queue rows, and an idle seat is fine.
 
 Need expertise your team lacks? `rig roster find <topic>` lists who to ask and why.

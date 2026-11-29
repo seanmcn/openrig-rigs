@@ -8,10 +8,12 @@ recommended: recommended
 seats:
   orch.lead: { runtimes: { claude-code: lead-claude, codex: lead-codex } }
   orch.clerk: { runtimes: { claude-code: clerk-claude, codex: clerk-codex } }
+  orch.planner: { runtimes: { claude-code: planner-claude, codex: planner-codex } }
   dev.builder-1: { runtimes: { claude-code: builder-claude, codex: builder-codex } }
   quality.qa-1: { runtimes: { codex: qa-codex, claude-code: qa-claude } }
   review.reviewer-1: { runtimes: { claude-code: code-reviewer-claude, codex: code-reviewer-codex } }
   review.reviewer-2: { runtimes: { codex: code-reviewer-codex, claude-code: code-reviewer-claude } }
   review.judge: { runtimes: { codex: judge-codex, claude-code: judge-claude } }
+  release.manager: { runtimes: { codex: release-manager-codex, claude-code: release-manager-claude } }
 presets:
-  recommended: { orch.lead: claude-code, orch.clerk: claude-code, dev.builder-1: claude-code, quality.qa-1: codex, review.reviewer-1: claude-code, review.reviewer-2: codex, review.judge: codex }
+  recommended: { orch.lead: claude-code, orch.clerk: claude-code, orch.planner: claude-code, dev.builder-1: claude-code, quality.qa-1: codex, review.reviewer-1: claude-code, review.reviewer-2: codex, review.judge: codex, release.manager: codex }

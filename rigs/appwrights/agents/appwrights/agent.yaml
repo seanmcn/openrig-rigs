@@ -1,10 +1,10 @@
 name: appwrights
-version: "0.3.1"
+version: "0.4.0"
 description: >
   A seat on the appwrights rig, which works in a clone of a repository, or in a folder that
   holds several clones. The rig member's profile picks the role and the runtime: each of lead,
-  clerk, builder, qa, code-reviewer and judge has a profile for Claude Code and one for Codex,
-  such as lead-claude and lead-codex.
+  clerk, planner, builder, qa, code-reviewer, judge and release-manager has a profile for
+  Claude Code and one for Codex, such as lead-claude and lead-codex.
 
 # Claude Code and Codex seats select OpenRig's own openrig-core plugin from the daemon's
 # OpenRig home, so they get the OpenRig skills that match the person's installed OpenRig.
@@ -75,13 +75,13 @@ resources:
 # profile for the runtime it runs on, and a rig may override any seat's model.
 profiles:
   lead-claude:
-    summary: "Cuts the person's goal into missions and slices, locks their specs and decides the hard or risky slices the judge passes it."
+    summary: "The seat the person talks to. Decides the hard or risky slices the judge passes it, what the clerk's rules don't cover, fixes and rebases on published slices, and what is stopped or paused."
     preferences:
       runtime: claude-code
       model: claude-opus-5-5
       effort: high
     uses:
-      skills: [using-the-tui-together, page-proof, ponytail, retro, triage, wayfinder, to-spec, expo-overview, grilling, domain-modeling, research, writing-for-agents, humanizer, diagram-design]
+      skills: [using-the-tui-together, page-proof, ponytail, retro, expo-overview, grilling, domain-modeling, research, writing-for-agents, humanizer, diagram-design]
       plugins: [openrig-core]
       runtime_resources: [claude-activity-hooks]
     startup:
@@ -92,13 +92,13 @@ profiles:
       actions: []
 
   lead-codex:
-    summary: "Cuts the person's goal into missions and slices, locks their specs and decides the hard or risky slices the judge passes it."
+    summary: "The seat the person talks to. Decides the hard or risky slices the judge passes it, what the clerk's rules don't cover, fixes and rebases on published slices, and what is stopped or paused."
     preferences:
       runtime: codex
       model: gpt-6-astra
       effort: high
     uses:
-      skills: [using-the-tui-together, page-proof, ponytail, retro, triage, wayfinder, to-spec, expo-overview, grilling, domain-modeling, research, writing-for-agents, humanizer, diagram-design]
+      skills: [using-the-tui-together, page-proof, ponytail, retro, expo-overview, grilling, domain-modeling, research, writing-for-agents, humanizer, diagram-design]
       plugins: [openrig-core]
       runtime_resources: [claude-activity-hooks]
     startup:
@@ -108,8 +108,42 @@ profiles:
           required: true
       actions: []
 
+  planner-claude:
+    summary: "Cuts the person's goals into missions and slices, writes and locks each slice's spec, hands them to the clerk and keeps the next slices ready."
+    preferences:
+      runtime: claude-code
+      model: claude-opus-5-5
+      effort: high
+    uses:
+      skills: [using-the-tui-together, page-proof, ponytail, triage, wayfinder, to-spec, expo-overview, grilling, domain-modeling, research]
+      plugins: [openrig-core]
+      runtime_resources: [claude-activity-hooks]
+    startup:
+      files:
+        - path: guidance/planner.md
+          delivery_hint: send_text
+          required: true
+      actions: []
+
+  planner-codex:
+    summary: "Cuts the person's goals into missions and slices, writes and locks each slice's spec, hands them to the clerk and keeps the next slices ready."
+    preferences:
+      runtime: codex
+      model: gpt-6-astra
+      effort: high
+    uses:
+      skills: [using-the-tui-together, page-proof, ponytail, triage, wayfinder, to-spec, expo-overview, grilling, domain-modeling, research]
+      plugins: [openrig-core]
+      runtime_resources: [claude-activity-hooks]
+    startup:
+      files:
+        - path: guidance/planner.md
+          delivery_hint: send_text
+          required: true
+      actions: []
+
   clerk-claude:
-    summary: "Does the lead's routine coordination by fixed rules, and watches the lead. Takes the person's goals, assigns each locked slice its seats, relaunches freed seats, keeps the roster, checks the slice time limit, records deliveries and relaunches a lead that stays down."
+    summary: "Does the team's routine coordination by fixed rules. Takes the person's goals to the planner, assigns each locked slice its seats, relaunches freed seats, tells the planner when too few slices are ready, keeps the roster, checks the slice time limit, records deliveries and relaunches the lead, the planner or the release manager when its seat stays down."
     preferences:
       runtime: claude-code
       model: claude-haiku-5-5
@@ -126,7 +160,7 @@ profiles:
       actions: []
 
   clerk-codex:
-    summary: "Does the lead's routine coordination by fixed rules, and watches the lead. Takes the person's goals, assigns each locked slice its seats, relaunches freed seats, keeps the roster, checks the slice time limit, records deliveries and relaunches a lead that stays down."
+    summary: "Does the team's routine coordination by fixed rules. Takes the person's goals to the planner, assigns each locked slice its seats, relaunches freed seats, tells the planner when too few slices are ready, keeps the roster, checks the slice time limit, records deliveries and relaunches the lead, the planner or the release manager when its seat stays down."
     preferences:
       runtime: codex
       model: gpt-6-luna
@@ -143,7 +177,7 @@ profiles:
       actions: []
 
   builder-claude:
-    summary: "Builds each slice end to end in its own worktree, across the API, the database, the policy and the Expo app, and shows that it works."
+    summary: "Builds each slice end to end in its own worktree, across the API, the database, the policy and the Expo app, opens its pull request as a draft at the first commit, and shows that it works."
     preferences:
       runtime: claude-code
       model: claude-sonnet-5-5
@@ -160,7 +194,7 @@ profiles:
       actions: []
 
   builder-codex:
-    summary: "Builds each slice end to end in its own worktree, across the API, the database, the policy and the Expo app, and shows that it works."
+    summary: "Builds each slice end to end in its own worktree, across the API, the database, the policy and the Expo app, opens its pull request as a draft at the first commit, and shows that it works."
     preferences:
       runtime: codex
       model: gpt-6.1-sol
@@ -177,7 +211,7 @@ profiles:
       actions: []
 
   qa-claude:
-    summary: "Proves each commit's user-visible effect before review: the tests, the web export at phone width, the API and database tests, and iOS on Expo's simulators when the slice's Platforms line asks for it."
+    summary: "Proves each commit's user-visible effect before review: its proof contract, the tests for what changed, the web export at phone width, CI's run on its pull request, and iOS on Expo's simulators when the slice's Platforms line asks for it."
     preferences:
       runtime: claude-code
       model: claude-sonnet-5-5
@@ -194,7 +228,7 @@ profiles:
       actions: []
 
   qa-codex:
-    summary: "Proves each commit's user-visible effect before review: the tests, the web export at phone width, the API and database tests, and iOS on Expo's simulators when the slice's Platforms line asks for it."
+    summary: "Proves each commit's user-visible effect before review: its proof contract, the tests for what changed, the web export at phone width, CI's run on its pull request, and iOS on Expo's simulators when the slice's Platforms line asks for it."
     preferences:
       runtime: codex
       model: gpt-6.1-sol
@@ -211,7 +245,7 @@ profiles:
       actions: []
 
   code-reviewer-claude:
-    summary: "Reviews a slice's commits, one of a pair on different runtimes, and sends its verdict to the judge."
+    summary: "Reviews a slice's commits, one of a pair on different runtimes, and sends its verdict and findings to the judge."
     preferences:
       runtime: claude-code
       model: claude-opus-5-5
@@ -228,7 +262,7 @@ profiles:
       actions: []
 
   code-reviewer-codex:
-    summary: "Reviews a slice's commits, one of a pair on different runtimes, and sends its verdict to the judge."
+    summary: "Reviews a slice's commits, one of a pair on different runtimes, and sends its verdict and findings to the judge."
     preferences:
       runtime: codex
       model: gpt-6.1-sol
@@ -245,13 +279,13 @@ profiles:
       actions: []
 
   judge-claude:
-    summary: "Judges each slice's proof against its locked spec, passes the hard or risky ones to the lead, publishes the rest and keeps each pull request mergeable."
+    summary: "Collects both reviews into one list of what must change for the builder, judges each slice's proof against its locked spec, passes the hard or risky ones to the lead and hands the rest to the release manager."
     preferences:
       runtime: claude-code
       model: claude-sonnet-5-5
       effort: medium
     uses:
-      skills: [using-the-tui-together, page-proof, ponytail, pr, humanizer]
+      skills: [using-the-tui-together, page-proof, ponytail]
       plugins: [openrig-core]
       runtime_resources: [claude-activity-hooks]
     startup:
@@ -262,7 +296,41 @@ profiles:
       actions: []
 
   judge-codex:
-    summary: "Judges each slice's proof against its locked spec, passes the hard or risky ones to the lead, publishes the rest and keeps each pull request mergeable."
+    summary: "Collects both reviews into one list of what must change for the builder, judges each slice's proof against its locked spec, passes the hard or risky ones to the lead and hands the rest to the release manager."
+    preferences:
+      runtime: codex
+      model: gpt-6.1-sol
+      effort: medium
+    uses:
+      skills: [using-the-tui-together, page-proof, ponytail]
+      plugins: [openrig-core]
+      runtime_resources: [claude-activity-hooks]
+    startup:
+      files:
+        - path: guidance/judge.md
+          delivery_hint: send_text
+          required: true
+      actions: []
+
+  release-manager-claude:
+    summary: "Publishes each judged slice: writes its pull request's description from the record, adds its risk labels and marks it ready, watches CI, keeps it true and mergeable, and merges it where the repository allows."
+    preferences:
+      runtime: claude-code
+      model: claude-sonnet-5-5
+      effort: medium
+    uses:
+      skills: [using-the-tui-together, page-proof, ponytail, pr, humanizer]
+      plugins: [openrig-core]
+      runtime_resources: [claude-activity-hooks]
+    startup:
+      files:
+        - path: guidance/release-manager.md
+          delivery_hint: send_text
+          required: true
+      actions: []
+
+  release-manager-codex:
+    summary: "Publishes each judged slice: writes its pull request's description from the record, adds its risk labels and marks it ready, watches CI, keeps it true and mergeable, and merges it where the repository allows."
     preferences:
       runtime: codex
       model: gpt-6.1-sol
@@ -273,7 +341,7 @@ profiles:
       runtime_resources: [claude-activity-hooks]
     startup:
       files:
-        - path: guidance/judge.md
+        - path: guidance/release-manager.md
           delivery_hint: send_text
           required: true
       actions: []
