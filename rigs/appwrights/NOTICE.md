@@ -15,7 +15,7 @@ licence is in `LICENSE`. Shipwrights' `NOTICE.md` lists what it changed from Wor
 | `startup/context.md` | `startup/context.md` | The clerk hands the person's goal to the lead, which cuts it. |
 | `startup/team-shape.md` | `startup/team-shape.md` | Seven fixed seats; slices in flight; the earlier slice comes first; the fixed review pair; what a pair does while a runtime's plan is out; the judge publishes. |
 | `startup/lead-first-move.md` | `startup/lead-first-move.md` | The lead sorts and cuts each goal itself. |
-| `startup/slice-spec.md` | `startup/slice-spec.md` | No slice kind; the proof contract opens with a **Platforms** line (`web`, or `web + iOS` with a reason) and names its seed. |
+| `startup/slice-spec.md` | `startup/slice-spec.md` | No slice kind; the proof contract opens with a **Platforms** line (`web`, or `web + iOS` with a reason) and names its seed. Signed-in screens are proven on the web when the repository's QA can sign in there. |
 | `startup/review-pair-*.md` | `startup/review-pair-*.md` | The pair is `reviewer-claude` and `reviewer-codex`; the judge reports both reviews in the pull request. |
 | `agents/appwrights/agent.yaml` | `agents/shipwrights/agent.yaml` | Roles `lead`, `clerk`, `builder`, `qa`, `code-reviewer` and `judge`, one profile per runtime each; version 0.1.0. |
 | `agents/appwrights/guidance/lead.md` | `lead.md` and `planner.md` | The lead does the planner's job: triage, `wayfinder`, cutting slices and writing specs with `to-spec`, reading through a subagent. |
