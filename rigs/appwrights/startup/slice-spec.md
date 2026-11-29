@@ -45,7 +45,9 @@ The body covers:
   - **Platforms:** `Platforms: web`, or `Platforms: web + iOS (<one-line reason>)`. iOS is for a change a user would
     see differently on iOS than on the web: native UI or a native module, gestures, navigation transitions, keyboard
     and safe areas, push or deep links, or a platform-specific code path. Everything else is proven on the web export
-    at phone width. QA follows this line, and the judge checks the proof covers it.
+    at phone width, signed-in screens included when the repository's QA can sign in on the web; the sign-in itself
+    needs iOS only for its native parts, such as the session kept across app restarts or the system-browser sign-in.
+    QA follows this line, and the judge checks the proof covers it.
   - **Seed:** when QA needs data to show the change, the item names the seed it uses, from the repository's fixture
     builder, so QA doesn't invent one.
 
