@@ -13,9 +13,10 @@ default here, or ship your own copy of this file in its place.
 | One-runtime review pairs while a runtime is out | on | clerk |
 | Risky slices | `risky: true` in the spec | lead, judge |
 
-- **Slices in flight.** How many slices may be handed on at once. With the default, one slice is
-  being built while another is in QA, review or judging; the clerk holds the rest in the queue
-  until one is published. A slice is in flight from its build row until the judge publishes it.
+- **Slices in flight.** How many slices may be handed on at once. With the default and one
+  builder, one slice is being built while another is in QA, review or judging; the clerk holds
+  the rest in the queue until one is published. A slice is in flight from its build row until
+  the judge publishes it. A team grown to several builders sets about two for each builder.
 - **Disagreement rounds before the person is asked.** How many fix rounds a disagreement
   between the builder and a reviewer or QA may go before the lead takes it to the person,
   with both sides' case. The judge settles the first round, and passes a disagreement

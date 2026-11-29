@@ -3,11 +3,12 @@ name: appwrights
 summary: >
   An app team built on OpenRig's Workshop, for one person's React Native and Expo app: a lead
   who cuts your goal into missions and slices and decides the hard calls, a clerk that takes
-  your goals, assigns seats and watches the lead, one full-stack builder, a QA seat that proves
+  your goals, assigns seats and watches the lead, a full-stack builder, a QA seat that proves
   each change on the web and, when a slice says so, on iOS, two code reviewers on different
   runtimes who review each slice as a pair, and a judge that judges each slice's proof, passes
-  the hard or risky ones to the lead and publishes the rest. One stream of work, with up to two
-  slices in flight. Launch it with --cwd in a clone of your repository, or in a folder that
+  the hard or risky ones to the lead and publishes the rest. The builders, QA seats and code
+  reviewers can grow, so several slices are built at once; the default team has one of each,
+  with up to two slices in flight. Launch it with --cwd in a clone of your repository, or in a folder that
   holds several clones.
 
 culture_file: CULTURE.md
@@ -47,8 +48,9 @@ managed_blocks:
 permission_policy: builtin:yolo
 non_interruptive: true
 
-# Pods group seats by role. This team doesn't grow: each role has one seat, and the code
-# reviewers one on each runtime.
+# Pods group seats by role. The builders, QA seats and code reviewers can grow: a grown seat takes
+# the next number in its pod, as startup/team-shape.md ("Add a seat") says. The lead, the clerk
+# and the judge stay one seat each.
 pods:
   - id: orch
     label: Orchestration
@@ -88,7 +90,7 @@ pods:
     label: Development
     summary: Builds each slice in its own worktree, across the API, the database, the policy and the app.
     members:
-      - id: builder
+      - id: builder-1
         agent_ref: "local:agents/appwrights"
         profile: builder-claude
         runtime: claude-code
@@ -104,7 +106,7 @@ pods:
     label: Quality
     summary: Proves each commit's user-visible effect, on the web and on iOS when the slice says so, before the reviewers see it.
     members:
-      - id: qa
+      - id: qa-1
         agent_ref: "local:agents/appwrights"
         profile: qa-codex
         runtime: codex
@@ -117,7 +119,7 @@ pods:
     label: Review
     summary: Two reviewers on different runtimes check each slice's commit independently; the judge compares their findings, judges each slice's proof and publishes it.
     members:
-      - id: reviewer-claude
+      - id: reviewer-1
         agent_ref: "local:agents/appwrights"
         profile: code-reviewer-claude
         runtime: claude-code
@@ -127,7 +129,7 @@ pods:
             - path: startup/review-pair-reviewer.md
               delivery_hint: send_text
               required: true
-      - id: reviewer-codex
+      - id: reviewer-2
         agent_ref: "local:agents/appwrights"
         profile: code-reviewer-codex
         runtime: codex
@@ -160,16 +162,16 @@ pods:
 edges:
   - kind: delegates_to
     from: orch.lead
-    to: dev.builder
+    to: dev.builder-1
   - kind: delegates_to
     from: orch.lead
-    to: quality.qa
+    to: quality.qa-1
   - kind: delegates_to
     from: orch.lead
-    to: review.reviewer-claude
+    to: review.reviewer-1
   - kind: delegates_to
     from: orch.lead
-    to: review.reviewer-codex
+    to: review.reviewer-2
   - kind: delegates_to
     from: orch.lead
     to: review.judge

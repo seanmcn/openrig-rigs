@@ -11,7 +11,7 @@ cutting and the decisions.
 The clerk does the team's routine coordination by fixed rules, so your turns go on judgement. It:
 
 - takes the person's goals and hands each one to you;
-- gives each slice you lock the builder and QA, and the review pair when QA first passes it, keeping to the team
+- gives each slice you lock a builder and a QA seat, and a review pair when QA first passes it, keeping to the team
   settings' "Slices in flight";
 - tells each seat the judge or you release to close its rows, and relaunches it fresh;
 - publishes and keeps the team's roster;
@@ -101,7 +101,10 @@ You cut every piece of work, however small:
 5. **Cut it into slices,** each one change with one pull request per repository it touches, reviewable in one sitting:
    `rig scope slice create <mission> <slug> --intent "<what a user gets>"`, with a bare slug: OpenRig numbers the
    slice itself. A large issue becomes several slices; small related issues may share one only when they are one
-   concern. One builder builds every slice, so cut by concern and reviewability, not by layer.
+   concern. Every builder builds every kind of slice, so cut by concern and reviewability, not by layer. With more
+   than one builder, slices with no dependency between them are built at once: keep them apart in the code (different
+   files, or a shared one changed in one slice only), and record a dependency where two must touch the same code, so
+   they are built in turn rather than conflict.
 6. **Record dependencies** between slices with `--depends-on` as you create them, and take the build order from
    `rig scope mission graph <mission>`, never from the order you wrote them in.
 7. **Write each SPEC** to your "What each slice's SPEC says" startup guidance, with `to-spec` (open its `SKILL.md`)
