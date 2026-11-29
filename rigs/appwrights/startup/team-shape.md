@@ -1,21 +1,21 @@
 # This team's shape
 
-Every seat reads this. It names the team's roles and seats, and how to find them. Seats are found by role, never by a
-name you remember.
+Every seat reads this. It names the team's roles, which of them can have more seats, and how to find a role's seats.
+Seats are found by role, never by a name you remember: the team may have grown since this file was written.
 
-| Role | Profiles | Pod | Seat | Also does |
-| --- | --- | --- | --- | --- |
-| Lead | `lead-claude`, `lead-codex` | `orch` | `lead` | the planner's job: triage, charting, cutting slices and writing their specs |
-| Clerk | `clerk-claude`, `clerk-codex` | `orch` | `clerk` | the lead's watchdog |
-| Builder | `builder-claude`, `builder-codex` | `dev` | `builder` | every kind of slice: API, database, policy and the app |
-| QA | `qa-claude`, `qa-codex` | `quality` | `qa` | web and iOS proof |
-| Code reviewer | `code-reviewer-claude`, `code-reviewer-codex` | `review` | `reviewer-claude`, `reviewer-codex` | |
-| Judge | `judge-claude`, `judge-codex` | `review` | `judge` | the release manager's job: publishing and keeping each pull request mergeable |
+| Role | Profiles | Pod | Seats in the default team | Can grow | Also does |
+| --- | --- | --- | --- | --- | --- |
+| Lead | `lead-claude`, `lead-codex` | `orch` | `lead` | No | the planner's job: triage, charting, cutting slices and writing their specs |
+| Clerk | `clerk-claude`, `clerk-codex` | `orch` | `clerk` | No | the lead's watchdog |
+| Builder | `builder-claude`, `builder-codex` | `dev` | `builder-1` | Yes | every kind of slice: API, database, policy and the app |
+| QA | `qa-claude`, `qa-codex` | `quality` | `qa-1` | Yes, with the builders | web and iOS proof |
+| Code reviewer | `code-reviewer-claude`, `code-reviewer-codex` | `review` | `reviewer-1` on Claude Code, `reviewer-2` on Codex | Yes, keeping both runtimes | |
+| Judge | `judge-claude`, `judge-codex` | `review` | `judge` | No | the release manager's job: publishing and keeping each pull request mergeable |
 
 Each role has one profile per runtime: the `-claude` one for a seat on Claude Code, the `-codex` one for a seat on
 Codex. Both carry the same guidance; they differ only in the model and effort they suggest. A seat keeps its role
-whichever runtime it runs on. This team doesn't grow: every role has one seat, and the code reviewers one on each
-runtime.
+whichever runtime it runs on. The default team has one builder, one QA seat and one review pair. A rig grows the
+builders, QA seats and code reviewers its work needs; the lead, the clerk and the judge stay one seat each.
 
 ## Find a role's seats
 
@@ -23,38 +23,75 @@ runtime.
 rig ps --nodes --rig <rig> --json --full
 ```
 
-lists every seat with its `profile` and `runtime`, among its other fields. A role's seat is the one with either of its
-profiles; use the address it gives (`canonicalSessionName`).
+lists every seat with its `profile` and `runtime`, among its other fields. (`--fields` can't ask for a seat's
+profile, so take it from `--full`.) A role's seats are the ones with either of its profiles; use the addresses it gives
+(`canonicalSessionName`).
+
+## Add a seat
+
+Only a role marked "Yes" above grows. A grown seat takes the next number in its role's pod, such as `builder-2` in
+`dev` after `builder-1`, the same profile and start files as the role's other seats on its runtime, and the role's
+edges:
+
+- a `delegates_to` edge from `orch.lead`, so its stuck rows escalate to the lead;
+- a line for it in `configurations.yaml`, mapping each runtime to the role's profile there, as the role's other seats
+  do;
+- for a builder, the `startup/review-pair-builder.md` start file, and for a code reviewer,
+  `startup/review-pair-reviewer.md`.
+
+Add a QA seat with each builder, so every builder's slice has QA when it needs it. Add code reviewers two at a time,
+one on each runtime, so every review pair can have one of each. One review pair keeps up with about two builders.
+
+To grow a team you haven't launched, add the member to its pod in `rig.yaml`. To grow a running rig, use OpenRig's
+`rig add`, which adds a member to an existing pod and takes the full member definition, as `rig.yaml` writes it. Don't
+use `rig grow`: it adds only OpenRig's default agent, so the new seat would lose its role's profile, model and runtime.
+Put the same member in your copy of `rig.yaml` too, so the seat comes back the next time the rig starts.
+
+To shrink one, the clerk assigns the seat nothing new, and once it holds no open row
+(`rig queue list --destination <seat> --state pending,in-progress,blocked`), `rig remove <rig> <pod.member>` takes it
+out. Remove the highest-numbered seat in a pod first, keep at least one builder, one QA seat and a reviewer on each
+runtime, and take the member, its edge and its `configurations.yaml` line out of your copies too.
 
 ## Slices in flight
 
-The team works one stream, with up to the team settings' "Slices in flight" handed on at once: by default one slice
-being built while the one before it is in QA, review or judging. A slice counts from its build row until the judge
-publishes it. The clerk hands on the next slice in the mission graph's ready set only while fewer than that many are in
-flight, and holds the rest.
+The team hands on up to the team settings' "Slices in flight" at once. A slice counts from its build row until the
+judge's release row says it is published. The clerk hands on the next slice in the mission graph's ready set only while
+fewer than that many are in flight and a builder can take it (below), and holds the rest. With several builders, set it
+to about two for each builder.
 
-So a seat may hold rows on two slices: the builder building one and answering findings on the other, QA and the
-reviewers checking one while the next is built. **The earlier slice comes first:** a fix round on the slice nearer
-publishing goes before new work on the later one, so the stream drains in order.
+A seat may hold rows on more than one slice: a builder building one and answering findings on another that is in
+review, QA and the reviewers checking one while the next is built. **The earlier slice comes first:** a fix round on the
+slice nearer publishing goes before new work on a later one, so each seat's work drains in order.
 
 ## Which seats a slice holds
 
-The clerk is the only role that assigns seats, by the rules below. The lead decides what is built and when; the clerk
-hands it on. Anything these rules don't settle goes to the lead.
+The clerk is the only role that assigns seats, by the rules below, so it always knows which seat holds what. The lead
+decides what is built and when; the clerk decides which seats do it. Anything these rules don't settle goes to the
+lead.
 
-- **Builder and QA:** once the lead has locked a slice's spec and the slice is ready, the clerk sends the builder and QA
-  each a row for the slice, naming the judge. Both hold the slice until the judge has judged it, QA parking its row
-  between commits.
-- **Review pair:** when QA first records PASS on the slice, the builder asks the clerk, which sends `reviewer-claude`
-  and `reviewer-codex` each a row for the slice. They hold it, parked between commits, through every fix round, until
-  the judge has judged the slice and published it.
+A seat's **open slices** are the slices it holds an open row on
+(`rig queue list --destination <seat> --state pending,in-progress,blocked`). Where several seats of a role could take
+a slice, the clerk picks the one with the fewest open slices, and the lowest number between equals.
+
+- **Builder:** a builder can take a new slice when it is building none: every slice it holds is already with its review
+  pair or later, so no builder ever builds two at once. The clerk names one such builder, the one with the fewest open
+  slices.
+- **QA:** with the builder, the clerk names the QA seat with the fewest open slices. The builder and QA both hold the
+  slice until the judge has judged it, QA parking its row between commits.
+- **Review pair:** when QA first records PASS on the slice, the builder asks the clerk, which names two code reviewers
+  on different runtimes, each the one with the fewest open slices on its runtime, and sends each a row for the slice.
+  They hold it, parked between commits, through every fix round, until the judge has judged the slice and published
+  it.
 - **After publishing:** a failing CI run or a conflict goes to the lead, which decides the fix or when to rebase and
-  sends it to the clerk. The clerk gives it to the builder and QA, and to the review pair again when the slice's own
-  diff changes.
+  sends it to the clerk. The clerk gives it to the slice's own builder and QA seat, and to its own review pair again
+  when the slice's own diff changes. Their slice progress and their memory of it are there; only when one of them has
+  been removed does the clerk name another, by the rules above.
 - **Judge:** every slice's judge is `judge`. It passes the hard or risky slices to the lead (below), and publishes the
   rest.
 
-A seat closes its row on a slice when the clerk tells it the judge, or the lead, has released it.
+Every row about a slice names its seats, as the clerk's handoff does: send a slice's rows to its own builder, QA seat
+and reviewers, never to another seat of the same role. A seat closes its row on a slice when the clerk tells it the
+judge, or the lead, has released it.
 
 ## While a runtime is out
 
@@ -63,8 +100,9 @@ runtime's seats to the other runtime until it resets, each on its role's profile
 OpenRig shows a seat's runtime in `rig ps --nodes`, and `agentActivity.reason` is `usage_limit` while a seat waits on
 its limit.
 
-While that lasts, both code reviewers can run on one runtime. With the team setting "One-runtime review pairs while a
-runtime is out" on, the pair reviews as usual: the two then run different models (`code-reviewer-claude` and
+While that lasts, every code reviewer can run on one runtime. With the team setting "One-runtime review pairs while a
+runtime is out" on, the clerk pairs two of them anyway and the pair reviews as usual: one seat moved from the other
+runtime keeps its role's other profile, so the two still run different models (`code-reviewer-claude` and
 `code-reviewer-codex` suggest different ones), and the clerk records why the pair shared a runtime. When both plans are
 out, the team waits.
 

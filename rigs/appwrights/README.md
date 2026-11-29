@@ -4,7 +4,8 @@ An engineering team for one person's React Native and Expo app, on [OpenRig](htt
 You give it a goal; it cuts the goal into slices, builds each one, proves it on the web and, when the slice says so, on
 iOS, has it reviewed by a pair on different runtimes, and opens a pull request for you to merge.
 
-It is [Shipwrights](../shipwrights) cut down to seven seats for a single stream of work. `NOTICE.md` lists every change.
+It is [Shipwrights](../shipwrights) cut down to seven seats, which can grow to several builders, QA seats and review
+pairs working at once. `NOTICE.md` lists every change.
 
 ## Seats
 
@@ -12,20 +13,32 @@ It is [Shipwrights](../shipwrights) cut down to seven seats for a single stream 
 | --- | --- | --- | --- | --- |
 | `orch.lead` | lead | Claude Code | upper | the planner's job: triage, `wayfinder`, cutting slices and writing their specs |
 | `orch.clerk` | clerk | Claude Code | budget | watches the lead and relaunches it if its seat stays down |
-| `dev.builder` | builder | Claude Code | workhorse | every slice, end to end: API, database, policy and the app |
-| `quality.qa` | qa | Codex | workhorse | web proof, and iOS proof on Expo's simulators |
-| `review.reviewer-claude` | code-reviewer | Claude Code | upper | |
-| `review.reviewer-codex` | code-reviewer | Codex | workhorse | |
+| `dev.builder-1` | builder | Claude Code | workhorse | every slice it is given, end to end: API, database, policy and the app |
+| `quality.qa-1` | qa | Codex | workhorse | web proof, and iOS proof on Expo's simulators |
+| `review.reviewer-1` | code-reviewer | Claude Code | upper | |
+| `review.reviewer-2` | code-reviewer | Codex | workhorse | |
 | `review.judge` | judge | Codex | workhorse | publishing: the pull request, its description, CI and keeping it mergeable |
 
-Up to two slices are in flight: one being built while the one before it is in QA, review or judging.
+With the default team, up to two slices are in flight: one being built while the one before it is in QA, review or
+judging.
+
+## Growing the team
+
+Builders, QA seats and code reviewers can grow; the lead, the clerk and the judge stay one seat each. Add a QA seat
+with each builder, and code reviewers two at a time, one on each runtime: one pair keeps up with about two builders.
+`startup/team-shape.md` ("Add a seat") says what each new seat needs. Raise the "Slices in flight" setting with the
+builders, to about two for each.
+
+The clerk gives each ready slice the builder that is building nothing with the fewest open slices, and the QA seat and
+reviewers with the fewest. A slice keeps its seats through every fix round. On one machine, seats share its ports, its
+database and its capacity: check that the repository's local stack can run once per seat before you add QA seats.
 
 ## How the work moves
 
 1. Your goal reaches the clerk, through OpenRig's kernel operator or as a queue row, and the clerk hands it to the lead.
 2. The lead reads the code, cuts the goal into missions and slices, writes each slice's spec with a proof contract and
    a **Platforms** line, and locks it.
-3. The clerk hands each ready slice to the builder and QA. QA checks every commit first; once it passes, the two
+3. The clerk hands each ready slice to a builder and a QA seat. QA checks every commit first; once it passes, the two
    reviewers review it independently.
 4. The judge compares the reviews and judges the proof against the locked spec. A routine slice it publishes; a hard
    or risky one goes to the lead first.
