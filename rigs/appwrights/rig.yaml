@@ -2,14 +2,16 @@ version: "0.2"
 name: appwrights
 summary: >
   An app team built on OpenRig's Workshop, for one person's React Native and Expo app: a lead
-  who cuts your goal into missions and slices and decides the hard calls, a clerk that takes
-  your goals, assigns seats and watches the lead, a full-stack builder, a QA seat that proves
-  each change on the web and, when a slice says so, on iOS, two code reviewers on different
-  runtimes who review each slice as a pair, and a judge that judges each slice's proof, passes
-  the hard or risky ones to the lead and publishes the rest. The builders, QA seats and code
-  reviewers can grow, so several slices are built at once; the default team has one of each,
-  with up to two slices in flight. Launch it with --cwd in a clone of your repository, or in a folder that
-  holds several clones.
+  who decides the hard calls and talks to you, a planner that cuts your goal into missions and
+  slices and keeps the next ones ready, a clerk that takes your goals, assigns seats and
+  watches the long-lived seats, a full-stack builder that opens each slice's pull request as a
+  draft, a QA seat that proves each change on the web and, when a slice says so, on iOS, two
+  code reviewers on different runtimes who review each slice as a pair, a judge that sends the
+  builder one list from both reviews, judges each slice's proof and passes the hard or risky
+  ones to the lead, and a release manager that publishes each judged slice. The builders, QA
+  seats and code reviewers can grow, so several slices are built at once; the default team has
+  one of each, with up to two slices in flight. Launch it with --cwd in a clone of your
+  repository, or in a folder that holds several clones.
 
 culture_file: CULTURE.md
 
@@ -49,12 +51,12 @@ permission_policy: builtin:yolo
 non_interruptive: true
 
 # Pods group seats by role. The builders, QA seats and code reviewers can grow: a grown seat takes
-# the next number in its pod, as startup/team-shape.md ("Add a seat") says. The lead, the clerk
-# and the judge stay one seat each.
+# the next number in its pod, as startup/team-shape.md ("Add a seat") says. The lead, the clerk,
+# the planner, the judge and the release manager stay one seat each.
 pods:
   - id: orch
     label: Orchestration
-    summary: Cuts your goal into missions and slices and decides the hard calls. The clerk takes your goals, assigns seats, relaunches them and watches the lead.
+    summary: Decides the hard calls and talks to you. The planner cuts your goal into missions and slices; the clerk takes your goals, assigns seats, relaunches them and watches the long-lived seats.
     members:
       - id: lead
         agent_ref: "local:agents/appwrights"
@@ -72,19 +74,39 @@ pods:
             - path: startup/slice-spec.md
               delivery_hint: send_text
               required: true
-      # Does the lead's routine coordination by fixed rules, and is the lead's watchdog.
+      # Does the team's routine coordination by fixed rules, and is the watchdog of the lead, the
+      # planner and the release manager.
       - id: clerk
         agent_ref: "local:agents/appwrights"
         profile: clerk-claude
         runtime: claude-code
         cwd: "."
+      # Cuts goals into missions and slices, writes and locks their specs, and keeps the next
+      # slices ready.
+      - id: planner
+        agent_ref: "local:agents/appwrights"
+        profile: planner-claude
+        runtime: claude-code
+        cwd: "."
+        startup:
+          files:
+            - path: startup/slice-spec.md
+              delivery_hint: send_text
+              required: true
     edges:
       - kind: can_observe
         from: clerk
         to: lead
+      - kind: can_observe
+        from: clerk
+        to: planner
+      # The lead's edges to the seats in its own pod: OpenRig refuses a top-level edge within one pod.
       - kind: delegates_to
         from: lead
         to: clerk
+      - kind: delegates_to
+        from: lead
+        to: planner
 
   - id: dev
     label: Development
@@ -114,10 +136,10 @@ pods:
     edges: []
 
   # The two reviewers review the same commit independently; the judge compares their findings,
-  # judges the slice and publishes it.
+  # sends the builder one list and judges the slice.
   - id: review
     label: Review
-    summary: Two reviewers on different runtimes check each slice's commit independently; the judge compares their findings, judges each slice's proof and publishes it.
+    summary: Two reviewers on different runtimes check each slice's commit independently; the judge compares their findings, sends the builder one list of what must change and judges each slice's proof.
     members:
       - id: reviewer-1
         agent_ref: "local:agents/appwrights"
@@ -139,8 +161,8 @@ pods:
             - path: startup/review-pair-reviewer.md
               delivery_hint: send_text
               required: true
-      # Judges each slice's proof against its locked spec, passes the hard or risky ones to the
-      # lead, and publishes the rest.
+      # Collects both reviews into one fix list, judges each slice's proof against its locked spec,
+      # passes the hard or risky ones to the lead, and hands the rest to the release manager.
       - id: judge
         agent_ref: "local:agents/appwrights"
         profile: judge-codex
@@ -156,10 +178,24 @@ pods:
               required: true
     edges: []
 
+  - id: release
+    label: Release
+    summary: Publishes each judged slice's pull request, watches CI and keeps it true and mergeable until it merges.
+    members:
+      - id: manager
+        agent_ref: "local:agents/appwrights"
+        profile: release-manager-codex
+        runtime: codex
+        cwd: "."
+    edges: []
+
 # OpenRig makes the source of a seat's delegates_to edge its orchestrator: the seat its stuck or
 # unclaimed queue rows escalate to. So the lead is the only delegates_to source, and every seat
 # reports back to it.
 edges:
+  - kind: can_observe
+    from: orch.clerk
+    to: release.manager
   - kind: delegates_to
     from: orch.lead
     to: dev.builder-1
@@ -175,3 +211,6 @@ edges:
   - kind: delegates_to
     from: orch.lead
     to: review.judge
+  - kind: delegates_to
+    from: orch.lead
+    to: release.manager

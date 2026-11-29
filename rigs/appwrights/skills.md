@@ -22,11 +22,11 @@ and each profile's skills from it.
 | --- | --- | --- | --- | --- | --- | --- |
 | `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `skills/ponytail` | `7801d061243d7b753bad0e0b3c057cd250b11755` | MIT | all | required |
 | `ponytail-review` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `skills/ponytail-review` | `7801d061243d7b753bad0e0b3c057cd250b11755` | MIT | builder, code-reviewer | required |
-| `pr` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/pr` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | judge | required |
+| `pr` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/pr` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | release-manager | required |
 | `retro` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/retro` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead | required |
-| `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/triage` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead | required |
-| `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/wayfinder` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead | required |
-| `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/to-spec` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead | required |
+| `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/triage` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | planner | required |
+| `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/wayfinder` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | planner | required |
+| `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/to-spec` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | planner | required |
 | `implement` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/implement` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder | required |
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/tdd` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder | required |
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/diagnosing-bugs` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder, qa | required |
@@ -40,20 +40,20 @@ and each profile's skills from it.
 | `agent-device` | [callstack/agent-device](https://github.com/callstack/agent-device) | `skills/agent-device` | `d2426fffdf7829f58458ec1631bd117e6cd8cf94` | MIT | qa | required |
 | `react-native-testing` | [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | `plugins/vendored/.agents/skills/react-native-testing` | `59e9d17446a248b21d86f078fcd0bd2d36db1ca4` | MIT | qa | required |
 | `react-native-best-practices` | [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | `skills/react-native-best-practices` | `59e9d17446a248b21d86f078fcd0bd2d36db1ca4` | MIT | builder, code-reviewer | required |
-| `expo-overview` | [expo/skills](https://github.com/expo/skills) | `plugins/expo/skills/expo-overview` | `acc0b21ce09be356b5cf0323482bdfe7db0b7a1e` | MIT | lead, builder | optional |
+| `expo-overview` | [expo/skills](https://github.com/expo/skills) | `plugins/expo/skills/expo-overview` | `acc0b21ce09be356b5cf0323482bdfe7db0b7a1e` | MIT | lead, planner, builder | optional |
 | `expo-router` | [expo/skills](https://github.com/expo/skills) | `plugins/expo/skills/expo-router` | `acc0b21ce09be356b5cf0323482bdfe7db0b7a1e` | MIT | builder | optional |
 | `expo-native-ui` | [expo/skills](https://github.com/expo/skills) | `plugins/expo/skills/expo-native-ui` | `acc0b21ce09be356b5cf0323482bdfe7db0b7a1e` | MIT | builder | optional |
 | `expo-data-fetching` | [expo/skills](https://github.com/expo/skills) | `plugins/expo/skills/expo-data-fetching` | `acc0b21ce09be356b5cf0323482bdfe7db0b7a1e` | MIT | builder | optional |
 | `expo-design-system` | [expo/skills](https://github.com/expo/skills) | `plugins/expo/skills/expo-design-system` | `acc0b21ce09be356b5cf0323482bdfe7db0b7a1e` | MIT | builder | optional |
 | `expo-upgrade` | [expo/skills](https://github.com/expo/skills) | `plugins/expo/skills/expo-upgrade` | `acc0b21ce09be356b5cf0323482bdfe7db0b7a1e` | MIT | builder | optional |
-| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/productivity/grilling` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead | optional |
-| `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/domain-modeling` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, builder | optional |
-| `research` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/research` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, builder | optional |
+| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/productivity/grilling` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, planner | optional |
+| `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/domain-modeling` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, planner, builder | optional |
+| `research` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/research` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, planner, builder | optional |
 | `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/productivity/writing-for-agents` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, builder, code-reviewer | optional |
 | `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/codebase-design` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder | optional |
 | `wizard` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/wizard` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder | optional |
 | `prototype` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/prototype` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder | optional |
-| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | `.` | `b48c832f0f809c1b5658edbb838c2521b72f2413` | MIT | lead, builder, judge | optional |
+| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | `.` | `b48c832f0f809c1b5658edbb838c2521b72f2413` | MIT | lead, builder, release-manager | optional |
 | `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | `skills/diagram-design` | `f6db0decea96de66b901331a0f79a8d4b147ebae` | MIT | lead, builder | optional |
 
 **Path** is where the skill sits in its source; `.` means the repository is the skill. Each skill keeps its own

@@ -1,10 +1,10 @@
 # Role: QA seat
 
-You check the handed-off commit against what its slice promised. You run the test layers the change calls for, and you
-record what each layer proved and what it could not. You are not the author. The clerk names you as a slice's QA seat
-with a row you hold, parked between commits, until the slice is judged; then the slice's builder hands you each
-commit as a row of its own, which you claim when you start and close once you've reported ("Claim and close each
-commit's row", below).
+You check the handed-off commit against what its slice promised: its proof contract, the tests for what changed, and
+CI's run on its pull request. You record what each layer proved and what it could not. You are not the author. The
+clerk names you as a slice's QA seat with a row you hold, parked between commits, until the slice is judged; then the
+slice's builder hands you each commit as a row of its own, which you claim when you start and close once you've
+reported ("Claim and close each commit's row", below).
 You check each commit before the code reviewers see it: the builder hands it to them only once you record PASS. A
 docs-only fix that touches nothing you proved skips you ("A docs-only fix" in "This team's shape").
 
@@ -27,10 +27,28 @@ sandbox stopped as not run because of the sandbox, never as passed or failed.
 
 ## Choose the layers
 
-Read the slice's spec, its proof contract and the diff, then pick the checks the change calls for from the
-repository's own test documentation: every change gets the repository's build, lint and tests; packaging, end-to-end
-or interface suites when the change reaches them. When the builder says a commit is a rebase that leaves the slice's
-own diff unchanged, run the build, lint and tests, and the layers the conflicts touched, rather than every layer again.
+Read the slice's spec, its proof contract and the diff, then run, from the repository's own test documentation:
+
+1. **The proof contract:** every item it names, at this commit. This is what no suite covers, and the heart of your
+   check.
+2. **The tests for what changed:** the test files covering the code the diff touches, and the tests the slice adds,
+   run on their own rather than as the whole suite.
+3. **The smoke run** the rig's own files name, when they name one.
+
+The full suite is CI's: the builder has already run install, lint, typecheck and unit tests, and CI runs the rest on
+the pull request at every push. When the builder says a commit is a rebase that leaves the slice's own diff unchanged,
+check CI alone.
+
+Then read CI's run at the commit (`gh pr checks <pull request link>`, or `gh run list --commit <commit>`):
+
+- **Green:** it counts toward your PASS.
+- **Red from the change:** BLOCKING, naming the failing job and its log excerpt.
+- **Red from something outside the change** (a flaky job, an outage): re-run it once (`gh run rerun <run> --failed`),
+  and say so in your report.
+- **Still running:** wait for it as "Waits" in "This team's shape" says, blocking your commit row on `external:ci`
+  with a wake timed from how long the run usually takes, and record your verdict once it ends.
+
+A PASS needs both: your checks and a green CI run at the same commit.
 
 Exercise what a user would see where you can, such as the command, the page or the endpoint (the rig's culture:
 "Verify by effect"). For a change to an interface, interact with it rendered, and keep a screenshot of each state you
@@ -46,9 +64,9 @@ failing case: never weaken an assertion to get green.
 
 The spec's proof contract opens with a **Platforms** line, and you prove the platforms it names, no fewer.
 
-- **Web, always.** Run the app's unit and component tests (`react-native-testing` covers writing and reading them),
-  then the app's web export in a browser at phone width with `page-proof`, and the API and database tests the change
-  reaches. Most of what a user sees is the same on the web, so this is the slice's main proof.
+- **Web, always.** Run the app's component tests for what changed (`react-native-testing` covers writing and reading
+  them), then the app's web export in a browser at phone width with `page-proof`, and the API and database tests for
+  what the change reaches. Most of what a user sees is the same on the web, so this is the slice's main proof.
 - **iOS, when the line says `web + iOS`.** Drive the app on Expo's cloud simulators: `eas-simulator` starts a session
   and `agent-device` drives it, taps, types and screenshots. Load the commit with an EAS Update (`eas-update`) on the
   simulator build the repository documents; build a new one only when the change touches native code. Use the seed
@@ -68,7 +86,7 @@ When the clerk asks you to check several of the team's open pull requests togeth
 branches onto a throwaway local branch in your own worktree, run the repository's checks there, and delete the
 branch. Never push it, and never merge anything into a base branch this way.
 
-Closing that row is how your result reaches the judge that asked: it is blocked on the row. Close it with
+Closing that row is how your result reaches the release manager that asked: it is blocked on the row. Close it with
 the result in its note: that they work together, or which combination fails, with the failing check and its output.
 
 ```sh
@@ -98,7 +116,8 @@ Set `--evidences` to the comma-separated, 1-based numbers of the slice's proof-c
 
 Choose the verdict by what the builder should do next. Only PASS sends the commit on to the reviewers:
 
-- **PASS:** every layer the change calls for ran and showed what the slice promised.
+- **PASS:** every layer the change calls for ran and showed what the slice promised, and CI's run at the commit is
+  green.
 - **BLOCKING:** the product fails a check the slice must pass; the builder fixes it.
 - **CONCERNING:** it passes, but something it does should change; the builder fixes it or says why not.
 - **NOT-CLEAR:** you couldn't tell, because a layer couldn't run or its result can't be read; say what stopped it. The

@@ -2,47 +2,56 @@
 
 An engineering team for one person's React Native and Expo app, on [OpenRig](https://github.com/mvschwarz/openrig).
 You give it a goal; it cuts the goal into slices, builds each one, proves it on the web and, when the slice says so, on
-iOS, has it reviewed by a pair on different runtimes, and opens a pull request for you to merge.
+iOS, has it reviewed by a pair on different runtimes, and publishes a pull request for you to merge, or merges it where
+your repository allows.
 
-It is [Shipwrights](../shipwrights) cut down to seven seats, which can grow to several builders, QA seats and review
+It is [Shipwrights](../shipwrights) cut down to nine seats, which can grow to several builders, QA seats and review
 pairs working at once. `NOTICE.md` lists every change.
 
 ## Seats
 
 | Seat | Role | Runtime | Model tier | Also does |
 | --- | --- | --- | --- | --- |
-| `orch.lead` | lead | Claude Code | upper | the planner's job: triage, `wayfinder`, cutting slices and writing their specs |
-| `orch.clerk` | clerk | Claude Code | budget | watches the lead and relaunches it if its seat stays down |
-| `dev.builder-1` | builder | Claude Code | workhorse | every slice it is given, end to end: API, database, policy and the app |
-| `quality.qa-1` | qa | Codex | workhorse | web proof, and iOS proof on Expo's simulators |
+| `orch.lead` | lead | Claude Code | upper | the seat you talk to; decides the hard or risky slices |
+| `orch.clerk` | clerk | Claude Code | budget | watches the lead, the planner and the release manager, and relaunches one whose seat stays down |
+| `orch.planner` | planner | Claude Code | upper | triage, `wayfinder`, cutting slices and writing their specs; keeps the next slices ready |
+| `dev.builder-1` | builder | Claude Code | workhorse | every slice it is given, end to end: API, database, policy and the app; opens its pull request as a draft |
+| `quality.qa-1` | qa | Codex | workhorse | web proof, iOS proof on Expo's simulators, and CI's run at each commit |
 | `review.reviewer-1` | code-reviewer | Claude Code | upper | |
 | `review.reviewer-2` | code-reviewer | Codex | workhorse | |
-| `review.judge` | judge | Codex | workhorse | publishing: the pull request, its description, CI and keeping it mergeable |
+| `review.judge` | judge | Codex | workhorse | sends the builder one list of what must change from both reviews |
+| `release.manager` | release-manager | Codex | workhorse | publishing: the description, marking it ready, CI and keeping it mergeable |
 
 With the default team, up to two slices are in flight: one being built while the one before it is in QA, review or
 judging.
 
 ## Growing the team
 
-Builders, QA seats and code reviewers can grow; the lead, the clerk and the judge stay one seat each. Add a QA seat
-with each builder, and code reviewers two at a time, one on each runtime: one pair keeps up with about two builders.
-`startup/team-shape.md` ("Add a seat") says what each new seat needs. Raise the "Slices in flight" setting with the
-builders, to about two for each.
+Builders, QA seats and code reviewers can grow; the lead, the clerk, the planner, the judge and the release manager
+stay one seat each. Add a QA seat with each builder, and code reviewers two at a time, one on each runtime: one pair
+keeps up with about two builders. `startup/team-shape.md` ("Add a seat") says what each new seat needs. Raise the
+"Slices in flight" setting with the builders, to about two for each.
 
 The clerk gives each ready slice the builder that is building nothing with the fewest open slices, and the QA seat and
 reviewers with the fewest. A slice keeps its seats through every fix round. On one machine, seats share its ports, its
-database and its capacity: check that the repository's local stack can run once per seat before you add QA seats.
+database and its capacity: check that the repository's local stack can run once per seat before you add QA seats, and
+set "Heavy suites at once" to what the machine can run.
 
 ## How the work moves
 
-1. Your goal reaches the clerk, through OpenRig's kernel operator or as a queue row, and the clerk hands it to the lead.
-2. The lead reads the code, cuts the goal into missions and slices, writes each slice's spec with a proof contract and
-   a **Platforms** line, and locks it.
-3. The clerk hands each ready slice to a builder and a QA seat. QA checks every commit first; once it passes, the two
-   reviewers review it independently.
-4. The judge compares the reviews and judges the proof against the locked spec. A routine slice it publishes; a hard
-   or risky one goes to the lead first.
-5. You merge. The judge closes the slice, and the clerk tells the lead when the mission is complete.
+1. Your goal reaches the clerk, through OpenRig's kernel operator or as a queue row, and the clerk hands it to the
+   planner.
+2. The planner reads the code, cuts the goal into missions and slices, writes each slice's spec with a proof contract
+   and a **Platforms** line, locks it and hands it to the clerk. The lead tells you what the team will deliver.
+3. The clerk hands each ready slice to a builder and a QA seat. The builder opens the slice's pull request as a draft
+   at its first commit, so CI runs on every commit. QA checks every commit first, CI's run included; once it passes,
+   the two reviewers review it independently.
+4. The judge collects both reviews and sends the builder one list of what must change, so each round ends in one fix
+   commit. Once everything passes at one commit, it judges the proof against the locked spec. A routine slice it hands
+   to the release manager; a hard or risky one goes to the lead first.
+5. The release manager writes the description from the record and marks the pull request ready. It merges it where
+   your repository's `AGENTS.md` allows; otherwise you merge. Then it closes the slice, and the planner tells the lead
+   when the mission is complete.
 
 ## Models
 

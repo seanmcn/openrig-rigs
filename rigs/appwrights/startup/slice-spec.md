@@ -1,14 +1,15 @@
 # What each slice's SPEC says
 
-The lead writes each slice's spec into its `SPEC.md` this way, so the builder can take it without questions, and locks
-it only once it meets this standard.
+The planner writes each slice's spec into its `SPEC.md` this way, so the builder can take it without questions, and
+locks it only once it meets this standard.
 
 Start the file's frontmatter with a `repos:` list naming every repository the slice touches, in merge order: the one
-whose pull request must merge first comes first. A slice in one repository lists that one. The judge opens one pull
-request per entry and states that order in each.
+whose pull request must merge first comes first. A slice in one repository lists that one. The builder opens one pull
+request per entry, and the release manager states that order in each.
 
 List the issues the slice answers under `issues:`, as links, so the seats can check whether someone outside the team
-has taken one ("Taken issues" in "This team's shape"). Leave it out when the slice answers no issue.
+has taken one ("Taken issues" in "This team's shape"), and the builder can link each from its pull request. Leave it
+out when the slice answers no issue.
 
 Add `risky: true` when the slice is risky, so the judge passes it to the lead whatever its proof shows. The team
 settings' "Risky slices" says what makes a slice risky.
@@ -57,5 +58,6 @@ The body covers:
   - **A pin moved** (a dependency, a vendored copy, a tool version): the spec lists everything the new version brings,
     from its release notes or its diff, not only the change it's taken for, and an item covers each part a user could
     notice.
-  - **Proof only a published branch can show,** such as a CI run on the pull request or a preview deploy: the item
-    names the seat that collects it and when, so it isn't left for whoever notices.
+  - **Proof only the pull request can show,** such as a CI job or a preview deploy: QA collects CI's run at each
+    commit; for anything else, the item names the seat that collects it and when, so it isn't left for whoever
+    notices.
