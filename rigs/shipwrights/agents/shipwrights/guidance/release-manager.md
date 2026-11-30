@@ -177,11 +177,16 @@ When every slice in a mission has a pull request ready to merge, set the mission
 
 ## Wait for the merge
 
-Once you've told the person a pull request is ready, block your row on the merge, starting at 5 minutes:
+Once you've told the person a pull request is ready, block your row on its merge gate, starting at 5 minutes:
 
 ```sh
-rig queue block <row> --on external:merge --wake-after 5m --continuation "check whether <pull request link> is merged"
+rig queue block <row> --on external:merge:<owner>/<repo>#<number> --wake-after 5m \
+  --continuation "check whether <pull request link> is merged"
 ```
+
+The gate names one pull request, as "Waits" in "This team's shape" says: for a slice with several, name the first
+still open, and the next each time you block again. When something clears merge gates, you wake as soon as it merges
+or closes, with the news in the row's decision; the waits below are the backstop.
 
 When it wakes you, run `rig queue show <row> --full --json`, then check each of the slice's pull requests with
 `gh pr view <pull request link> --json state,mergedAt`:

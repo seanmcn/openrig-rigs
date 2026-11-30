@@ -201,11 +201,18 @@ person asked for exactly that.
   `rig queue update <row> --state done --closure-reason canceled --note "<the person's words>"`, and ask each seat
   holding one, the judge included, to close theirs the same way. Close the slice with
   `rig scope slice close <slice> --reason <reason>` once its rows are closed, and tell the clerk the slice is stopped,
-  so it relaunches its seats. If the person might want it back, block the rows instead (below).
-- **Pause:** the person wants a slice or a mission held. Each seat holding one of its rows blocks it with
-  `rig queue block <row> --on external:paused --wake-after <a long time> --continuation "<the person's words>"`: block
-  yours, and ask the other seats to block theirs. Assign nothing new from it. When the person resumes it, release each
-  row with `rig queue resolve <row> --decision "resumed by the person"`, which wakes its owner.
+  so it relaunches its seats. If the person might want it back, pause it instead (below).
+- **Pause:** the person wants a mission held, or a slice in one. A pause lives in the mission, not in the queue, so
+  paused work holds no rows: a held row hides the work that's ready behind it, and every wake costs its seat a turn.
+  First add what you know of where it got to, such as decisions still to make, to the mission's progress
+  (`rig scope mission progress <mission> --add "Paused: <the person's words>. <what you know>"`), and close your own
+  rows on it with `rig queue update <row> --state done --closure-reason canceled --note "paused by the person; held
+  in the mission's progress"`. Close yours first: a row of yours blocked on another seat's wakes when that one closes.
+  Then send the mission's clerk a row to pause it, with the person's words: the clerk marks it paused and has every
+  other seat record and close its rows. Assign nothing new from it.
+
+  When the person resumes it, send the clerk a row to resume it: the clerk marks it active again and hands its work on
+  from the progress.
 
 Tell the person in one line what is stopped or held, and how to resume it.
 
