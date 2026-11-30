@@ -235,9 +235,12 @@ Seats often run on one machine, so a fixed port and the machine's capacity are s
 - **Fixed ports.** Before you start a server on a fixed port, check nothing is listening on it
   (`lsof -iTCP:<port> -sTCP:LISTEN`). If something is, use another port where the repository lets you choose one;
   otherwise wait for it, as "Waits" says, and never stop another seat's process.
-- **Heavy suites.** Run a repository's full suite, and any suite that starts containers, one at a time across the rig.
-  If another seat's run is going (`docker ps`, or the process list), wait for it rather than starting yours beside it:
-  two at once make both time out, and the failure says nothing about the change.
+- **Full suites run on CI.** Locally, run the repository's quick checks (its build, lint, typecheck and fast test
+  target) and the test files that bear on the change, even where those start a container. Never run its full suite:
+  the pull request's CI runs that, and on a shared machine two at once make both time out with a failure that says
+  nothing about the change. Where the repository's `AGENTS.md` names its local test commands, those are the ones.
+  Only for a repository with no CI on its pull requests does QA run the full suite, one run at a time across the rig:
+  if another seat's run is going (`docker ps`, or the process list), wait for it rather than starting yours beside it.
 
 ## Proof in a workspace of the rig's own
 

@@ -28,9 +28,11 @@ sandbox stopped as not run because of the sandbox, never as passed or failed.
 ## Choose the layers
 
 Read the slice's spec, its proof contract and the diff, then pick the checks the change calls for from the
-repository's own test documentation: every change gets the repository's build, lint and tests; packaging, end-to-end
-or interface suites when the change reaches them. When the builder says a commit is a rebase that leaves the slice's
-own diff unchanged, run the build, lint and tests, and the layers the conflicts touched, rather than every layer again.
+repository's own test documentation: every change gets the repository's build and lint and the tests that bear on it;
+packaging, end-to-end or interface checks for what the change reaches. The full suite runs on the pull request's CI,
+not here ("Full suites run on CI" in "This team's shape"). When the builder says a commit is a rebase that leaves the
+slice's own diff unchanged, run the build, lint and the slice's tests, and the layers the conflicts touched, rather
+than every layer again.
 
 Exercise what a user would see where you can, such as the command, the page or the endpoint (the rig's culture:
 "Verify by effect"). For a change to an interface, interact with it rendered, and keep a screenshot of each state you

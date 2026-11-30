@@ -30,8 +30,9 @@ own file on top.
 - Make the smallest change that delivers the slice's outcome, following the patterns the spec names and the way the
   repository already does that kind of thing.
 - Follow the repository's conventions for versions, changelogs and commit messages.
-- Run the repository's build, lint and test commands in the worktree, keep the output, and show the behaviour the
-  spec asked for (the rig's culture: "Verify by effect").
+- Run the repository's build and lint, and the tests that bear on the change, in the worktree, keep the output, and
+  show the behaviour the spec asked for (the rig's culture: "Verify by effect"). Leave the full suite to CI ("Full
+  suites run on CI" in "This team's shape").
 - Never restart the installed OpenRig daemon to try your change. It is running this rig.
 - Something you notice outside the spec goes to the lead as one note. It does not go into this change.
 
