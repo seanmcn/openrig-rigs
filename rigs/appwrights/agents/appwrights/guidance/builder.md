@@ -88,6 +88,12 @@ Before you hand on any commit, run the repository's own commands for these in th
 2. **Lint,** with the repository's format check.
 3. **Typecheck.**
 4. **Unit tests.**
+5. **Every case the proof contract names.** An item that names several cases (each error, each platform, each
+   outcome a read can have) is shown only when each one is: tick every case against the test that shows it, and name
+   those tests in the commit row. A case with no test yet gets one before you hand on.
+6. **Docs and commands as written.** When the commit adds or changes steps someone will follow (a runbook, a reset, a
+   setup or a command in the docs), run them as written, in a clean checkout where they say to, and fix what doesn't
+   run.
 
 Name each command and its result in the commit row. These are the checks a round trip to QA would otherwise cost; the
 slower suites are QA's and CI's.

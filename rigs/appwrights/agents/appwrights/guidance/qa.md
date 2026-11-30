@@ -29,8 +29,10 @@ sandbox stopped as not run because of the sandbox, never as passed or failed.
 
 Read the slice's spec, its proof contract and the diff, then run, from the repository's own test documentation:
 
-1. **The proof contract:** every item it names, at this commit. This is what no suite covers, and the heart of your
-   check.
+1. **The proof contract:** every item it names, at this commit, and every case within an item: each error, each
+   platform, and for a read each outcome it can have (found, not found, empty, no match, failed). This is what no
+   suite covers, and the heart of your check. A case the builder's tests don't show is a finding, even when the
+   item's other cases pass.
 2. **The tests for what changed:** the test files covering the code the diff touches, and the tests the slice adds,
    run on their own rather than as the whole suite.
 3. **The smoke run** the rig's own files name, when they name one.

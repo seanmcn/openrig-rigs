@@ -306,6 +306,10 @@ rig queue handoff-and-complete <the row> --to <the seat blocked on it> --summary
 An answer you put in the record instead, such as a line in the slice progress or a judgement, needs only a closing
 note saying where it is.
 
+A row that replaces one you sent, because what it says changed, names the row it replaces in its body
+(`Replaces <qitemId>`), and you close the old one or ask the seat holding it to, so nobody works from a stale row.
+That holds for every row, not only commit rows.
+
 A row that reaches you but is meant for another seat, you hand on to that seat with `rig queue handoff`, with no
 note back to whoever sent it.
 

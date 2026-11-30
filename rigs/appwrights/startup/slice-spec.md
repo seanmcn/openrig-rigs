@@ -51,6 +51,9 @@ The body covers:
     QA follows this line, and the judge checks the proof covers it.
   - **Seed:** when QA needs data to show the change, the item names the seed it uses, from the repository's fixture
     builder, so QA doesn't invent one.
+  - **Every case:** an item that covers several cases names each one, so each is shown: each error the change
+    handles, each platform it runs on, and for a read each outcome it can have (found, not found, empty, no match,
+    failed). "Handles errors" proves one error; name the ones that matter.
 
   Three kinds of slice need a particular item:
   - **A check or a gate** (a lint rule, a CI step, a guard): an item that it fails when its input fails, shown by a
@@ -58,6 +61,9 @@ The body covers:
   - **A pin moved** (a dependency, a vendored copy, a tool version): the spec lists everything the new version brings,
     from its release notes or its diff, not only the change it's taken for, and an item covers each part a user could
     notice.
+  - **A change to seed or fixture code** that tests on a shared test database use: an item for several full runs
+    of that database's suite in a row, all passing, since a fixture that leaks or depends on order fails only on
+    some runs.
   - **Proof only the pull request can show,** such as a CI job or a preview deploy: QA collects CI's run at each
     commit; for anything else, the item names the seat that collects it and when, so it isn't left for whoever
     notices.

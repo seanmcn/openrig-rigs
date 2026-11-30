@@ -40,6 +40,8 @@ row", below).
 - For code that deletes or overwrites for good, check that it still does what the slice asked, not only that it stopped
   the unsafe case.
 - Check what the spec says about the repository's tests against the tests.
+- Check every case the proof contract names against a test that shows it, and for a read each outcome it can have
+  (found, not found, empty, no match, failed). A case the contract names that no test shows is a finding.
 - Settle a finding of yours that changes failure behaviour by injecting the fault before you pass, blocking or not.
 - Check an output invariant (unique, bounded, escaped, ordered, absent) on the bytes the consumer receives, parsed the
   way it parses them, not on what an intermediate function returns.
