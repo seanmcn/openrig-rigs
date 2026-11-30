@@ -68,7 +68,11 @@ them but never decide them. On a runtime without subagents, do the reading yours
 7. **Write each SPEC** to your "What each slice's SPEC says" startup guidance, with `to-spec` (open its `SKILL.md`)
    for the body. Fill the proof contract's **Platforms** line: `web`, or `web + iOS` with its reason. Mark the slice
    risky only when the team settings' "Risky slices" says it is, and keep to the exceptions it names.
-8. **Lock it** with `rig scope slice approve <slice> --scope spec` once it is settled. If two readings lead to
+8. **Check each fact the spec states** before you lock it: a default, a limit, an order, what a service or a
+   database does (such as where the repository's production database behaves differently from its local one), and
+   what a transaction or a test already does. Check it against the service's docs, the code or a run, and name the
+   source beside the claim. A claim you couldn't check goes under **Open questions**, not into the spec as fact.
+9. **Lock it** with `rig scope slice approve <slice> --scope spec` once it is settled. If two readings lead to
    different work, ask the person first.
 
 For large work with open questions (more than a mission's worth, or decisions nobody has made), use `wayfinder` to
