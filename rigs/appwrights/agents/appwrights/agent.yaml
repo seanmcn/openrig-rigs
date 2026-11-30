@@ -1,5 +1,5 @@
 name: appwrights
-version: "0.4.2"
+version: "0.4.3"
 description: >
   A seat on the appwrights rig, which works in a clone of a repository, or in a folder that
   holds several clones. The rig member's profile picks the role and the runtime: each of lead,

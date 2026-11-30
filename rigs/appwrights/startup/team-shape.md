@@ -277,8 +277,11 @@ the thing you wait for:
 
 - **On a row:** block on it (`--on <qitemId>`), which clears when that row closes. Claiming it doesn't. A seat's
   answer, a decision of the lead's, a slice's release: each has a row that closes when it comes, so wait on that row.
-- **On `external:` only when no row stands for the wait:** CI, a merge, the person, a pause:
-  `rig queue block <row> --on external:<what> --wake-after <time> --continuation "<what to check when it fires>"`.
+- **On `external:` only when no row stands for the wait:** CI, an Expo build or workflow, a merge, the person, a
+  pause: `rig queue block <row> --on external:<what> --wake-after <time> --continuation "<what to check when it
+  fires>"`. A build or workflow that takes minutes is a block with a wake timed from how long it usually takes, never a
+  loop that watches its log inside your turn: the seat shows as working while it only waits, and its turn holds the
+  slice's next step.
 
 Block on what the work itself waits for, not on whatever is busy now. A block on a row still takes a `--wake-after` as
 a backstop, in case its seat forgets to close it: within a slice (the builder's commit rows and rebase row, QA's and
