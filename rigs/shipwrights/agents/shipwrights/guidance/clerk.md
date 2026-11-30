@@ -106,7 +106,8 @@ leaves a planned mission out of its readiness. Record yourself as its clerk too,
 A locked slice that isn't in the ready set yet, or has no free builder of its kind or no free QA seat, waits. Keep the
 lead's row while any of its slices wait, and block it on a row whose closing frees what they wait for: the slice row of
 a busy builder of its kind or a busy QA seat, or, for a slice that waits for another to merge, the release manager's
-row on that slice (or `external:<pull request> merge` once that row has closed). Each time the row wakes, hand on what
+row on that slice (or its pull request's merge gate, `external:merge:<owner>/<repo>#<number>`, once that row has
+closed). Each time the row wakes, hand on what
 is ready and block it again on what the rest still wait for, before your turn ends.
 
 Keep the lead's row open after every slice it names is handed on or sent back to the lead as taken, until the mission
@@ -211,6 +212,28 @@ rig scope slice progress <slice> --mission <mission> \
 ```
 
 For a pair on one runtime, end the line with why: "shared <runtime>: <other runtime> is out".
+
+## Pause and resume a mission
+
+A paused mission holds no rows: its state lives in its status and progress, not in the queue ("Stop and pause" in the
+lead's guidance). When the lead sends you a row to pause one:
+
+1. Set its status to paused: edit `metadata.status` in its `mission.yaml` (`rig scope mission show <mission>` gives
+   its path). For a slice alone, leave the mission's status and say in the slice progress that it is paused.
+2. Add to the mission's progress where its work got to, so that a fresh seat could pick it up there: each open pull
+   request and the commit it is at, what comes next and in what order, and what it was waiting on
+   (`rig scope mission progress <mission> --add "Paused: <where it got to>"`).
+3. Find every open row on it, by its mission and slice tags and its summary
+   (`rig queue list --destination <seat> --state pending,in-progress,blocked` for each seat). Close your own with
+   `rig queue update <row> --state done --closure-reason canceled --note "paused by the person; held in the mission's
+   progress"`, and send each other seat holding one a row asking it to add what its row held to the progress and
+   close it the same way. Leave the pull requests and branches as they are.
+4. Release each worker seat that then holds no other open row ("Release the seats"), and close the lead's row with a
+   note saying what was closed.
+
+Assign nothing new from a paused mission. When the lead sends you a row to resume one, set its status back to
+`active`, read where it got to from the progress, and hand its work on as "Hand it on" says, as for slices the lead
+has just locked.
 
 ## Release the seats
 

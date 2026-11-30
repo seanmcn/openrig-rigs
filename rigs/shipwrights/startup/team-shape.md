@@ -258,11 +258,17 @@ the thing you wait for:
 
 - **On a row:** block on it (`--on <qitemId>`), which clears when that row closes. Claiming it doesn't. A seat's
   answer, a decision of the lead's, a slice's release: each has a row that closes when it comes, so wait on that row.
-- **On `external:` only when no row stands for the wait:** CI, a merge, the person, a pause, another team:
+- **On `external:` only when no row stands for the wait:** CI, a merge, the person, another team:
   `rig queue block <row> --on external:<what> --wake-after <time> --continuation "<what to check when it fires>"`.
+- **A merge names its pull request:** `external:merge:<owner>/<repo>#<number>`, such as `external:merge:acme/api#42`,
+  one pull request to a gate. For several, block on the first still open and, when it wakes, on the next. Something
+  outside the seats may clear these gates as soon as the pull request merges or closes, with `rig queue resolve`,
+  which wakes the row with the news, so name the pull request exactly. Your own `--wake-after` stays as the backstop.
+- **Paused work holds no rows:** a pause lives in its mission's status and progress, not in the queue (the lead's
+  "Stop and pause"). Close a row whose work is paused, rather than blocking it.
 
 Block on what the work itself waits for, not on whatever is busy now: a slice that waits for another to merge blocks
-on the release manager's row for that slice, or on `external:<pull request> merge`, not on a builder's row that may
+on the release manager's row for that slice, or on that pull request's merge gate, not on a builder's row that may
 close first. A block on a row still takes a `--wake-after` as a backstop, in case its seat forgets to close it: within
 a slice (a builder's commit rows and rebase row, QA's and the reviewers' parked slice rows) it is 15m. Waits outside a
 slice keep their own times, such as the release manager's CI and merge waits and the lead's 24h on a goal.
