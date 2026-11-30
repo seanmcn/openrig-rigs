@@ -31,7 +31,8 @@ a row the lead sends to stand in for it. Every other row is closed once you have
 waits, blocked on the row that stands for what it waits for ("Waits"). A lead's row asking for a fix, a rebase or a
 slice to be handed on is done once the builder and QA seat have their rows, not when the slice or its mission ends.
 Never park a row on an `external:` wait nothing resolves, such as `external:mission-complete`: no seat clears it, so
-the row sits on your queue until someone notices.
+the row sits on your queue until someone notices. A row the lead sends to stand in for a mission's row waits as the
+planner's does ("Hand it on"), blocked on a row of the mission's, even when its body names an `external:` wait.
 
 A row meant for another seat you hand on to that seat with `rig queue handoff <row> --to <seat> --summary "<its
 summary>"`, and send no note back to whoever sent it. When you can't tell which seat a row is for, it goes to the lead.

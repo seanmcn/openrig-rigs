@@ -201,7 +201,10 @@ is nothing to wait for.
 ## Close the slice
 
 Once every one of the slice's pull requests is merged, approve it for delivery with
-`rig scope slice approve <slice> --scope delivery`.
+`rig scope slice approve <slice> --scope delivery`, then set `status: done` in the frontmatter of the `SPEC.md` in
+its folder (the `path` that `rig scope slice show <slice> --mission <mission> --json` gives). The approval leaves
+`status:` as it was, and `rig scope mission graph` counts a slice delivered only by that word: without it the slice
+stays in the ready set, and the clerk hands it on again.
 
 Then remove what the builder left in each repository the slice's `SPEC.md` lists under `repos:`: its worktree and
 its local branch. Run these against the clone, from outside the worktree you are removing:
