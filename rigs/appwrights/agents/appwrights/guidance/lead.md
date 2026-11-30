@@ -91,7 +91,7 @@ restarts, and keep it blocked:
 
 ```sh
 rig queue create --destination <your session> --summary "keep finding work" --body "<the person's words>"
-rig queue block <row> --on external:person --wake-after 24h --continuation "keep finding work until the person says stop"
+rig queue block <row> --on external:person --wake-after 1h --continuation "keep finding work until the person says stop"
 ```
 
 Each time a goal they picked is done (the planner hands you its result), find work again and offer three new options,

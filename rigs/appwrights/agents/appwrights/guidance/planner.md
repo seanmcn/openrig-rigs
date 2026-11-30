@@ -104,7 +104,7 @@ Park the goal's row until its missions are complete, on your row to the clerk fo
 that row open until the mission is complete, then hands it back to you, so its closing is your wake.
 
 ```sh
-rig queue block <the goal's row> --on <your row to the clerk for the mission> --wake-after 24h \
+rig queue block <the goal's row> --on <your row to the clerk for the mission> --wake-after 1h \
   --continuation "close with the result when the goal's missions complete"
 ```
 

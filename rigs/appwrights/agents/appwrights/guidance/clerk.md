@@ -96,7 +96,7 @@ the goal's row on it, so its closing is the planner's wake. Park it meanwhile on
 moves it on, with a long backstop:
 
 ```sh
-rig queue block <the planner's row> --on <that row> --wake-after 24h \
+rig queue block <the planner's row> --on <that row> --wake-after 1h \
   --continuation "hand on what's ready; hand back to the planner when <mission> is complete"
 ```
 

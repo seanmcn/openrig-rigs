@@ -192,7 +192,8 @@ When it wakes you, run `rig queue show <row> --full --json`, then check each of 
 
 - **Merged:** once every one of them is, close the slice, as below.
 - **Closed without merging:** tell the lead, who asks the person whether to stop the slice.
-- **Still open:** block again with the next wait: 10 minutes, then 15, then 30, then every 30 minutes after that.
+- **Still open:** block again with the next wait: every 10 minutes, so a slice the person merges is closed and
+  marked done within 10 minutes of the merge.
 
 If the person comments on or changes the pull request in the meantime, handle it as "The person's comments" says, and
 start the waits again at 5 minutes once it's ready again. When you merge it yourself, as the repository allows, there

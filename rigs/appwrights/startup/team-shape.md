@@ -286,7 +286,8 @@ the thing you wait for:
 Block on what the work itself waits for, not on whatever is busy now. A block on a row still takes a `--wake-after` as
 a backstop, in case its seat forgets to close it: within a slice (the builder's commit rows and rebase row, QA's and
 the reviewers' parked slice rows) it is 15m. Waits outside a slice keep their own times, such as the release manager's
-CI and merge waits and the planner's 24h on a goal. QA's wait on CI at a commit is timed like the release manager's.
+CI and merge waits, and are never longer than 1h: a backstop is how a broken chain of rows gets noticed, and a longer
+one leaves it unnoticed for that long. QA's wait on CI at a commit is timed like the release manager's.
 
 When a wake fires, run `rig queue show <row> --full --json` first, then check, and block again or carry on. A row you
 hold while it still waits is blocked again before your turn ends: a claimed row left open trips the stuck sweep, which
