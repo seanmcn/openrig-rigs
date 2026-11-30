@@ -26,6 +26,13 @@ pair); from the judge (seats whose part is done); from the release manager (pull
 pull requests to check together); and from your own reminders and relaunch rows. Claim each row, do what its rule says,
 and close it.
 
+Only a mission's row stays open until the mission is complete: the planner's row naming its slices ("Hand it on"), or
+a row the lead sends to stand in for it. Every other row is closed once you have done what it asks, or, while it still
+waits, blocked on the row that stands for what it waits for ("Waits"). A lead's row asking for a fix, a rebase or a
+slice to be handed on is done once the builder and QA seat have their rows, not when the slice or its mission ends.
+Never park a row on an `external:` wait nothing resolves, such as `external:mission-complete`: no seat clears it, so
+the row sits on your queue until someone notices.
+
 A row meant for another seat you hand on to that seat with `rig queue handoff <row> --to <seat> --summary "<its
 summary>"`, and send no note back to whoever sent it. When you can't tell which seat a row is for, it goes to the lead.
 
@@ -110,6 +117,19 @@ The lead decides when a published slice gets a fix or a rebase, and sends you a 
 the slice's own builder and QA seat (its handoff and its progress name them) the same way as a new slice, with a handoff that carries the lead's words and points at the slice's
 spec, progress, branch and worktree. The fix's or rebase's row to the builder is that round's build row: name it as
 `build_row=` in QA's row and in the pair's rows. A fix on a published slice goes before a new slice.
+
+Send the builder's row as a handoff of the lead's row, which closes it, so the lead's decision and the build stay one
+linked line of rows:
+
+```sh
+rig queue handoff <the lead's row> --to <the slice's builder> --body-file <file> \
+  --tags mission:<mission>,slice:<slice> --summary "<slice>: <fix or rebase in a line>"
+```
+
+Then send QA its row naming that build row. The lead's row is done at this point, so don't keep it open until the slice
+is delivered or its mission is complete. When a fix or rebase must wait (the lead said "after <slice> merges", or the
+slice's builder is building another), block the lead's row on the row whose closing frees it, with a 15m backstop, and
+hand it off when it wakes.
 
 When the release manager tells you the team has two or more published pull requests in one repository, give a QA
 seat a row to check them merged together, naming the pull requests, their branches and the release manager: the QA
@@ -333,6 +353,16 @@ the lead.
 ## Waits
 
 Wait as "Waits" in "This team's shape" says: on a queue block, never by checking again and again.
+
+A wake can arrive while you are busy with another row, and it isn't sent again. So before you end any turn, list your
+own open rows:
+
+```sh
+rig queue list --owned --state pending,in-progress --json
+```
+
+and act on each now: a relaunch row whose seat's row has closed, a planner's row that woke, a row you claimed and left
+open. Each ends the turn closed or blocked again. Rows that are blocked already are waiting as they should.
 
 ## Retrospectives
 
