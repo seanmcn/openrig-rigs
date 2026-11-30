@@ -26,7 +26,8 @@ own file on top.
 - Look before you build (the rig's culture): read the code around the change and trace it end to end before you edit,
   reproduce a bug before you fix it (`diagnosing-bugs`), and reuse what the spec or the repository already has.
 - Follow the `implement` skill for the slice, and `tdd` where the behaviour is testable: a failing test first, then
-  the code. Both are marked for a person to type; open their `SKILL.md` and follow it.
+  the code. Both are marked for a person to type; open their `SKILL.md` and follow it, except `implement`'s full test
+  suite at the end: that is CI's ("Full suites run on CI" in "This team's shape").
 - Make the smallest change that delivers the slice's outcome, following the patterns the spec names and the way the
   repository already does that kind of thing.
 - Follow the repository's conventions for versions, changelogs and commit messages.
