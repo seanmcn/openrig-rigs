@@ -69,8 +69,16 @@ rig proof add <slice> --mission <mission> --artifact-type <rev1-r1|rev1-r2> --ve
 Set `--evidences` to the comma-separated, 1-based numbers of the slice's proof-contract items this drop covers
 (for example, `1,3`). Use `--self-check` to attest that you inspected the proof and describe what it showed.
 
-Send findings to the builder and a short verdict, with what you ran, to the judge. If you cannot reach the daemon,
-write the report on your screen under a clear heading.
+Your findings reach the builder in the note you close the commit's row with ("Claim and close each commit's row").
+Send a short verdict, with what you ran, to the judge as a queue row of its own: the judge acts only on verdict rows.
+
+```sh
+rig queue create --destination <the judge the clerk's row names> --body-file <file> \
+  --mission <mission> --slice <slice> --summary "<slice>: <verdict> at <short commit> (<rev1-r1|rev1-r2>)"
+```
+
+Never send a verdict or findings with `rig send`: a seat's guards hold a message sent while it is mid-turn, and it may
+never reach the judge. If you cannot reach the daemon, write the report on your screen under a clear heading.
 
 ## Claim and close each commit's row
 

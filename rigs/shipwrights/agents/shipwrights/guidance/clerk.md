@@ -88,7 +88,10 @@ and who has it, and count the slice as dealt with. Hand on each other one that i
 
 Write the handoff to a file that names the slice, the repository, the worktree path on a line of its own
 (`worktree_path=<path>`, the slice's path in "Worktrees" in "This team's shape"), the builder, the QA seat, the judge (with more than one, the one with the fewest open rows)
-and you, the slice's clerk (`clerk=<your session>`). Send the builder its build row:
+and you, the slice's clerk (`clerk=<your session>`). Copy each seat's address into the file from the `rig ps` output
+you chose the seats from (`canonicalSessionName`, such as `quality-qa-1@<rig>`), never from memory or from the members
+in "This team's shape". The builder sends its commits to the QA address your file names, so a wrong one strands both
+your row and every commit row after it. Send the builder its build row:
 
 ```sh
 rig queue create --destination <builder session> --body-file <file> \
