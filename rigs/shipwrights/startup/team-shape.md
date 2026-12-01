@@ -3,7 +3,7 @@
 Every seat reads this. It names the team's roles, which of them can have more seats or fewer, and how to find a role's
 seats. Seats are found by role, never by a name you remember: the team may have grown since this file was written.
 
-| Role | Profiles | Pod | Seats in the default team | Can grow | Fewest seats |
+| Role | Profiles | Pod | Members in the default team | Can grow | Fewest seats |
 | --- | --- | --- | --- | --- | --- |
 | Lead | `lead-claude`, `lead-codex` | `orch` | `lead` | No | 1 |
 | Peer | `peer-claude`, `peer-codex` | `orch` | `peer`, on either runtime | No | 1 |
@@ -15,6 +15,11 @@ seats. Seats are found by role, never by a name you remember: the team may have 
 | Code reviewer | `code-reviewer-claude`, `code-reviewer-codex` | `review` | `reviewer-1`, `reviewer-2`, one on each runtime | Yes, keeping both runtimes | 2, one on each runtime |
 | Judge | `judge-claude`, `judge-codex` | `review` | `judge-1` | Yes, rarely needed | 1 |
 | Release manager | `release-manager-claude`, `release-manager-codex` | `release` | `manager-1` | Yes, rarely needed | 1 |
+
+The members above are not addresses. A seat's address is its pod and member joined by a hyphen, then the rig:
+`quality-qa-1@<rig>`, never `qa-1@<rig>`. OpenRig accepts a row for an address no seat has, and the row sits undelivered
+until the stuck sweep finds it, so copy every address from `rig ps` ("Find a role's seats"), never write one from this
+table or from memory.
 
 Each role has one profile per runtime: the `-claude` one for a seat on Claude Code, the `-codex` one for a seat on
 Codex. Both carry the same guidance; they differ only in the model and effort they suggest. The default team has

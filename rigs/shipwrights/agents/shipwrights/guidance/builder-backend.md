@@ -64,8 +64,11 @@ the lead as a note.
 
 ## Hand it to QA, then to review
 
-Commit, then hand the commit to the slice's QA seat with a queue row: the commit, the worktree path, what changed, what
-you ran and what the change reaches.
+Commit, then `git fetch origin` before every handoff, a fix's as much as the first. Until the pull request is open, if
+the slice's base branch has moved, rebase onto it and re-run the checks first, as "Keep the branch current" says: a
+commit handed over on an old base comes back as a rebase row. Then hand the commit to the slice's QA seat, at the
+address your build row names, with a queue row: the commit, the worktree path, what changed, what you ran and what the
+change reaches. If `rig ps --nodes --rig <rig>` has no seat at that address, ask the clerk before you send it.
 
 ```sh
 rig queue create --destination <the QA seat> --summary "<slice>: check <short commit>" --body-file <file> \
