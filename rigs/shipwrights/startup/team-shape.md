@@ -121,7 +121,9 @@ later work to. Wherever a role file says "the clerk", it means the slice's clerk
   the lead, which asks the person. When the person agrees, the clerk pairs two reviewers on that runtime.
 - **After publishing:** a failing CI run or a conflict goes to the lead, which decides the fix or when to rebase and
   sends it to the clerk. The clerk gives it to a free builder of the slice's kind and a free QA seat, the same ones
-  when they are free, and to a free review pair again when the slice's own diff changes.
+  when they are free, and to a free review pair again when the slice's own diff changes. A rebase that waits for
+  another pull request to merge holds no seat until it has: only the clerk's row waits, on that merge. Each round ends
+  at the judge's judgement of its commit, which releases its seats, as the first round's does.
 - **Planner:** the person's goals come to the clerk, and the lead sends it each slice to re-cut, survey for work and
   question that needs reading code. The clerk hands each to a free planner, and passes the lead a goal its rules don't
   settle.

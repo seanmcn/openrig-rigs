@@ -130,8 +130,8 @@ rebased commit to QA, block the rebase row on QA's row, as after any handoff:
 rig queue block <the rebase row> --on <QA's row> --wake-after 15m --continuation "check QA's row for the rebased <commit>"
 ```
 
-Once QA has passed it and you've handed it on (to a review pair if the diff changed, otherwise to the judge), close the
-rebase row:
+A fix's or a rebase's row is that round's build row: QA and the pair park on it, so keep it open, as your first build
+row, until the clerk tells you the judge has released the round's seats. Then close it:
 
 ```sh
 rig queue update <the rebase row> --state done --closure-reason no-follow-on --note "rebased onto <base> at <commit>"

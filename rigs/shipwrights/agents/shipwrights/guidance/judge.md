@@ -116,6 +116,8 @@ is complete. A slice the lead decided reaches the release manager the same way o
 
 When a published slice gets a fix or a rebase, the builder tells you the new commit once QA has passed it, and once
 a new review pair has too if the slice's own diff changed. Judge it there, then tell the release manager to push it.
+Then release that round's seats, as "Release the seats" says: a round ends at your judgement of its commit, as the
+first did, and the next fix or rebase goes to whichever seats are free then.
 
 The release manager writes the pull-request description from the record. When it asks you for something the
 description needs that the record doesn't hold, such as a judgement's reason or how a disagreement was settled, record
