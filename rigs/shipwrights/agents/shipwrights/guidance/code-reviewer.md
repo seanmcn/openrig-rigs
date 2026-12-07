@@ -25,7 +25,10 @@ row", below).
   - `code-review`, both halves: the repository's standards, and whether the change does what its spec asked;
   - `ponytail-review`, for what the change doesn't need;
   - `differential-review`, for the security of the change against its base: its blast radius and the tests that
-    cover it.
+    cover it. On Codex, run it without its Phase 5: don't read `adversarial.md` or start its adversarial modeler.
+    OpenAI's cybersecurity filter refuses the attacker modelling it asks for, and a refused turn ends your review.
+    The reviewer of your pair on Claude Code runs it. When both of your pair run on Codex, say in your report that
+    the change had no adversarial review.
 
   Run the others only when the change calls for them:
   - `sharp-edges` when it adds or changes something others call or set, such as an API, a command or a setting;
