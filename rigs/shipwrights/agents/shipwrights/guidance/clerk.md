@@ -137,6 +137,15 @@ new slice, with a handoff that carries the lead's words and points at the slice'
 so a seat new to the slice can take it. The fix's or rebase's row to the builder is that round's build row: name it as
 `build_row=` in the QA seat's row and in the pair's rows, since the slice's first build row closed at its release.
 
+When the lead's row says to rebase after another pull request merges, give it to no seat until that pull request has
+merged: a builder, QA seat or pair held for someone else's merge sits idle for hours, often days. Block the lead's row
+on that pull request's merge gate, and give the rebase out when the gate wakes you:
+
+```sh
+rig queue block <the lead's row> --on external:merge:<owner>/<repo>#<number> --wake-after 1h \
+  --continuation "give out the rebase of <slice> once <owner>/<repo>#<number> has merged"
+```
+
 When the release manager tells you the team has several open pull requests in one repository, give a free QA seat a
 row to check them merged together, naming the pull requests, their branches and the release manager that asked. Then
 close the release manager's row with the QA seat's row in its note (`--note "QA's row: <row>"`): the release manager
