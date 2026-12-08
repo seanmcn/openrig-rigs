@@ -124,7 +124,9 @@ the conflicts and re-run the checks, so the commit that is judged is the one tha
 the pull request is open, rebase only when the clerk sends you a rebase row. Hand the rebased commit to QA saying it is
 a rebase: onto which base, and whether `git range-diff` shows the slice's own diff changed, so QA can scope its checks.
 Once QA passes it, have it reviewed again only if the diff changed: before the pull request is open, by the slice's
-pair; after, by a new pair you ask the clerk for. If the diff didn't change, tell the judge the new commit, so it can
+pair; after, by a new pair you ask the clerk for. When it changed only where you resolved conflicts ("A conflict-only
+rebase" in "This team's shape"), say so in your row to the clerk and in the commit row, naming the files you resolved:
+one reviewer reviews it instead of a pair. If the diff didn't change, tell the judge the new commit, so it can
 judge it there citing the earlier reviews. A conflict that needs a judgement about someone else's change goes
 to the lead.
 

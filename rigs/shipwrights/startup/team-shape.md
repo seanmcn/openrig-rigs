@@ -111,7 +111,9 @@ later work to. Wherever a role file says "the clerk", it means the slice's clerk
   until the judge has judged it, QA parking its row between commits.
 - **Review pair:** when QA first records PASS on the slice, the builder asks the clerk, which names two free code
   reviewers on different runtimes and sends each a row for the slice. They hold it, parked between commits, through
-  every fix round, until the judge has judged the slice and sent it on.
+  every fix round, until the judge has judged the slice and sent it on. A reviewer whose slice is between commits (its
+  pair row parked, and no commit row of that slice open for it) may be named to one more slice's pair, so a fix round
+  doesn't hold two reviewers idle: it takes commit rows in the order they arrive, and holds pairs on two slices at most.
   When the team setting "One-runtime review pairs while a runtime is out" is on and `rig ps` shows every reviewer on
   one runtime at its usage limit, the clerk may pair two reviewers on the other runtime instead: two
   different models, one a model tier above the builder's. It checks at every new pairing, so new pairs go back to one of
@@ -121,7 +123,8 @@ later work to. Wherever a role file says "the clerk", it means the slice's clerk
   the lead, which asks the person. When the person agrees, the clerk pairs two reviewers on that runtime.
 - **After publishing:** a failing CI run or a conflict goes to the lead, which decides the fix or when to rebase and
   sends it to the clerk. The clerk gives it to a free builder of the slice's kind and a free QA seat, the same ones
-  when they are free, and to a free review pair again when the slice's own diff changes. A rebase that waits for
+  when they are free, and to a free review pair again when the slice's own diff changes, or to one reviewer for a
+  conflict-only rebase ("A conflict-only rebase"). A rebase that waits for
   another pull request to merge holds no seat until it has: only the clerk's row waits, on that merge. Each round ends
   at the judge's judgement of its commit, which releases its seats, as the first round's does.
 - **Planner:** the person's goals come to the clerk, and the lead sends it each slice to re-cut, survey for work and
@@ -182,6 +185,18 @@ A docs-only fix goes only to the seat that raised the finding it answers, and to
 QA's proof covered. Its commit row says it is docs-only and names the lines it changed. The other seats' PASSes at the
 commit before it carry forward once the judge has read the diff and agrees. Every other fix commit goes to QA and then
 to both reviewers.
+
+## A conflict-only rebase
+
+A rebase is conflict-only when `git range-diff` shows the slice's commits unchanged except where it resolved
+conflicts with the new base. When unsure, it isn't conflict-only.
+
+Once QA passes it, a conflict-only rebase goes to one reviewer, not a pair: one of the slice's earlier pair when it is
+free, otherwise any free reviewer. It reviews the range-diff and each resolved conflict against both sides, not the
+whole slice. The builder's commit row says it is a conflict-only rebase and names the files whose conflicts it
+resolved. The pair's PASSes at the commit before the rebase carry forward once that reviewer has passed the rebase and
+the judge has read the range-diff and agrees. A resolution that changes what either side does is still conflict-only
+when it keeps both sides' intent, and the reviewer says how; when it doesn't, the rebase goes to a pair.
 
 ## Fresh seats and long-lived seats
 

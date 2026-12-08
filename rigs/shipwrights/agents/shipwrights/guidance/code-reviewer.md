@@ -123,6 +123,15 @@ rig queue block <your slice row> --on <the build row> --wake-after 15m \
 
 The clerk's pair row names no commit: each commit, the first included, comes from the builder as a commit row.
 
+While your slice is between commits, the clerk may name you to a second slice's pair. Hold both: park each slice row
+on its own build row, take commit rows in the order they arrive, and record each verdict against its own slice. Close
+each slice row when the clerk tells you the judge has released you from that slice.
+
+A row that says you review a conflict-only rebase ("A conflict-only rebase" in "This team's shape") is a pair of one.
+Review the range-diff (`git range-diff <old base>..<old head> <new base>..<new head>`) and each conflict the builder
+resolved against both sides, not the whole slice. Say in your verdict whether each resolution keeps both sides' intent;
+when one doesn't, FAIL it and say the rebase needs a pair.
+
 The builder's next commit comes as a row of its own, so leave your slice row parked while you review it. When the
 timer wakes you and no new commit row is waiting (`rig queue list --destination <your seat> --state pending`), park
 the row again. When the clerk tells you the judge has released you, close it as below.
