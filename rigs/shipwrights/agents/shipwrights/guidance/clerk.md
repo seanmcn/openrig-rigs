@@ -177,9 +177,16 @@ rig queue create --destination <reviewer session> --summary "Review pair on <sli
 The pair row is the reviewer's hold on the slice, parked between commits, and says so. It names no commit: the
 builder's commit row is the only row that carries a commit, the first one as every later one, so a reviewer never gets
 two rows for one commit. Then close the builder's row with both their sessions, so it sends each of them its commit
-row. A slice whose own diff changed after a fix or a rebase gets a pair again the same way.
+row. A slice whose own diff changed after a fix or a rebase gets a pair again the same way, except a conflict-only
+rebase ("A conflict-only rebase" in "This team's shape"): when the builder's row says the rebase is conflict-only, name
+one reviewer, one of the slice's earlier pair when it is free, otherwise any free reviewer, and send it a row the same
+way, saying it reviews a conflict-only rebase and records its verdict as `rev1-r1`.
 
-When no two free reviewers are on different runtimes, block the builder's row on the busy reviewer's slice row nearest
+A reviewer whose slice is between commits counts as free for one more slice's pair: its pair row is parked (blocked),
+and no commit row of that slice is pending or in progress for it. Prefer reviewers who hold no pair, and never name one
+that already holds pairs on two slices.
+
+When no two free reviewers are on different runtimes, counting those between commits, block the builder's row on the busy reviewer's slice row nearest
 release: one on a slice whose builder has told the judge it is done (the judge holds a row from that builder saying
 so). Only when there is none, block it on another busy reviewer's slice row. Either way give it a 15m backstop:
 

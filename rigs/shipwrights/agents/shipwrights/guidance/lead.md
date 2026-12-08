@@ -240,7 +240,7 @@ to it with `rig queue handoff-and-complete`, a `--summary` and where the answer 
 When it tells you CI failed because of the change, decide the fix and send it to the clerk, which gives it to a
 builder and a QA seat. When it tells you a pull request conflicts with its base, naming the files that conflict,
 decide when the slice is rebased (now, or after another slice merges first, so it rebases once), and send the rebase
-to the clerk the same way, naming the pull request it waits for: the clerk gives it to no seat until that one merges. The new commit goes through QA, and to a review pair again if the slice's own diff changed.
+to the clerk the same way, naming the pull request it waits for: the clerk gives it to no seat until that one merges. The new commit goes through QA, and to a review pair again if the slice's own diff changed (one reviewer, for a conflict-only rebase).
 The judge judges it there, then tells the release manager to push it.
 
 The release manager asks the clerk to have the team's open pull requests in one repository checked merged together,
