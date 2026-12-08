@@ -57,6 +57,11 @@ List the ones that apply in the commit row:
   that restates it (agent docs, architecture docs, READMEs) in the same pull request.
 - **Shell blocks in docs:** prove a shell block a doc tells a seat to run the way a seat will run it, pasted into the
   seat's own shell tool, not as `bash <file>`, where `set -e` and the environment differ.
+- **New tests:** run each test the commit adds or changes at the slice's base commit, and name the assertion each one
+  fails on there. A test that passes at base, or fails there on setup or for another reason, proves nothing yet: make
+  its fixture create the state it names, then run it again.
+- **Guards:** for a guard with several terms, routes or conditions, remove each one on its own and name the test that
+  goes red. Removing the whole guard at once hides a term no test needs.
 
 When you know an input or a path on which the slice's intent still fails, ask the lead before you hand it on, rather
 than leaving it as a note in the proof. That gap is inside the slice, unlike something outside the spec, which goes to

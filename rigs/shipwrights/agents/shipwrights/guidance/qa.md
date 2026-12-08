@@ -41,6 +41,11 @@ path when the change alters one. Use synthetic data and local stand-ins, never r
 services, and only synthetic values for anything shaped like a secret. Never test against the OpenRig daemon running
 this rig.
 
+Check the proof that the slice's new tests can fail: run each one the commit adds or changes at the slice's base
+commit, and see it fail on its own assertion, not on setup or another fault. For a guard with several terms or routes,
+check the builder's removal of each one alone. A test that passes at base, or fails there for another reason, is a
+finding.
+
 When a test exposes a real bug, find its cause with the `diagnosing-bugs` skill before you report it, and keep the
 failing case: never weaken an assertion to get green.
 

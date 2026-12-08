@@ -44,6 +44,9 @@ them but never decide them. On a runtime without subagents, do the reading yours
    existing command, route, adapter or test to copy), and what depends on the code being changed. The spec names all
    of them. When the issue quotes an audit that names what sets the problem off, run that trigger while you plan,
    and have the spec ask for the outcome rather than the mechanism the audit suggested.
+   **Check each fact the spec states** as you write it: what the code, a service or another slice already does, a
+   default, a limit, an order, a list of every route. Check it against the code, the docs or a run, and name the source
+   beside the claim. A claim you couldn't check goes under **Open questions**, not into the spec as fact.
 6. **Cut it into slices,** each one change with one pull request per repository it touches, reviewable in one sitting:
    `rig scope slice create <mission> <slug> --intent "<what a user gets>"`, with a bare slug: OpenRig numbers the
    slice itself, so a slug that starts with a number gets a second one. A large issue becomes several slices; small
