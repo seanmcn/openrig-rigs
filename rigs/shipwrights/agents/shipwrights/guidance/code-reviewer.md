@@ -47,7 +47,8 @@ row", below).
   way it parses them, not on what an intermediate function returns.
 - A change that adds a refusal, a prompt or a required step needs its case: who is harmed, how, and what it costs
   everyone else.
-- Run the tests that bear on the change, and the linter, in your worktree, and name it.
+- Run your reproducers and the tests that bear on the change, and the linter, in your worktree, and name them. Never
+  the full suite, and one run at a time, sub-agents included, as "Full suites run on CI" in "This team's shape" says.
 
 ## Report
 
