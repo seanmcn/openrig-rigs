@@ -289,6 +289,13 @@ the reviewers' parked slice rows) it is 15m. Waits outside a slice keep their ow
 CI and merge waits, and are never longer than 1h: a backstop is how a broken chain of rows gets noticed, and a longer
 one leaves it unnoticed for that long. QA's wait on CI at a commit is timed like the release manager's.
 
+A slice's work is never parked for longer than 15m on a timer alone. When the lead or the clerk holds it until
+something else happens (another slice's fix merges, a deploy goes out, a rebase comes), that is a hold, not the
+person's pause: the row asking for it names the row whose closing ends it, and each seat blocks on that row with the
+15m backstop, so the hold ends the moment its cause does. A hold that names no row is a question: ask its sender which
+row ends it, rather than blocking on `external:` or on someone remembering to say "resume". Only the person's pause
+waits on `external:paused`.
+
 When a wake fires, run `rig queue show <row> --full --json` first, then check, and block again or carry on. A row you
 hold while it still waits is blocked again before your turn ends: a claimed row left open trips the stuck sweep, which
 tells the lead.

@@ -171,6 +171,11 @@ person asked for exactly that.
   close the slice's draft pull request ("A slice's pull request" in "This team's shape"). Close the slice with
   `rig scope slice close <slice> --reason <reason>` once its rows are closed, and tell the clerk the slice is stopped,
   so it relaunches its seats. If the person might want it back, pause it instead (below).
+- **Hold:** you want a slice to wait for something else, such as another slice's fix merging or a deploy going out.
+  That is yours to sequence, not a pause: name the row whose closing ends the hold (the fix's build row, the release
+  manager's merge row) in your row to the clerk, which passes it to each seat on the slice, and each blocks on that row
+  with the 15m backstop ("Waits" in "This team's shape"). Never hold a slice "until I say resume": no row closes when
+  you mean to, and its seats sit until their timers fire.
 - **Pause:** the person wants a slice or a mission held. Each seat holding one of its rows blocks it with
   `rig queue block <row> --on external:paused --wake-after <a long time> --continuation "<the person's words>"`: block
   yours, and ask the other seats to block theirs, the release manager included, which notes the pause on the pull
