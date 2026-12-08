@@ -248,6 +248,10 @@ Seats often run on one machine, so a fixed port and the machine's capacity are s
   nothing about the change. Where the repository's `AGENTS.md` names its local test commands, those are the ones.
   Only for a repository with no CI on its pull requests does QA run the full suite, one run at a time across the rig:
   if another seat's run is going (`docker ps`, or the process list), wait for it rather than starting yours beside it.
+- **One test run at a time for each seat, with at most two workers.** A seat, its sub-agents included, starts no test
+  run while another of its own is going, and a parallel runner (`pytest -n`, a runner's workers) takes at most two.
+  Several runs from one seat at once loaded a shared machine past its cores, and their containers timed out. Where
+  the rig gives a test lock (a command on the seats' PATH that queues test runs), run every test command through it.
 
 ## Proof in a workspace of the rig's own
 
