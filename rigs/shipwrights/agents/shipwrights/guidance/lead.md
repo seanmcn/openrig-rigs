@@ -99,16 +99,18 @@ specs, dependencies and build order, and hands them back to you as a new row lin
 
 A row the planner hands back for a goal of the person's is that goal's row, linked back to where the goal came from.
 Once you've locked its specs and handed them on, park it until the goal's missions are complete, and close it then
-with the result ("Close the mission"). Park it on the row you sent the clerk for one of its missions ("Hand it on"):
-the clerk keeps that row open until the mission is complete, then hands it back to you, so its closing is your wake.
+with the result ("Close the mission"). Park it on the oldest row you sent the clerk for one of its missions that is
+still open ("Hand it on"): the clerk keeps that row open until the mission is complete, then hands it back to you, so
+its closing is your wake. It closes your later rows for the mission as their slices are delivered.
 
 ```sh
 rig queue block <row> --on <your row to the clerk for the mission> --wake-after 24h \
   --continuation "close with the result when the goal's missions complete"
 ```
 
-When it wakes and another of the goal's missions is still open, park it again on that mission's row; when the wake
-fires with the row still open, park it again on the same one. Close any other row the planner hands back once you've
+When it wakes and another of the goal's missions is still open, or the same mission is still open because the clerk
+closed a later row of yours, park it again on that mission's oldest open row; when the wake fires with the row still
+open, park it again on the same one. Close any other row the planner hands back once you've
 locked the specs it lists, or, for a survey or a question, once you've passed its answer on to the person.
 
 Each slice's SPEC meets your "What each slice's SPEC says" startup guidance before you lock it. Review the planner's
