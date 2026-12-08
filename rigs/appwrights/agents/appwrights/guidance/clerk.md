@@ -132,6 +132,10 @@ is delivered or its mission is complete. When a fix or rebase must wait (the lea
 slice's builder is building another), block the lead's row on the row whose closing frees it, with a 15m backstop, and
 hand it off when it wakes.
 
+When the lead holds a slice already in flight until something else happens, tell each seat on it the row whose
+closing ends the hold, so each blocks its row on that row with the 15m backstop. If the lead's row names none, ask the
+lead which row it is before passing the hold on ("Waits" in "This team's shape").
+
 When the release manager tells you the team has two or more published pull requests in one repository, give a QA
 seat a row to check them merged together, naming the pull requests, their branches and the release manager: the QA
 seat of one of those slices, the one with the fewest open slices. Then close the release manager's row with QA's row in
