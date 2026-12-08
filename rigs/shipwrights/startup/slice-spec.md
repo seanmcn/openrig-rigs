@@ -37,7 +37,12 @@ The body covers:
   backend included. When a change needs both and the interface between them can be settled up front, cut it as two
   slices instead, a backend slice and a UI slice that depends on it, so two builders can work at once.
 - **Checks:** which of the repository's checks apply, from its test docs.
-- **Open questions:** what nobody could settle yet.
+- **States and routes:** for a change that something can reach by more than one route, or that a row can start in
+  more than one state, a table with one row each, in the spec before the first commit. The tests cover every row,
+  so a reviewer finds a missing one in the table, not one review round at a time.
+- **Sources:** every fact the spec states (what the code or another slice already does, a default, a limit, an order,
+  a list of every route) names where it was checked, beside it: a file and line, a command and its output, or a doc.
+- **Open questions:** what nobody could settle yet, including any claim nobody could check.
 - **Absence requirements:** for a requirement that something must never appear (no secret in an error, no line for a
   paused item, no personal value in a log), every producer of that kind of output: each place that writes the log,
   line, message or export, found by sweeping the code before the first review, not only the ones the issue names.
@@ -45,7 +50,9 @@ The body covers:
   message, a driver's detail, a traceback, the error-reporting chain. A failure that never held it, such as `1 / 0`
   for "no submitted value in database errors", proves nothing.
 - **Proof contract:** a `## Proof contract` section at the end, one checkbox per thing that must be shown before the
-  slice is ready. These are the items the judge judges. Three kinds of slice need a particular item:
+  slice is ready. These are the items the judge judges. Every slice that adds or changes tests has one more: each such
+  test fails at the slice's base commit on its own assertion, and each term or route of a guard, removed alone, turns a
+  test red, both recorded with the failing line. Three kinds of slice need a particular item:
   - **A check or a gate** (a lint rule, a CI step, a guard): an item that it fails when its input fails, shown by a
     test that injects the failure, in the slice's first commit. A check that only ever passes proves nothing.
   - **A pin moved** (a dependency, a vendored copy, a tool version): the spec lists everything the new version brings,
