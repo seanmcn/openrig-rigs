@@ -61,7 +61,13 @@ List the ones that apply in the commit row:
   fails on there. A test that passes at base, or fails there on setup or for another reason, proves nothing yet: make
   its fixture create the state it names, then run it again.
 - **Guards:** for a guard with several terms, routes or conditions, remove each one on its own and name the test that
-  goes red. Removing the whole guard at once hides a term no test needs.
+  goes red, at the commit you hand over: a claim measured at an earlier commit says nothing about this one. Removing
+  the whole guard at once hides a term no test needs.
+- **The spec's starts:** before your first commit to QA, go through every start, state and route the spec lists, row
+  by row, and name the test that arranges it with rows in it and asserts its outcome. A listed start with no test, an
+  arrangement that leaves its tables empty, or a state missing from the list caused more fix rounds than anything else
+  in one day's slices. When the spec doesn't say which movements an event can see and which only the stored rows
+  show, ask the lead before you build.
 
 When you know an input or a path on which the slice's intent still fails, ask the lead before you hand it on, rather
 than leaving it as a note in the proof. That gap is inside the slice, unlike something outside the spec, which goes to
@@ -97,7 +103,9 @@ with your row blocked on it. Ask again the same way after a fix or a rebase of a
 diff: its first pair was released when the judge sent the slice on. The clerk closes it with the two code reviewers'
 sessions: hand them that commit, a commit row each. The clerk's row to each reviewer is its hold on the slice and
 names no commit; your commit row is the only row that carries a commit, for the first commit as for every later one.
-Never send a reviewer a slice row of your own. Their findings come straight back to you. Fix them in a new commit, which
+Never send a reviewer a slice row of your own, and never quote one reviewer's findings in a row to the other: name
+the findings a commit answers by their ids, and let each reviewer read the other's only after recording its own.
+Their findings come straight back to you. Fix them in a new commit, which
 goes to QA first and then back to both reviewers, saying which finding it answers, unless it is
 docs-only: then hand it on as "A docs-only fix" in "This team's shape" says. If a finding is wrong, say why, with
 what you ran and saw. A disagreement you and the reviewer or QA can't settle goes to the judge, with both sides' case.
