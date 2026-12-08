@@ -113,9 +113,19 @@ row on that slice (or its pull request's merge gate, `external:merge:<owner>/<re
 closed). Each time the row wakes, hand on what
 is ready and block it again on what the rest still wait for, before your turn ends.
 
-Keep the lead's row open after every slice it names is handed on or sent back to the lead as taken, until the mission
-is complete: the lead parks the
-goal's row on it, so its closing is the lead's wake. Park it meanwhile on a row of the mission's whose closing moves
+The oldest of the lead's open rows for a mission is the mission's row. Keep it open after every slice it names is
+handed on or sent back to the lead as taken, until the mission is complete: the lead parks the
+goal's row on it, so its closing is the lead's wake. A later row from the lead for the same mission, such as more
+slices locked or an order to hand some on first, is not the mission's row: close it once every slice it names is
+delivered or sent back as taken, naming their pull requests and the mission's row, and park it like the mission's row
+until then:
+
+```sh
+rig queue update <the later row> --state done \
+  --note "every slice it names is delivered: <its merged pull requests>; the mission's row is <row>"
+```
+
+Park the mission's row meanwhile on a row of the mission's whose closing moves
 it on: the build row of a slice not yet released, or, once every slice is released, the release manager's publish row
 for a slice not yet delivered, which the judge's release row names and which closes on delivery. A wait that long is
 outside a slice, so give it a long backstop:
@@ -413,7 +423,8 @@ rig scope mission progress <mission> --add "<slice> published: <pull request lin
 rig scope mission progress <mission> --add "<slice> delivered: <its merged pull requests>"
 ```
 
-Then relaunch the release manager that delivered it, as "Release the seats" says.
+Then relaunch the release manager that delivered it, as "Release the seats" says, and close each later row of the
+lead's for the mission whose slices are now all delivered or taken ("Hand it on").
 
 When the last slice of a mission is delivered (`rig scope mission graph <mission>` shows none left), record the
 mission complete: set its status to `complete` the same way you set it `active`, by editing `metadata.status` in its
