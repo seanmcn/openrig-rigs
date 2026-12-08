@@ -21,6 +21,11 @@ The members above are not addresses. A seat's address is its pod and member join
 until the stuck sweep finds it, so copy every address from `rig ps` ("Find a role's seats"), never write one from this
 table or from memory.
 
+The same holds for every fact a row states: a commit, a count, a seat's runtime or model, a pull request's state. Read
+each from its source as you write the row (`git rev-parse`, the command's own output, `rig ps`, `gh pr view`), never
+from memory or an earlier row. Rows that carried a pre-rebase commit, a count nobody had read, an earlier reviewer's
+runtime or a pull request named open after it had merged each cost a round.
+
 Each role has one profile per runtime: the `-claude` one for a seat on Claude Code, the `-codex` one for a seat on
 Codex. Both carry the same guidance; they differ only in the model and effort they suggest. The default team has
 enough seats for two slices at once. A rig grows the roles its work needs, and can shrink a role to its fewest seats.
@@ -267,6 +272,16 @@ Seats often run on one machine, so a fixed port and the machine's capacity are s
   run while another of its own is going, and a parallel runner (`pytest -n`, a runner's workers) takes at most two.
   Several runs from one seat at once loaded a shared machine past its cores, and their containers timed out. Where
   the rig gives a test lock (a command on the seats' PATH that queues test runs), run every test command through it.
+- **Shell habits that cost reruns.** Each of these cost a seat a rerun or a wait that never ended:
+  - Wait on a process by its PID, or on a file it writes when done. `pgrep -f` and `pkill -f` match the shell running
+    them, so a wait loop on a pattern never ends.
+  - Read a run's result from its exit status and its summary line. Grepping its log for "failed", or reading its first
+    lines, misses failures reported in other words or further down.
+  - Run a command that may outlast your tool's foreground limit (Claude Code's is 10 minutes) in the background with
+    its log in a file, and wait for it to exit, rather than letting the limit cut it off.
+  - A script that edits code to test it (a mutation or fault run) sets `PYTHONDONTWRITEBYTECODE=1`: an edit of the
+    same size within the same second reuses the old bytecode, and the run tests the code you didn't mean to.
+  - Give `rig proof add --candidate-sha` the full `git rev-parse` output: it stores a typo unchecked.
 
 ## Proof in a workspace of the rig's own
 
