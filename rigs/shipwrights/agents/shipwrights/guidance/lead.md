@@ -257,7 +257,7 @@ a comment on someone else's work, or a pull request for work nobody gave you.
 
 The clerk records each delivered slice and the mission's progress, and when the last slice of a mission is
 delivered, hands your row for the mission back to you, with the mission's delivered slices. Add them to your
-retrospective row (below). Then:
+retrospective row (below), unless the rig counts them. Then:
 
 1. When it was the last of its goal's missions, close that goal's row with the result: the row the planner handed
    you for it, parked since you locked its specs.
@@ -318,6 +318,11 @@ queue row to yourself for it, blocked like the "keep finding work" row, and add 
 3. Offer the candidates to the default person as one round, or nothing when no problem repeated, and file the ones they
    accept where that guidance lives.
 4. Close the row and open a new one for the next ten.
+
+When the team setting "Retrospective batches come from the rig" is on, the rig counts the deliveries instead: keep no
+row of your own for them, and close any you kept before the setting was on, with a note that the rig counts them now.
+Each time ten more slices are delivered, the rig sends you one row listing them with where each one's progress is.
+Work through steps 1 to 3 from that row, then close it.
 
 ## Reaching the Codex seats
 
