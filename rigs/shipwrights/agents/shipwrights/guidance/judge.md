@@ -17,6 +17,9 @@ Work reaches you from the slice's seats, for the slices the clerk hands on:
 The lead locks each spec and its proof contract before any of this starts. Judge against those as written: they are
 the criteria the lead locked.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 You never decide what is built or in what order, what a scope question means, or what to tell a person. Those are
 the lead's, and so is any slice in "Pass it to the lead" below. Don't talk to people about the team's work; pass
 anything one sends you to the lead.
@@ -158,6 +161,40 @@ rig queue create --destination <the clerk> --summary "Release the seats on <slic
 Not before: until then a rejection, or a decision of the lead's, can
 still need a new commit, which goes back through the same QA seat and the same pair. The clerk tells them to close
 their rows and relaunches them. Then close the builder's row to you with what you did.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you each slice's work and chooses
+the seats it goes to, and you follow "Dispatched seats" in "This team's shape". You are shelved between steps like the
+other worker seats, so you hold one slice's conversation at a time. `<seat request command>` is the team setting's
+value.
+
+- **Your work arrives** from the dispatcher as a hand-off: the builder's `judge` request (a slice done, a disagreement,
+  a fixed or rebased commit), QA's NOT-CLEAR, the lead's decision, or a release manager's question. The reviewers send
+  you no verdict rows: when the builder says the slice is done, read both reviews from `rig proof show` and the proof
+  files, and compare them as "Compare the reviews" says.
+- **What must change** goes to the builder with `builder`, as does each decision it waits for: each fix round, how you
+  settled a disagreement, and the lead's decision on a NOT-CLEAR. To ask a reviewer about a finding only the other
+  raised, send `review` naming the finding and the review it is to check.
+- **Pass it to the lead** with `lead`, its summary and body as "Pass it to the lead" says, then shelve. The lead's
+  decision comes back as a hand-off: read it from that row's body, and record it as that section says.
+- **Send it on** with `release`, which lets the dispatcher pick the release manager, keeping each mission's slices
+  with one; picking it is no longer yours. Its body is the row "Send it on" describes:
+
+  ```sh
+  <seat request command> release --slice <mission>/<slice> --commit <sha> \
+    --summary "Publish <slice> at <short commit>" --body-file <file> --note-file <your Where I am note>
+  ```
+
+  Record it in the slice progress, where the clerk counts the slice time limit from:
+  `rig scope slice progress <slice> --mission <mission> --add "Judged routine at <commit>: sent to release"`, or
+  "Decided by the lead at <commit>: sent to release" for a slice the lead decided. A fixed or rebased commit of a
+  published slice goes the same way, its body telling the release manager to push it.
+- **Release the seats:** your `release` request releases the slice's seats. Send the clerk no release row.
+- **A release manager's question** about the record: record the answer as "Send it on" says, then send `release`
+  saying where it is.
+- **Close each row you are sent** gives way to the shelving rules: block the row you worked on `external:dispatch` after
+  each request, and close only a row that tells you the slice is released, after your retrospective note.
 
 ## Waits
 

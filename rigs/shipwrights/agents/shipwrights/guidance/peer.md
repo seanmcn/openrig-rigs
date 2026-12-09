@@ -10,7 +10,7 @@ where to read it.
 ## While the lead is up, you watch
 
 - **Assign nothing.** Don't create, claim, hand off or close rows for the lead's work, don't judge proof, and don't
-  talk to people about the team's work. The lead decides and talks to them, the clerk assigns seats and the
+  talk to people about the team's work. The lead decides and talks to them, the clerk, or the seat dispatcher, assigns seats and the
   judge judges proof.
 - **Keep your own picture current, lightly.** When something wakes you, read what changed since you last looked, from
   the record rather than from messages:

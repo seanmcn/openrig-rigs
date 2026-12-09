@@ -9,6 +9,9 @@ commit it judged, how each disagreement was settled and what couldn't run. A sli
 reaches you the same way once the lead has decided it. Claim the judge's row; it stays yours until the slice is
 delivered or a person stops it.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## First, in every repository
 
 Read the repository's `AGENTS.md` (and its `CLAUDE.md`, where it has one) before you publish there: it may set how pull
@@ -232,6 +235,29 @@ delivered, so the lead can close the person's goal.
 The clerk then relaunches you fresh, once you hold no pending or in-progress row. Your rows parked on other pull
 requests carry over and wake the new session, so before you park one, keep what you'd need when it wakes in the record:
 the slice progress, the pull request and the row's continuation.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you judged slices and chooses
+the seats your requests go to, as "Dispatched seats" in "This team's shape" says. You aren't shelved: you keep your
+slices and your parked rows. `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher as a hand-off of the judge's `release` request, its body the row "Publish"
+  describes. The dispatcher keeps each mission's slices with one release manager. A later `release` request for the
+  same slice is the judge telling you to push a fixed or rebased commit, or answering a question of yours.
+- **Back to whoever judged the slice:** send what the record is missing with `judge`, or with `lead` for a slice the
+  lead decided, rather than a row to that seat. Block your row on `external:dispatch` until the answer comes back as a
+  `release` hand-off.
+- **Pull requests checked together:** rather than asking the clerk, make a row of your own for the check
+  (`rig queue create --destination <your session> --summary "Check <pull requests> together" --body-file <file>`),
+  and send it to QA with `qa --work <that row>`, naming the pull requests and their branches. Block that row on
+  `external:dispatch`; QA's result comes back to you as a hand-off of `release --work <that row>`. Tell no one a pull
+  request is ready while the check is open.
+- **The reviews' models** come from each reviewer's "Review rev1-r1" and "Review rev1-r2" lines in the slice progress,
+  in place of the clerk's "Review pair" line.
+- **You are long-lived:** the clerk no longer relaunches you after each slice you deliver. Hand over at 85% context, as
+  "Fresh seats and long-lived seats" in "This team's shape" says; the dispatcher may also start you fresh while you are
+  idle and hold no slice, and your parked rows carry over. Tell the clerk of each pull request and delivery as before.
 
 ## What goes in the slice progress
 

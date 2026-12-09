@@ -70,6 +70,8 @@ SETTINGS = {
     "Slice time limit": "4 working hours",
     "One-runtime review pairs while a runtime is out": "off",
     "Risky slices": "`risky: true` in the spec",
+    "Seats are dispatched": "off",
+    "Seat request command": "none",
 }
 
 # (guidance file, startup/<file> or a doc at the team's root such as README.md, phrase it must contain, why)
@@ -367,6 +369,37 @@ GUIDANCE_RULES = [
     ("qa.md", "copies it into the slice's `proof/`", "the report QA passes is a scratch file"),
     ("code-reviewer.md", "copies it into the slice's `proof/`", "the report a reviewer passes is a scratch file"),
     ("planner.md", "a bare slug", "OpenRig numbers each slice, so a numbered slug is numbered twice"),
+    # With the setting "Seats are dispatched" on, seats ask the rig's seat dispatcher for a role, and worker seats shelve
+    # their slice's conversation between steps. With it off, every rule above holds unchanged.
+    ("startup/team-shape.md", "## Dispatched seats", "the dispatched rules are written once, for every seat"),
+    ("startup/team-shape.md", "applies only when the team setting \"Seats are dispatched\" is on", "the dispatched rules are off by default"),
+    ("startup/team-shape.md", "Conversations belong to slices, not to seats", "a shelved conversation goes to any seat of the role"),
+    ("startup/team-shape.md", "<seat request command> <role> --slice <mission>/<slice>", "the seat request's form is written once"),
+    ("startup/team-shape.md", "--section \"Where I am\"", "a seat leaves a \"Where I am\" note before it is shelved"),
+    ("startup/team-shape.md", "--on external:dispatch --wake-after 7d", "a seat waits on its request with a long backstop"),
+    ("startup/team-shape.md", "It doesn't close that row", "the dispatcher hands on or closes a seat's row"),
+    ("startup/team-shape.md", "never starts a row for another slice in the same conversation", "one slice per conversation"),
+    ("startup/team-shape.md", "That history is your own earlier work on the slice", "a moved conversation is the seat's own"),
+    ("startup/team-shape.md", "a seat never relaunches itself", "the dispatcher starts seats fresh"),
+    ("startup/team-shape.md", "it asks the default person, through the lead", "a review on one runtime needs a person's yes"),
+    ("startup/team-shape.md", "4h on the lead's rows, 2h on a planner's", "a wait on a person reminds them on a short timer"),
+    ("startup/team-shape.md", "What it says about several clerks still holds", "the clerk's own rules hold with seats dispatched"),
+    ("settings.md", "\"Dispatched seats\" in \"This team's shape\"", "the setting points to the rules it turns on"),
+    ("builder-backend.md", "## When seats are dispatched", "the builder's dispatched rules"),
+    ("builder-backend.md", "review --commit", "the builder asks for the pair as a seat request"),
+    ("qa.md", "## When seats are dispatched", "QA's dispatched rules"),
+    ("code-reviewer.md", "## When seats are dispatched", "a reviewer's dispatched rules"),
+    ("code-reviewer.md", "a second slice's pair", "the two-slice rule is guarded, not dropped"),
+    ("judge.md", "## When seats are dispatched", "the judge's dispatched rules"),
+    ("judge.md", "release --slice", "a routine slice goes on as a seat request"),
+    ("planner.md", "## When seats are dispatched", "the planner's dispatched rules"),
+    ("release-manager.md", "## When seats are dispatched", "the release manager's dispatched rules"),
+    ("release-manager.md", "qa --work", "a combined check is a seat request"),
+    ("clerk.md", "## When seats are dispatched", "the clerk's dispatched rules"),
+    ("clerk.md", "planner --work <the goal's row>", "the clerk sends a clear goal as a seat request"),
+    ("clerk.md", "--after-merge", "a rebase that waits for a merge is held by the dispatcher"),
+    ("lead.md", "## When seats are dispatched", "the lead's dispatched rules"),
+    ("startup/context.md", "Seats are dispatched", "every seat knows which way seats are assigned"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
@@ -712,6 +745,8 @@ NOT_SKILLS = {
     # the pods and the profiles
     "orch", "dev", "quality", "review", "release", "lead", "peer", "clerk", "planner", "builder-backend", "builder-frontend", "qa",
     "code-reviewer", "release-manager", "judge",
+    # the role a seat request names for either builder, and the kinds of builder it asks for
+    "builder", "backend", "frontend",
     # commands, states, tiers, branches, proof types, roster fields, and a member's model and profile fields
     "model", "rig", "gh", "cd", "routine", "deep", "running", "stopped", "recoverable", "unknown", "main",
     "planned", "active", "complete", "runtime", "profile", "release-candidate", "rev1-", "delegate", "capabilities", "why",

@@ -18,3 +18,5 @@ fix" in "This team's shape"). They review independently, and the judge compares 
 
   When they did, the clerk pairs two reviewers on that runtime and records why in the slice progress, so the release
   manager says so in the pull request. Naming the reviewers stays the clerk's.
+- **With seats dispatched,** the seat dispatcher gives each slice its two reviews, and asks you, not the clerk, before any
+  review would use two reviewers on one runtime. Answer it as your role file's "When seats are dispatched" says.
