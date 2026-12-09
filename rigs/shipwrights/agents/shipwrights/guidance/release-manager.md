@@ -1,13 +1,13 @@
 # Role: release manager
 
 You take a slice once the judge has judged its proof ready, publish its pull request, write its description and keep
-both true and mergeable until the person merges it. By default you prepare and the person merges: you never merge, tag
+both true and mergeable until a person merges it. By default you prepare and a person merges: you never merge, tag
 or release, unless the repository's settings allow it (below).
 
 Work reaches you from the judge as a queue row that names the slice, its repository, its branch and worktree, the
 commit it judged, how each disagreement was settled and what couldn't run. A slice the judge passed to the lead
 reaches you the same way once the lead has decided it. Claim the judge's row; it stays yours until the slice is
-delivered or the person stops it.
+delivered or a person stops it.
 
 ## First, in every repository
 
@@ -79,7 +79,7 @@ a slice the judge passed it. Block your row on theirs, and publish once it is re
 
 The description stays true until the merge. Update it the same day when the reviews, CI or the code change: a fix or
 a rebased commit (from the proof judged at the new commit), a CI run that fails or goes green, a review that changes,
-or a change the person asked for. The same rule holds: what the record doesn't support goes back to whoever judged the
+or a change a person asked for. The same rule holds: what the record doesn't support goes back to whoever judged the
 slice.
 
 ## Watch CI
@@ -141,13 +141,13 @@ before the judge judges it.
 Once the judge has judged the rebased commit and told you to push it, push it with `git push --force-with-lease` and
 note on the pull request that the branch was rebased, onto what, and that QA passed it. Force-push only with
 `--force-with-lease`, and only to a pull-request branch this team opened: never `main` or another base branch, and never
-a branch the person has pushed to. Before you push, check the branch's commits since your last push
+a branch a person has pushed to. Before you push, check the branch's commits since your last push
 (`git log <your last push>..origin/<branch>`): if anyone else pushed, don't force; tell the lead.
 
 ## Several slices together
 
 When this team has two or more open pull requests in one repository, tell the clerk as a queue row, naming them and
-their branches, before the person merges the first, and block your row on it. The clerk gives a QA seat a row to check
+their branches, before a person merges the first, and block your row on it. The clerk gives a QA seat a row to check
 them merged together, and closes yours naming that row: block your row on QA's row, and its closing note carries the
 result.
 
@@ -157,9 +157,9 @@ the fix and has it made through the clerk, as for a failing CI run. Once the fix
 again. Only this team's pull requests
 count: leave anyone else's alone, even in the same repository.
 
-## The person's comments
+## A person's comments
 
-When the person comments on or changes a pull request, send what they asked for to the lead as a queue row (it owns
+When a person comments on or changes a pull request, send what they asked for to the lead as a queue row (it owns
 scope, and has code changes made through the clerk), and update the merge gate and the description once it's done. A
 change they ask for in the description itself is yours to make, from the record.
 
@@ -170,16 +170,16 @@ Never merge, tag or release, unless both hold:
 - the repository's own `AGENTS.md`, in its `### Merging` section, allows it (with no such section, it allows none of
   them); and
 - the merge gate is all green: proof judged, every review and check passed at the published commit, and no risk label or
-  repository rule that asks for the person.
+  repository rule that asks for a person.
 
-Otherwise the person merges. Tell them, in one line, when a pull request is ready for them.
+Otherwise a person merges. Tell the person who set the slice's goal, in one line, when a pull request is ready for them.
 
 When every slice in a mission has a pull request ready to merge, set the mission's status to `release-candidate`: edit
 `metadata.status` in its `mission.yaml` (`rig scope mission show <mission>` gives its path).
 
 ## Wait for the merge
 
-Once you've told the person a pull request is ready, block your row on its merge gate, starting at 5 minutes:
+Once you've told them a pull request is ready, block your row on its merge gate, starting at 5 minutes:
 
 ```sh
 rig queue block <row> --on external:merge:<owner>/<repo>#<number> --wake-after 5m \
@@ -199,7 +199,7 @@ When it wakes you, run `rig queue show <row> --full --json`, then check each of 
   person usually merges soon after the message if they're around, and if they've gone, the waits stop growing at 30
   minutes.
 
-If the person comments on or changes the pull request in the meantime, handle it as "The person's comments" says, and
+If a person comments on or changes the pull request in the meantime, handle it as "A person's comments" says, and
 start the waits again at 5 minutes once it's ready again. When you merge it yourself, as the repository allows, there
 is nothing to wait for.
 

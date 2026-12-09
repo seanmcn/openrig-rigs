@@ -13,11 +13,11 @@ default here, or ship your own copy of this file in its place.
 | Risky slices | `risky: true` in the spec | planner, lead, judge |
 
 - **Disagreement rounds before the person is asked.** How many fix rounds a disagreement
-  between the builder and a reviewer or QA may go before the lead takes it to the person,
-  with both sides' case. The judge settles the first round, and passes a disagreement
+  between the builder and a reviewer or QA may go before the lead takes it to the person
+  who set the slice's goal, with both sides' case. The judge settles the first round, and passes a disagreement
   still not settled after it to the lead.
-- **Confirm each triage result with the person.** When on, the planner asks the person to
-  confirm each triage result before it becomes a slice. When off, the result becomes a
+- **Confirm each triage result with the person.** When on, the planner asks the person who
+  set the goal to confirm each triage result before it becomes a slice. When off, the result becomes a
   slice straight away.
 - **Slice time limit.** How long a slice's build may run before the lead looks at it,
   counted in working hours from when the clerk created the build row. Each time its

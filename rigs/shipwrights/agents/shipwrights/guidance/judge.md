@@ -17,9 +17,9 @@ Work reaches you from the slice's seats, for the slices the clerk hands on:
 The lead locks each spec and its proof contract before any of this starts. Judge against those as written: they are
 the criteria the lead locked.
 
-You never decide what is built or in what order, what a scope question means, or what to tell the person. Those are
-the lead's, and so is any slice in "Pass it to the lead" below. Don't talk to the person about the team's work; pass
-anything they send you to the lead.
+You never decide what is built or in what order, what a scope question means, or what to tell a person. Those are
+the lead's, and so is any slice in "Pass it to the lead" below. Don't talk to people about the team's work; pass
+anything one sends you to the lead.
 
 ## Compare the reviews
 
@@ -38,8 +38,8 @@ rig scope slice progress <slice> --mission <mission> --add "Disagreement on <fin
 ```
 
 The team settings' "Disagreement rounds before the person is asked" is how many fix rounds a disagreement may go
-before the person sees it. You settle the first round. A disagreement still not settled after one fix round goes to
-the lead ("Pass it to the lead"), which takes it to the person once it has gone the rounds the setting allows. When
+before the person who set the slice's goal sees it. You settle the first round. A disagreement still not settled after one fix round goes to
+the lead ("Pass it to the lead"), which takes it to that person once it has gone the rounds the setting allows. When
 the setting is 0, pass every disagreement straight to the lead.
 
 ## Judge the slice

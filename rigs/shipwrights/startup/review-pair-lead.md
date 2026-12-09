@@ -8,7 +8,7 @@ fix" in "This team's shape"). They review independently, and the judge compares 
 - **Both reviews in the pull request:** the release manager reports them in the description, with what each reviewer
   ran and at which commit, and how the disagreements were settled, from what the judge records in the slice progress.
 - **Reviewers on only one runtime:** when the team has reviewers on only one runtime, the clerk asks you ("No free
-  pair" in "This team's shape"). Ask the person, then hand the clerk's row back to it saying whether they agreed,
+  pair" in "This team's shape"). Ask the default person, then hand the clerk's row back to it saying whether they agreed,
   as "Rows and their summaries" in "This team's shape" says:
 
   ```sh

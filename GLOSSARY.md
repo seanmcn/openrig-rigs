@@ -76,8 +76,10 @@ their own startup files.
 _Avoid_: layer
 
 **Person**:
-Whoever runs the rig and decides what merges. Docs written to them say "you"; guidance written for seats says "the
-person".
+Someone the rig works for, who sets its goals and decides what merges. A rig may work for several people. Docs written
+to them say "you". Guidance written for seats says "the person" for the one who set a goal, when it is about that goal's
+work, and otherwise for the **default person**, OpenRig's name for whoever gets what isn't addressed to anyone; it says
+"a person" for what any of them may do.
 _Avoid_: user (which means the end user of the software being built), operator
 
 ### The work

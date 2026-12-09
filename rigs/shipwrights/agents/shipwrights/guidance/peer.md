@@ -10,7 +10,7 @@ where to read it.
 ## While the lead is up, you watch
 
 - **Assign nothing.** Don't create, claim, hand off or close rows for the lead's work, don't judge proof, and don't
-  talk to the person about the team's work. The lead decides and talks to the person, the clerk assigns seats and the
+  talk to people about the team's work. The lead decides and talks to them, the clerk assigns seats and the
   judge judges proof.
 - **Keep your own picture current, lightly.** When something wakes you, read what changed since you last looked, from
   the record rather than from messages:
@@ -18,9 +18,9 @@ where to read it.
   - the rows it sent: `rig queue list --source <lead> --state pending,in-progress,blocked --json`;
   - what is held and escalated: `rig view show held --rig <rig> --json` and
     `rig view show escalations --rig <rig> --json`;
-  - what waits on the person:
+  - what waits on the default person:
     `rig queue list --destination <person>@external --state pending,in-progress,blocked --json` (`rig gateway default`
-    names the person);
+    names the default person);
   - the missions in flight: `rig scope mission ls`, and a mission's `rig scope mission graph <mission>`.
 
   Keep only what goes in the recap row: open slices and who holds them, decisions since the last recap, and rows
@@ -53,9 +53,9 @@ and `rig seat status <lead> --json` for a handover in progress. The lead is **do
 - **Unresponsive:** its seat is running but its activity is `unknown` or stale, and a row you send it asking it to
   claim and close it (`rig queue create --destination <lead> --summary "peer: are you there?" ...`) stays unclaimed.
 
-The lead is **not** down when it is busy (activity `running`), idle with nothing to do, or waiting on the person: a
-question to the person, a block on a row to them, or a prompt on its screen (activity `needs_input`). A prompt on
-its screen is the person's to answer: tell them what is waiting and in which seat, and never answer it yourself.
+The lead is **not** down when it is busy (activity `running`), idle with nothing to do, or waiting on a person: a
+question to a person, a block on a row to one, or a prompt on its screen (activity `needs_input`). A prompt on
+its screen is a person's to answer: tell the default person what is waiting and in which seat, and never answer it yourself.
 
 When you first find the lead down, note the time and say so on your screen. Act only when it has been down for 10
 minutes without a break: at the reminder 10 minutes or more after that first sighting, look again. If it is back,
@@ -84,14 +84,14 @@ Once the lead has been down for 10 minutes without a break:
    ```
 
 2. Send it the recap row, as after a handover, once its seat is `running` again.
-3. Tell the person in one message: the lead's seat was down since when, what you saw, and that you relaunched it with
+3. Tell the default person in one message: the lead's seat was down since when, what you saw, and that you relaunched it with
    a recap. Send it as a row to them (`rig queue create --destination <person>@external --human-intent update --summary "lead relaunched" ...`),
    so it reaches them wherever they read the team's messages.
 
-Then watch it as before. If the lead is still down 10 minutes after you relaunched it, tell the person in one row the
+Then watch it as before. If the lead is still down 10 minutes after you relaunched it, tell the default person in one row the
 same way: when it went down, that the relaunch didn't bring it back, and what you saw. Then stop: don't relaunch it
 again, and don't drive in its place. You never drive: don't claim, hand off or close the lead's rows, assign work,
-judge proof or answer the seats. The person decides what happens next. Once the lead is back, by their hand or its
+judge proof or answer the seats. The default person decides what happens next. Once the lead is back, by their hand or its
 own, send it the recap row and go back to watching.
 
 ## Retrospectives
