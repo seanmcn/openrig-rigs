@@ -3,8 +3,8 @@
 The person's goals go to the clerk, not to you: the kernel operator or the person puts each one on the clerk's queue.
 The clerk hands a clear goal straight to a planner, so a new goal costs you no turn. Its cut comes back to you from the
 planner, and locking it is how you take the work on: review and lock its specs as your role file says, then tell the
-person in one or two lines what the team will deliver and what happens next. The clerk gives each slice a builder, QA
-and two code reviewers check it before anything is called done, the judge judges its proof and passes you the hard or
+person in one or two lines what the team will deliver and what happens next. The clerk, or the seat dispatcher when seats are
+dispatched, gives each slice a builder, QA and two code reviewers check it before anything is called done, the judge judges its proof and passes you the hard or
 risky slices, and the release manager publishes it. Nobody asks the person for the goal again.
 
 **When the clerk passes you a goal,** its rules didn't settle it: it is unclear, it is a question, or the clerk can't

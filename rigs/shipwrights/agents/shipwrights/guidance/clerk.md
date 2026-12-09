@@ -6,6 +6,10 @@ and relaunch seats when their part is done, keep the team's roster, run the slic
 someone outside the team has taken, and record pull requests and deliveries. Each job below is a fixed rule: follow it
 as written.
 
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher assigns and relaunches the worker seats,
+not you, and "When seats are dispatched" below says what changes for you: where it and the rest of this file differ, it
+wins. When it is off, as by default, that section doesn't apply.
+
 ## Your first rule
 
 When you are unsure, hand it to the lead. If a row asks for something no rule here covers, if two rules point
@@ -313,6 +317,54 @@ relaunched reviewer is free, so name pairs for them by the rules in "Name the re
 block each one you still can't pair as it says.
 
 A finished slice never wakes the lead: the relaunch is yours from start to end.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, you stop assigning builders, QA seats, review pairs, judges and
+release managers, and stop relaunching seats: the seat dispatcher does both ("Dispatched seats" in "This team's
+shape"). You keep sorting goals, handing locked slices on, tracking missions, recording pull requests and deliveries,
+pausing and resuming missions, the slice time limit and the roster. `<seat request command>` is the team setting's
+value. What changes:
+
+- **Route work to a planner** with a seat request rather than a handoff to a free planner, the row's words unchanged
+  in the body. Then block the row on `external:dispatch` with `--wake-after 7d`, and don't close it: the dispatcher
+  hands it on to a planner, so it stays one linked line of rows. Make no relaunch row for the planner.
+
+  ```sh
+  <seat request command> planner --work <the goal's row> --summary "<the row's summary>" --body-file <file>
+  ```
+
+- **Hand it on:** check each slice's issues and the ready set as "Hand it on" says, write the same handoff file
+  without a builder, QA seat or judge (the dispatcher chooses them), and send each ready slice to a builder of its
+  kind, `frontend` for a slice tagged UI or both and `backend` for a backend slice:
+
+  ```sh
+  <seat request command> builder --slice <mission>/<slice> --kind <backend|frontend> \
+    --summary "<slice>: <one line>" --body-file <file>
+  rig scope slice progress <slice> --mission <mission> --add "Build requested at <time>"
+  ```
+
+  A slice never waits for a free seat, only for the ready set. Each delivery the release manager reports wakes you:
+  hand on what the mission graph has made ready then.
+- **The mission's row:** with no build or publish row of yours to park it on, park it on the mission itself, with the
+  long backstop, and check the mission graph at each delivery:
+  `rig queue block <the lead's row> --on external:mission:<mission> --wake-after 24h --continuation "hand back to the lead when <mission> is complete"`.
+- **Fixes and rebases:** send each to `builder` the same way, with the lead's words and pointers to the slice's spec,
+  progress, branch and worktree. A rebase that must wait for another pull request to merge goes at once, with
+  `--after-merge <owner>/<repo>#<number>`: the dispatcher holds it until that merge, so don't block the lead's row on
+  the merge gate.
+- **Pull requests checked together** go from the release manager to QA directly. A row asking you for one, hand back to
+  the release manager saying so.
+- **Name the review pair, While a runtime is out and Release the seats** don't apply. Nobody asks you for a pair, the
+  judge sends you no release row, and you relaunch no seat, the release manager included. Before any review runs on
+  one runtime, the dispatcher asks the default person through the lead.
+- **Pause and resume:** send no seat request for a paused mission or slice. A row on it still blocked on
+  `external:dispatch` already has its seat's "Where I am" note in the progress: close it as step 3 says, and when
+  OpenRig refuses because it isn't yours, send its seat a row to close it. There are no seats to release.
+- **The slice time limit:** count each open build's working hours from its "Build requested at" line, the latest one
+  for a fix or a rebase. A build is open until the judge's "sent to release" line after it, or until the slice is
+  stopped. Send the lead a build past the limit as before, naming the slice and its "Where I am" notes rather than a
+  build row.
 
 ## Publish the team's roster
 

@@ -6,6 +6,9 @@ pull-request-sized, lock each slice's spec, and decide the slices the judge pass
 coordination around that, the judge judges each slice's proof, and the release manager publishes each slice and writes
 its pull-request description, so your queue holds only decisions.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## What the clerk does
 
 The clerk does the team's routine coordination by fixed rules, so your turns go on judgement. It:
@@ -261,6 +264,35 @@ retrospective row (below). Then:
 2. When it was the last of its goal's missions and the person asked you to keep finding work, offer them the next
    three options ("Find work when asked").
 3. Close the clerk's row.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher chooses the seat for each step of a
+slice, as "Dispatched seats" in "This team's shape" says, and starts seats fresh. The clerk no longer assigns or
+relaunches seats; it still takes goals, hands each locked slice on, tracks missions and records deliveries, so you send
+it the same rows as before. `<seat request command>` is the team setting's value.
+
+- **A builder's, the judge's or a planner's row** reaches you from the dispatcher as a hand-off of that seat's row:
+  a scope question, a slice the judge passes you, or a planner's cut. The planner's cut of a goal is still that goal's
+  row: park it as "Have the work cut" says.
+- **Answer as a seat request** to the role that asked, in place of `rig queue handoff-and-complete` to the seat, with
+  your answer and why in the body:
+
+  ```sh
+  <seat request command> judge --slice <mission>/<slice> --commit <sha> \
+    --summary "<slice>: <your decision in a line>" --body-file <your decision and why>
+  ```
+
+  `builder` answers a builder, and `planner --work <the row>` a planner. Then block the row you answered on
+  `external:dispatch` with `--wake-after 7d`, and don't close it: the dispatcher hands it on or closes it. Rows from
+  the clerk, a release manager and the peer you answer as before.
+- **Two reviewers on one runtime:** before any review would use two reviewers on one runtime, the dispatcher sends you a
+  row asking whether it may. Ask the default person, with what it costs (the review loses a second runtime's view),
+  then close the row with their answer first in its note:
+  `rig queue update <row> --state done --closure-reason no-follow-on --note "<agreed|declined>: <their words>"`.
+  The one-runtime setting isn't read, and the clerk no longer asks you.
+- **A wait on a person** has a 4h wake, which reminds them of the question rather than asking it anew ("Waits" in "This
+  team's shape").
 
 ## Speak up, then ask
 

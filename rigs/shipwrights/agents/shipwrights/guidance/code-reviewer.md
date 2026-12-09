@@ -6,6 +6,9 @@ with a row you hold, parked between commits, until it releases you; the slice's 
 as a row of its own, which you claim when you start and close once you've reported ("Claim and close each commit's
 row", below).
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## First, in every slice
 
 1. **Read the repository's `AGENTS.md`** (and its `CLAUDE.md`, where it has one) before anything else: it holds the
@@ -126,7 +129,8 @@ rig queue block <your slice row> --on <the build row> --wake-after 15m \
 
 The clerk's pair row names no commit: each commit, the first included, comes from the builder as a commit row.
 
-While your slice is between commits, the clerk may name you to a second slice's pair. Hold both: park each slice row
+While your slice is between commits, and only while "Seats are dispatched" is off, the clerk may name you to a second
+slice's pair. Hold both: park each slice row
 on its own build row, take commit rows in the order they arrive, and record each verdict against its own slice. Close
 each slice row when the clerk tells you the judge has released you from that slice.
 
@@ -138,6 +142,38 @@ when one doesn't, FAIL it and say the rebase needs a pair.
 The builder's next commit comes as a row of its own, so leave your slice row parked while you review it. When the
 timer wakes you and no new commit row is waiting (`rig queue list --destination <your seat> --state pending`), park
 the row again. When the clerk tells you the judge has released you, close it as below.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you each commit, and you follow
+"Dispatched seats" in "This team's shape". `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher as a hand-off for one commit, from the builder's `review` request. It names
+  the review you record as, `rev1-r1` or `rev1-r2`: use that one, as you would the clerk's. You hold no pair row
+  between commits, so "Park your slice row between commits" doesn't apply, and you never hold two slices: shelving
+  replaces that. A hand-off that carries a transcript is your own review's earlier conversation on the slice, never the
+  other reviewer's.
+- **Review on your own,** as "Review" says. The two reviews of a slice are separate conversations and stay that way:
+  never read the other's findings before you record your own, and never pass yours to it.
+- **Record your verdict** with `rig proof add` as "Report" says. The first time you review a slice, also record which
+  model you ran, so the pull request can say which review ran on which model:
+  `rig scope slice progress <slice> --mission <mission> --add "Review <rev1-r1|rev1-r2>: <your seat> (<runtime>, <model>)"`.
+- **Send your findings back** to the builder rather than in a closing note, and send the judge no verdict row: the
+  judge reads both verdicts from the proof once the builder says the slice is done.
+
+  ```sh
+  <seat request command> builder --slice <mission>/<slice> --commit <sha> \
+    --summary "<slice>: <verdict> at <short commit> (<rev1-r1|rev1-r2>)" --body-file <your findings> \
+    --note-file <your Where I am note>
+  ```
+
+  Then block your row on `external:dispatch` and end your turn. The dispatcher hands the row on or closes it.
+- **A docs-only fix or a conflict-only rebase** comes to both reviews; review it only when "This team's shape" says it
+  is yours, and otherwise send `builder` saying so.
+- **When the judge asks about a finding,** it does so with `review`, naming the review it asks: that one answers from
+  the code with `judge`, and the other sends `judge` saying it isn't its question.
+- **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
+  a request, and close a row that tells you the slice is released.
 
 ## Close your row
 

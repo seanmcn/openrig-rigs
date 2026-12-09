@@ -61,7 +61,7 @@ The seat that takes the person's goals and does the lead's routine coordination 
 seats once the lead locks its spec, relaunches seats when their part is done, keeps the roster and records deliveries.
 When unsure, it hands the question to the lead, as it does a goal that is unclear, a question, or one it can't tell
 the team should take on.
-_Avoid_: coordinator, dispatcher
+_Avoid_: coordinator, dispatcher (the seat dispatcher is a program, not the clerk)
 
 **Judge**:
 The seat that judges each slice from the record, such as `review-judge-1`: it compares the review pair's findings,
@@ -121,11 +121,13 @@ and the judge passes it to the lead to decide.
 A builder, QA seat, code reviewer or planner, which the clerk relaunches with a new session after each piece of work:
 it keeps its address and remembers nothing of earlier slices. The release manager is relaunched the same way after
 each slice it delivers, keeping its parked rows. The lead, its peer, the clerk and the judge are **long-lived**
-instead, and hand over to a fresh successor near a full context.
+instead, and hand over to a fresh successor near a full context. With seats dispatched, the seat dispatcher starts
+seats fresh instead, shelving each worker seat's conversation between steps, and the release manager is long-lived.
 _Avoid_: reset, recycled seat
 
 **Review pair**:
 The two code reviewers the clerk names for a slice, on different runtimes, who review the same commits independently.
+With seats dispatched, a slice's pair is two reviewer conversations the seat dispatcher gives to free reviewers.
 _Avoid_: reviewer pair, review team
 
 **Proof contract**:
@@ -149,6 +151,25 @@ _Avoid_: done, shipped
 **Slice progress**:
 A slice's running notes in OpenRig's work tree, where each seat adds its retrospective.
 _Avoid_: PROGRESS
+
+### Dispatched seats
+
+These hold only in a rig whose team setting "Seats are dispatched" is on.
+
+**Seat request**:
+A request for a role, not a named seat, to take a slice's next step, sent with the rig's seat request command.
+_Avoid_: assignment, ticket
+
+**Seat dispatcher**:
+A program the rig provides, not a seat, that turns each seat request into an ordinary hand-off row to a free seat of
+that role, chosen when it is needed, and starts seats fresh.
+_Avoid_: dispatcher seat, clerk (the clerk is a seat, and no longer assigns seats when they are dispatched)
+
+**Shelve**:
+What the seat dispatcher does to a worker seat that has sent a seat request and is idle: it saves the seat's
+conversation for that slice and starts the seat fresh. Any seat of the same role may pick the conversation up later, so
+a conversation belongs to its slice, not to a seat.
+_Avoid_: park (that is a queue row's wait), suspend
 
 ### OpenRig
 

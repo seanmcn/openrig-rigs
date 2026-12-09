@@ -7,6 +7,9 @@ clerk that names the slice, its repository, its worktree and the slice's QA seat
 You take backend slices. The frontend builder takes slices tagged UI or both, and follows this guidance too, with its
 own file on top.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## First, in every slice
 
 1. **Read the repository's `AGENTS.md`** (and its `CLAUDE.md`, where it has one) before anything else, even if you read
@@ -158,6 +161,38 @@ Once both reviewers have recorded PASS at one commit, tell the judge, as a queue
 changed in a sentence, and anything you couldn't run. After a docs-only fix, name the fix once the seat that raised
 the finding has passed it, and the commit the pair passed. The judge reads the rest from the proof, and judges the slice.
 After a fix or a rebase on a published slice, tell the judge the new commit the same way.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher chooses the seats your slice uses, and
+you follow "Dispatched seats" in "This team's shape": before each seat request, add your "Where I am" note; after it,
+block your row on `external:dispatch` and end your turn. `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher as a hand-off: the clerk's brief for a new slice, a fix or a rebase, QA's or
+  a reviewer's findings, or the judge's word. It names no QA seat, reviewer or judge, and you never look one up.
+- **To QA:** do everything "Hand it to QA, then to review" asks before a handoff (fetch, rebase onto a moved base,
+  write what changed, what you ran and what the change reaches), then send it to the role:
+
+  ```sh
+  <seat request command> qa --slice <mission>/<slice> --commit <sha> --summary "<slice>: check <short commit>" \
+    --body-file <file> --note-file <your Where I am note>
+  ```
+
+- **To review:** once QA records PASS at a commit, the same with `review --commit <sha>` and
+  `--summary "<slice>: review <short commit>"`. Never quote one reviewer's findings to the other: name the findings a
+  commit answers by their ids.
+- **Results come back** to you with `builder`, QA's and each reviewer's findings in the body; read the verdicts in
+  `rig proof show`. When one reviewer's findings are in and the other's verdict at that commit isn't recorded yet,
+  shelve again: it comes the same way. A fix commit goes to `qa`, then to `review` again; a docs-only fix and a
+  conflict-only rebase go as "This team's shape" says.
+- **A NOT-CLEAR** goes from QA to the judge, not to you. The judge's `builder` request brings you the lead's decision.
+- **Tell the judge it's done** with `judge --commit <sha>`, its body as "Tell the judge it's done" says. A disagreement
+  you and QA or a reviewer can't settle goes the same way, with both sides' case.
+- **Ask the lead** a scope question, or about a gap in the slice's intent, with `lead`.
+- **A fix or a rebase** of a published slice reaches you from the clerk through the dispatcher, like a new slice. Once
+  QA passes a rebase that changed the slice's own diff, send it to `review`: there is no pair to ask the clerk for.
+- **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
+  a request, and close a row that tells you the slice is released.
 
 ## Close your row
 

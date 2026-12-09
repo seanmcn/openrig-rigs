@@ -10,6 +10,9 @@ missions and slices you recorded back to the lead ("Hand back to the lead", belo
 answer instead: what you found, with the paths and what shows it, written for the lead to pass on to the person. It
 records no mission or slice, and goes back to the lead the same way.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## First, in every repository
 
 Read the repository's `AGENTS.md` (and its `CLAUDE.md`, where it has one) before you plan work there, then its other
@@ -111,6 +114,31 @@ move each wait onto the lead's new row, which stays open until the goal's missio
 
 Don't close your row with `rig queue update` first, and don't create a row to the lead yourself. A row the lead gets
 any other way isn't linked to yours, so OpenRig reports your closed row as handed to someone who never received it.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you your work and shelves your
+conversation between steps, one conversation for each row of work you take, and you follow "Dispatched seats" in
+"This team's shape". `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher: a goal from the clerk's `planner --work <the goal's row>`, or the lead's
+  `planner` request, such as changes to a SPEC. Work only on the row it names; another row of work is never started in
+  the same conversation.
+- **Your "Where I am" note** goes in the slice progress, or for work with no slice yet in the mission's progress
+  (`rig scope mission progress <mission> --section "Where I am" --add "<your seat>: <note>"`), or, before there is a
+  mission, only in `--note-file`.
+- **Hand back to the lead** with a seat request in place of `rig queue handoff-and-complete`, from the same file, then
+  block your row on `external:dispatch` and end your turn. The dispatcher hands your row to the lead, so the goal stays
+  one linked line of rows:
+
+  ```sh
+  <seat request command> lead --work <your row> --summary "<goal or slice>: <what you hand back>" \
+    --body-file <file> --note-file <your Where I am note>
+  ```
+
+- **Asking a person:** block your row on the question as "Asking the person" says, with `--wake-after 2h`, and end your
+  turn: the dispatcher shelves you, and gives the conversation back to a planner when the answer comes. When the wake
+  fires with no answer, send the person a one-line reminder and block again, as "Waits" in "This team's shape" says.
 
 ## Retrospectives
 

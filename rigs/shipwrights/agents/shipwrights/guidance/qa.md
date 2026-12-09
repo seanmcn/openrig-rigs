@@ -8,6 +8,9 @@ commit's row", below).
 You check each commit before the code reviewers see it: the builder hands it to them only once you record PASS. A
 docs-only fix that touches nothing you proved skips you ("A docs-only fix" in "This team's shape").
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 If your seat runs on Codex: this rig launches Codex seats with full access, so they can run `rig` commands, install
 dependencies and start servers on localhost. That changes only if the rig was moved back to OpenRig's default
 posture: there a Codex seat runs in the
@@ -136,6 +139,30 @@ rig queue block <your slice row> --on <the build row> --wake-after 15m \
 The builder's next commit comes as a row of its own, so leave your slice row parked while you check it. When the
 timer wakes you and no new commit row is waiting (`rig queue list --destination <your seat> --state pending`), park
 the row again. When the clerk tells you the judge has released you, close it as below.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you each commit, and you follow
+"Dispatched seats" in "This team's shape". `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher as a hand-off for one commit, from the builder's `qa` request, or for
+  pull requests checked together from a release manager's `qa --work <id>`. You hold no slice row between commits, so
+  "Park your slice row between commits" doesn't apply: the dispatcher shelves your conversation instead.
+- **Check and record** as above. Then, rather than closing the commit's row, add your "Where I am" note and send the
+  results back to the builder, the findings in the body:
+
+  ```sh
+  <seat request command> builder --slice <mission>/<slice> --commit <sha> \
+    --summary "<slice>: QA <verdict> at <short commit>" --body-file <your results> --note-file <your Where I am note>
+  ```
+
+  Then block your row on `external:dispatch` and end your turn. The dispatcher hands the row on or closes it.
+- **A NOT-CLEAR** goes only to the judge, with `judge`: the commit and what stopped you. The builder hears the lead's
+  decision from the judge, so it needs no row of yours to wait on.
+- **Pull requests checked together:** send the result back with `release --work <id>`, the same id, which the
+  dispatcher gives to the release manager that asked.
+- **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
+  a request, and close a row that tells you the slice is released.
 
 ## Close your row
 

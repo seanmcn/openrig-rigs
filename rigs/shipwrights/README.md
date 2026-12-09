@@ -44,7 +44,7 @@ The words these docs use, such as seat, slice and proof, are in the repository's
 |---|---|---|
 | `orch-lead` | Codex | Locks the specs of the slices each goal is cut into, which is how the team takes work on, settles the goals the clerk can't, and decides the hard or risky slices the judge passes it. Talk to this seat. |
 | `orch-peer` | Claude Code | Watches the lead and restores it after a handover with a recap. When the lead's seat has been down for 10 minutes, relaunches it with that recap and tells you; if it is still down 10 minutes later, tells you and stops. Never drives, so it can run on either runtime. |
-| `orch-clerk-1` | Claude Code | Takes your goals, and does the lead's routine coordination by fixed rules: routes each clear goal and the lead's work to a planner, gives each locked slice a builder, a QA seat and a review pair, relaunches seats when their part is done, keeps the roster, checks the slice time limit and records deliveries. Passes anything else to the lead. |
+| `orch-clerk-1` | Claude Code | Takes your goals, and does the lead's routine coordination by fixed rules: routes each clear goal and the lead's work to a planner, gives each locked slice a builder, a QA seat and a review pair, relaunches seats when their part is done, keeps the roster, checks the slice time limit and records deliveries. Passes anything else to the lead. With the team setting "Seats are dispatched" on, a seat dispatcher of the rig's assigns and relaunches the seats instead. |
 | `orch-planner-1` | Claude Code | Turns goals and issues into missions and slices, with triage, specs, dependencies and a build order. |
 | `dev-backend-1` | Claude Code | Builds a backend slice in its own worktree, reviews its own diff and runs the repository's checks. |
 | `dev-frontend-1` | Claude Code | Builds on the backend builder's guidance for slices tagged UI or both: checks them in a real browser and runs impeccable's reviews and detector. |
@@ -145,7 +145,8 @@ Inside "Built and reviewed", each slice goes through these steps:
 The clerk relaunches each builder, QA seat, code reviewer and planner once its part of a slice is done, so each starts
 the next one fresh, and the release manager after each slice it delivers, its waits on other pull requests carrying
 over. The lead, its peer, the clerk and the judge are long-lived, and hand over to a fresh session near a full context
-([`team-shape.md`](startup/team-shape.md)).
+([`team-shape.md`](startup/team-shape.md)). With the team setting "Seats are dispatched" on, a seat dispatcher
+chooses and restarts the seats instead ("Dispatched seats", below).
 
 An issue with an assignee is someone else's: assign yourself to one you are fixing on your own machine, and the team
 leaves it alone. The planner doesn't plan it. If you take one the team is already building, the clerk notices within
@@ -180,6 +181,22 @@ takes it to you once it has gone that many rounds. "Risky slices" says how a sli
 passes it to the lead whatever its proof shows. By default it is `risky: true` in the slice's spec, which the planner
 adds when a slice changes one of the things [`settings.md`](settings.md) lists; you may choose another mark, such as a
 label.
+
+### Dispatched seats
+
+"Seats are dispatched", off by default, is for a rig that runs a seat dispatcher of its own: a program, not a seat,
+that you name in "Seat request command". With it on, a seat that needs another role for a slice's next step sends a
+seat request for the role, such as `qa` with the commit to check, rather than a row to a seat the clerk named. The
+dispatcher gives each request to a free seat of that role when it is needed, and shelves each builder, QA seat, code
+reviewer, judge and planner between steps: it saves the seat's conversation for the slice and starts the seat fresh,
+and any seat of the same role can pick the conversation up later. Conversations belong to slices, not seats, so no seat
+holds a slice while it waits and no conversation mixes two slices.
+
+The clerk then stops assigning and relaunching seats, the judge stops picking the release manager, and the release
+manager becomes long-lived. "One-runtime review pairs while a runtime is out" is no longer read: the dispatcher asks
+you, through the lead, before any review uses two reviewers on one runtime. A wait on you gets a short timer whose
+wake reminds you of the question. [`team-shape.md`](startup/team-shape.md) ("Dispatched seats") holds the rules, and
+each role file says what changes for it. With the setting off, the team works exactly as it did before it had one.
 
 ## Skills
 

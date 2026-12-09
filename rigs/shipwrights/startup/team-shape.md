@@ -87,7 +87,8 @@ Empty the seat first:
 1. Tell the lead which seat is going. The lead tells the clerk that owns it, which assigns it nothing new from then on
    and tells the lead once it holds no open row
    (`rig queue list --destination <seat> --state pending,in-progress,blocked`). A builder, QA seat or code reviewer
-   finishes its slice first; don't take a slice from it.
+   finishes its slice first; don't take a slice from it. With seats dispatched, the clerk doesn't choose seats: take
+   the seat out of the seat dispatcher's choice the way the rig that provides it says, then wait the same way.
 2. **A clerk:** before it goes, the lead gives the worker seats it owns, and the missions it holds, to another clerk.
    The roster's curator moves those seats to that clerk's entry ("Owns: <seats>"), and the clerk taking them becomes
    the curator if the one going was. Its open rows, such as its relaunch rows and the lead's rows for its missions, go
@@ -111,6 +112,10 @@ presets included, out of your copies too, so the seat doesn't come back the next
 takes its entry out of the roster. To shrink a team you haven't launched, make only those edits.
 
 ## Which seats a slice holds
+
+When the team setting "Seats are dispatched" is on, none of this section's rules for choosing, naming, freeing or
+relaunching a seat apply: the seat dispatcher chooses each seat when it is needed, as "Dispatched seats" below says.
+What it says about several clerks still holds. When the setting is off, as by default:
 
 The clerk is the only role that assigns worker seats (builders, QA seats, code reviewers and planners), by the rules
 below, so two slices never take the same seat. The lead decides what is built and when; the clerk decides which free
@@ -155,6 +160,108 @@ later work to. Wherever a role file says "the clerk", it means the slice's clerk
   order.
 
 A seat closes its row on a slice when the clerk tells it the judge, or the lead, has released it.
+
+## Dispatched seats
+
+This section applies only when the team setting "Seats are dispatched" is on. Each role file says what changes for it,
+under "When seats are dispatched"; where it and the rest of that file differ, it wins.
+
+- **Seat request:** a request for a role, not a named seat, to take a slice's next step.
+- **Seat dispatcher:** a program the rig provides, reached through the team setting "Seat request command". It turns
+  each seat request into an ordinary hand-off row to a free seat of that role, chosen when it is needed, so seats still
+  claim and close rows. It also starts seats fresh, so the clerk no longer assigns or relaunches worker seats.
+- **Shelve:** once a worker seat has sent a seat request and is idle, the dispatcher saves its conversation for that
+  slice and starts the seat fresh. Any seat of the same role may later pick that slice's conversation up, as its own
+  conversation or as a hand-off carrying a transcript of it. Conversations belong to slices, not to seats.
+
+### Send a seat request
+
+`<seat request command>` below stands for the setting's value:
+
+```sh
+<seat request command> <role> --slice <mission>/<slice> --summary "<one line>" --body-file <file> \
+  [--note-file <file>] [--commit <sha>] [--kind backend|frontend] [--after-merge <owner>/<repo>#<number>]
+```
+
+- **The role** is one of `builder`, `qa`, `review`, `judge`, `release`, `lead` and `planner`. `review` asks for the
+  slice's review pair: the dispatcher gives it two separate reviewer conversations on different runtimes, which stay
+  independent as a pair's reviews always do.
+- **Work that isn't a slice,** such as a planner's goal or a combined check of several pull requests, gives
+  `--work <id>` in place of `--slice`: the id of the row that carries it.
+- `--body-file` holds what the receiving seat needs, as a row's body would; `--note-file` holds your "Where I am" note
+  (below); `--commit` names the commit the step is for; `--kind` says which builder a slice needs; `--after-merge` holds
+  the request until that pull request has merged, which the dispatcher checks itself.
+- **It returns at once.** Never wait on it, or for the seat it reaches.
+
+### When your next step is another role's
+
+A builder, QA seat, code reviewer, judge or planner whose next step belongs to another role:
+
+1. Adds to the "Where I am" section of the slice's progress what it did, what it decided and what comes next:
+
+   ```sh
+   rig scope slice progress <slice> --mission <mission> --section "Where I am" --add "<your seat>: <note>"
+   ```
+
+2. Runs the seat request command, with `--note-file` holding that same note.
+3. Blocks its own row on the slice on `external:dispatch`, and ends its turn:
+
+   ```sh
+   rig queue block <your row> --on external:dispatch --wake-after 7d \
+     --continuation "seat request: <role> for <slice>: <its summary>"
+   ```
+
+   It doesn't close that row: the dispatcher hands it on or closes it. It never waits for the other role, and never
+   checks on it. The wake is only a backstop.
+4. Works only on the slice its current row names. It never starts a row for another slice in the same conversation:
+   the dispatcher switches the seat to it.
+
+A hand-off the dispatcher makes may say the slice's conversation moved from another seat, and carry a "Where I am" note
+and a transcript of that conversation. That history is your own earlier work on the slice: carry on from it, and don't
+ask anyone to repeat it.
+
+A seat's part in a slice ends when the slice is released, as before: when a row tells you the judge, or the lead, has
+released the slice, add your retrospective note and close your row on it. A row still blocked on `external:dispatch`
+when the slice is released is the dispatcher's to close, and its seat may never wake on it again, so add a
+retrospective note whenever something cost you time, before you send the request. The dispatcher starts seats fresh:
+a seat never relaunches itself.
+
+### Who asks for whom
+
+These replace the rows one seat sends another, and the clerk's assignment, in "Which seats a slice holds":
+
+- **Builder:** QA with `qa --commit <sha>`; after QA's first PASS, the review pair with `review --commit <sha>`. A new
+  commit after findings goes to `qa`, then to `review` again. It tells the judge the slice is done with `judge`, and
+  asks the lead a scope question with `lead`.
+- **QA:** its results go back to the builder with `builder`, the findings in the body; a NOT-CLEAR goes to the judge
+  with `judge`.
+- **Code reviewers:** record their verdicts with `rig proof add` as before, and send findings back with `builder`. The
+  two reviewers stay independent: neither is ever told the other's findings before recording its own.
+- **Judge:** a routine judged slice goes on with `release`, and the dispatcher picks the release manager, keeping a
+  mission's slices together. A hard or risky slice goes to the lead with `lead`. Each round's fixes go out as `builder`
+  requests.
+- **Lead:** its answer goes back as a seat request to the role that asked: `judge`, `builder` or `planner`.
+- **Planner:** takes its work as `--work <id>`, and hands its cut or answer to the lead with `lead`.
+- **Release manager:** a combined check of several open pull requests in one repository is `qa --work <id>`.
+- **Clerk:** hands each locked slice in the ready set on with `builder --slice <mission>/<slice> --kind
+  <backend|frontend>` and its brief, a rebase that must wait for another pull request to merge with
+  `builder --after-merge <owner>/<repo>#<number>`, and a clear goal to a planner with `planner --work <the goal's row>`.
+
+The dispatcher never pairs two reviewers on one runtime on its own: before any review would use two reviewers on one
+runtime, it asks the default person, through the lead, and the slice waits for the answer. The team setting
+"One-runtime review pairs while a runtime is out" is not read.
+
+### Shelving, and the seats that aren't shelved
+
+Builders, QA seats, code reviewers and judges each shelve one conversation for each slice, a slice's two reviewers one
+each; a planner one for each row of work it takes. A planner that asks a person blocks its row on that decision as
+"Asking the person" in its role file says and ends its turn: the dispatcher shelves it, and gives the conversation
+back to a planner when the answer comes.
+
+The lead, its peer, the clerk and the release managers aren't shelved. A release manager is no longer started fresh
+after each slice it delivers: it hands over at 85% context like the other long-lived seats ("Fresh seats and
+long-lived seats"), and the dispatcher may also start it fresh while it is idle and holds no slice, so keep in the
+record what a wake would need.
 
 ## Taken issues
 
@@ -204,6 +311,10 @@ QA's proof covered. Its commit row says it is docs-only and names the lines it c
 commit before it carry forward once the judge has read the diff and agrees. Every other fix commit goes to QA and then
 to both reviewers.
 
+With seats dispatched, the builder sends a docs-only fix with `review`, its body saying it is docs-only, naming the
+finding it answers and the review that raised it (`rev1-r1` or `rev1-r2`), and with `qa` first when it touches what
+QA's proof covered. The reviewer whose finding it doesn't answer records nothing, and sends `builder` saying so.
+
 ## A conflict-only rebase
 
 A rebase is conflict-only when `git range-diff` shows the slice's commits unchanged except where it resolved
@@ -216,7 +327,15 @@ resolved. The pair's PASSes at the commit before the rebase carry forward once t
 the judge has read the range-diff and agrees. A resolution that changes what either side does is still conflict-only
 when it keeps both sides' intent, and the reviewer says how; when it doesn't, the rebase goes to a pair.
 
+With seats dispatched, the builder sends a conflict-only rebase with `review`, its body saying it is conflict-only and
+naming the files it resolved. The `rev1-r1` reviewer reviews it; the `rev1-r2` reviewer records nothing, and sends
+`builder` saying so.
+
 ## Fresh seats and long-lived seats
+
+With seats dispatched, the dispatcher starts every seat fresh, never the clerk: builders, QA seats, code reviewers,
+judges and planners are shelved between steps, and a release manager is long-lived ("Dispatched seats"). When the
+setting is off, as by default:
 
 **Builders, QA seats, code reviewers and planners start fresh for each piece of work.** Once such a seat has closed its
 rows on a slice (a planner: its row on the work it took) and holds no other claimed row, the clerk relaunches it:
@@ -331,6 +450,15 @@ on the release manager's row for that slice, or on that pull request's merge gat
 close first. A block on a row still takes a `--wake-after` as a backstop, in case its seat forgets to close it: within
 a slice (a builder's commit rows and rebase row, QA's and the reviewers' parked slice rows) it is 15m. Waits outside a
 slice keep their own times, such as the release manager's CI and merge waits and the lead's 24h on a goal.
+
+With seats dispatched, two more rules hold:
+
+- **A seat request is `external:dispatch`:** the row you block on it waits with a 7d backstop, as "Dispatched seats"
+  says, since the dispatcher, not a seat, moves it on.
+- **A wait on a person has a short timer, and its wake reminds them:** 4h on the lead's rows, 2h on a planner's. When
+  it fires with no answer, send the person a one-line reminder of the question, on the same row or channel, and block
+  again; don't do the work again or ask anew. A wait on something inside the team keeps its long backstop: its own
+  event wakes it.
 
 When a wake fires, run `rig queue show <row> --full --json` first, then check, and block again or carry
 on. A row you hold while it still waits is blocked again before your turn ends: a claimed row left open trips the

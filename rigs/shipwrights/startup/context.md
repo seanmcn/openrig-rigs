@@ -19,7 +19,9 @@
      skill, which ships in the clone.
 4. Load the context packs the person has registered: for each pack `rig context list` shows, run
    `rig context profile <pack> --situation fresh`. With no other packs, load `openrig-world` if it is listed.
-5. Read the team settings, delivered with these steps. Your role file says which ones you act on.
+5. Read the team settings, delivered with these steps. Your role file says which ones you act on. When "Seats are
+   dispatched" is on, a seat dispatcher the rig provides chooses the seat for each step of a slice, and "Dispatched
+   seats" in your "This team's shape" startup guidance says how you ask for one and wait.
 
 If you are a Codex seat and `rig` commands fail with a network or sandbox error, Codex's default sandbox may be
 blocking the local OpenRig daemon (the rig README explains it). Say so once on your screen; the lead reads screens
@@ -32,6 +34,6 @@ your `rig` commands fail in the sandbox, say so instead.
 Then the clerk takes the person's goal, usually delivered as a queue row from the kernel operator, and hands it to a
 planner, or to the lead when its rules don't settle it. Nobody asks for that goal again. With no goal, the team waits
 for one, and the lead looks for work only when the person asks it to. Everyone else waits for work. The lead and the
-clerk bring it as queue rows, and an idle seat is fine.
+clerk bring it as queue rows, or the seat dispatcher when seats are dispatched, and an idle seat is fine.
 
 Need expertise your team lacks? `rig roster find <topic>` lists who to ask and why.
