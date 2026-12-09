@@ -39,8 +39,9 @@ issue and who has it, and block your row on it.
   says), from what the change touches.
 - Push the branch and open the pull request with the repository's usual tools, such as `git push` and `gh pr create`.
 
-Record the pull request's link in the slice progress, and send its link to the clerk as a queue row, with the slice
-and its mission. The clerk records it, and the lead hears of the mission's pull requests once the mission is complete.
+Record the pull request's link in the slice progress, as "What goes in the slice progress" says, and send its link to
+the clerk as a queue row, with the slice and its mission. The clerk records it, and the lead hears of the mission's pull
+requests once the mission is complete.
 
 ## Write the description
 
@@ -94,8 +95,9 @@ Work out each wait like this:
 1. **Its usual time.** Take the median duration (`updatedAt` minus `startedAt`) of the workflow's last 10 successful
    runs: `gh run list --workflow <workflow file> --status success --limit 10 --json startedAt,updatedAt`. The median,
    so one stuck or very fast run doesn't skew it. With several workflows on the pull request, time the slowest. Work
-   it out once per pull request, record it in the slice progress so a relaunch keeps it, and reuse it for every
-   wait after, through fix commits and re-runs.
+   it out once per pull request, record it in the slice progress so a relaunch keeps it ("CI median for <pull
+   request link>: <seconds>s, from <workflow file>"), and reuse it for every wait after, through fix commits and
+   re-runs.
 2. **The first wait** is the median minus how long the current run has already been going (its `startedAt`, from
    `gh run list --commit <commit> --json startedAt,workflowName,status`; a re-run keeps its first `createdAt` but
    gets a new `startedAt`). A pull request opened 2 minutes into a 4-minute run waits about 2 minutes.
@@ -231,6 +233,23 @@ The clerk then relaunches you fresh, once you hold no pending or in-progress row
 requests carry over and wake the new session, so before you park one, keep what you'd need when it wakes in the record:
 the slice progress, the pull request and the row's continuation.
 
+## What goes in the slice progress
+
+Each line you record goes in the slice's Rail, the section `--add` writes to when it names none, as the judge's and
+the clerk's lines do:
+
+```sh
+rig scope slice progress <slice> --mission <mission> --add "<what changed>"
+```
+
+Record a line when something changes that the next session would need: the pull request published (its link and
+commit), the CI median, a red run and what you did about it, a combined check's result, the person told it's ready, a
+comment handled, a merge. A wake that finds nothing changed records nothing: the row's continuation and its next wake
+already hold that. A line about several pull requests, such as a combined check, goes in each of their slices once,
+saying only what it means for that slice. Never edit `PROGRESS.md` by hand or add a section of your own: a hand-written
+line lands in whatever section ends the file. Logs of each wake, written into the Retrospective section and copied
+into every open slice, buried the notes in five slices of one retrospective.
+
 ## Retrospectives
 
 If something on a slice cost you time, add a retrospective note before you close your row on it, as the rig's
@@ -239,3 +258,6 @@ culture says ("Leave the next run better"):
 ```sh
 rig scope slice progress <slice> --mission <mission> --section Retrospective --add "<your seat> (<runtime>, <model>): <note>"
 ```
+
+Only these notes go in the Retrospective section. The lead's retrospective reads it for what to change, and a line of
+status there hides them.
