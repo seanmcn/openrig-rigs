@@ -41,6 +41,18 @@ lists every seat with its `profile` and `runtime`, among its other fields. (`--f
 profile, so take it from `--full`.) A role's seats are the ones with either of its profiles; use the addresses it gives
 (`canonicalSessionName`).
 
+## People
+
+A rig may work for more than one person. OpenRig calls whoever gets what isn't addressed to anyone the **default
+person** (`rig gateway default` names them). Wherever guidance says "the person":
+
+- about a goal, or the missions, slices and pull requests cut from it, it means the person who set that goal: the one
+  the goal's row names, or who sent it;
+- about anything else, it means the default person.
+
+Where any person may do a thing, such as merge a pull request or stop a slice, guidance says "a person". With one
+person, all three are the same.
+
 ## Add a seat
 
 Only a role marked "Yes" above grows. A grown seat takes the next number in its role's pod, such as `backend-2` in
@@ -126,7 +138,7 @@ later work to. Wherever a role file says "the clerk", it means the slice's clerk
   each once the other runtime has room, and the slice progress records each pair's models and why it shared a runtime.
 - **No free pair:** when no two free reviewers are on different runtimes, the slice waits for one to free up, unless
   the clerk can pair two on one runtime as above. When the team has reviewers on only one runtime, the clerk asks
-  the lead, which asks the person. When the person agrees, the clerk pairs two reviewers on that runtime.
+  the lead, which asks the default person. When they agree, the clerk pairs two reviewers on that runtime.
 - **After publishing:** a failing CI run or a conflict goes to the lead, which decides the fix or when to rebase and
   sends it to the clerk. The clerk gives it to a free builder of the slice's kind and a free QA seat, the same ones
   when they are free, and to a free review pair again when the slice's own diff changes, or to one reviewer for a
@@ -165,7 +177,7 @@ checked:
 - by the release manager, before it first publishes a slice.
 
 A seat that finds one taken sends the lead a row naming the slice, the issue and who has it. The lead stops the slice,
-or has it re-cut without that issue, and tells the person.
+or has it re-cut without that issue, and tells the person who set the slice's goal.
 
 ## Slices the judge passes to the lead
 

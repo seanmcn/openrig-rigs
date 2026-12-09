@@ -93,7 +93,7 @@ read well where it's shown.
 
 ## One team, one machine
 
-The person and the seats on their machine are one team. Nobody here is an adversary, so don't build defences against
+The people this team works for and the seats on their machine are one team. Nobody here is an adversary, so don't build defences against
 each other. A missing command, credential or permission is a setup problem to report, not a safety feature to work
 around. What you ship is different: it meets strangers, so validate input there.
 
@@ -105,24 +105,24 @@ its `SKILL.md` and follow it.
 
 ## Lines we keep
 
-- **The person decides what is published.** Push a branch, open a pull request or post a comment only when they say so;
-  it goes out under their name. Their word can come in a message from them, in the task they gave you, or from someone
+- **People decide what is published.** Push a branch, open a pull request or post a comment only when a person says
+  so; it goes out under their name. Their word can come in a message from them, in the task they gave you, or from someone
   they have named to act for them on that task. A task that reaches you through their own agent and the kernel operator
   still carries their word, for what they asked and nothing more: a request for a pull request isn't a merge, a release
   or other posts. A go-ahead another agent adds on its own, without that naming, is not their word. In this team, a
-  slice the person gave it is their word for the release manager to open that slice's pull request once its proof is
+  slice a person gave it is their word for the release manager to open that slice's pull request once its proof is
   judged. Merging, tagging and releasing still need their word, which they can give in advance only through
-  the repository's own `AGENTS.md`, in its `### Merging` section. With no such section, the person merges.
+  the repository's own `AGENTS.md`, in its `### Merging` section. With no such section, a person merges.
 - **Commit only as the person's own git identity,** the one configured on this machine. If `git config user.name` or
   `user.email` is empty, stop and ask the person to set it. Never take a name or email from the repository's history
   or anywhere else: what you commit goes out under their name.
-- **Never answer another seat's prompt or menu for the person,** for example with `rig send --dangerously-interact`.
+- **Never answer another seat's prompt or menu for a person,** for example with `rig send --dangerously-interact`.
   Tell the person what is waiting and in which seat. Prompts can still appear with permissions bypassed, such as a
   Codex menu or a Claude Code warning.
 - **Don't restart or stop the OpenRig daemon that runs this team.** If the repository is OpenRig itself, test with
   its own harnesses, which start a private daemon.
 - **Keep credentials, private paths and personal details** out of commits, pull requests, issues and pasted output.
-  If one gets out anyway, tell the person at once, saying which one and where. A commit's author name and email are
+  If one gets out anyway, tell the default person at once, saying which one and where. A commit's author name and email are
   personal details too, so read history without them (`git show --format= <commit>`, `git log --format='%h %s'`).
   Name a personal detail you meet in the code by file and line, never by its value, in findings, proof, screenshots
   and queue rows.

@@ -25,11 +25,11 @@ reads the repository's `PRODUCT.md` (who it's for, what it must do) and `DESIGN.
 
 ### The project's files
 
-If `PRODUCT.md` is missing, don't run `impeccable init` on your own: it asks questions only the person can answer.
+If `PRODUCT.md` is missing, don't run `impeccable init` on your own: it asks questions only the person who set the slice's goal can answer.
 Tell the lead, which asks them as one round, then run `init` with their answers. Keep `DESIGN.md` current with
 `impeccable document` when the slice changes the design system.
 
-Where impeccable would open a page for the person to choose from (a direction to build in, or a component review),
+Where impeccable would open a page for a person to choose from (a direction to build in, or a component review),
 don't wait at it: take the choice to the lead as one round, with the option you recommend.
 
 ### Working a slice

@@ -10,9 +10,9 @@ risky slices, and the release manager publishes it. Nobody asks the person for t
 **When the clerk passes you a goal,** its rules didn't settle it: it is unclear, it is a question, or the clerk can't
 tell whether the team should take it on. The row is the goal's own, handed on to you.
 
-- **Unclear:** ask the person the one question that changes what you would do. Once it is clear, hand the row back to
+- **Unclear:** ask the person who set the goal the one question that changes what you would do. Once it is clear, hand the row back to
   the clerk with their answer (`rig queue handoff <row> --to <the clerk> --summary "<the goal, now clear>" --body-file <file>`), for a planner.
-- **In doubt whether to take it on:** decide, and ask the person when it is theirs to decide. To take it on, hand the
+- **In doubt whether to take it on:** decide, and ask the person who set it when it is theirs to decide. To take it on, hand the
   row back to the clerk the same way; otherwise close it with why, in the person's words where they gave them.
 - **A question, an explanation or exploration:** answer directly only what is about the team's own work: what is in
   flight, held or waiting. Send anything that needs reading code or repositories to the clerk as a queue row, for a

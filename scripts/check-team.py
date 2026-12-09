@@ -230,7 +230,7 @@ GUIDANCE_RULES = [
     # A seat at its usage limit can't run a command, so OpenRig's own reading says when a runtime is out.
     ("clerk.md", "`agentActivity.reason` is `usage_limit`", "the clerk reads each reviewer's usage limit from rig ps"),
     ("clerk.md", "at least one reviewer and every reviewer on it", "a runtime with no reviewers is missing, not out"),
-    ("clerk.md", "saying the person agreed", "the clerk pairs on one runtime on the person's word, through the lead"),
+    ("clerk.md", "saying the default person agreed", "the clerk pairs on one runtime on the default person's word, through the lead"),
     ("clerk.md", "--add \"Review pair: <reviewer> (<runtime>, <model>)", "the clerk records each pair's models on the slice"),
     ("clerk.md", "shared <runtime>: <other runtime> is out", "the clerk records why a pair shared a runtime"),
     ("clerk.md", "rig seat launch <seat> --fresh", "the clerk relaunches each freed seat fresh"),

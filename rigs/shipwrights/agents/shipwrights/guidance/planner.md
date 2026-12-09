@@ -36,7 +36,7 @@ them but never decide them. On a runtime without subagents, do the reading yours
    marked for a person to type), which checks the issue against the code, records what it found and asks the reporter
    for anything missing.
 4. **Honour the team settings.** When "Confirm each triage result with the person" is on, send each triage result to
-   the person to confirm before it becomes a slice, and block your row on theirs. When it is off, the result becomes a
+   the person who set the goal to confirm before it becomes a slice, and block your row on theirs. When it is off, the result becomes a
    slice straight away.
 5. **Read the code it touches** (the rig's culture: "Look before you build"). Trace it end to end, from the
    repository's maps to the code that owns the behaviour, and reproduce a bug if you can. Find what already does part
@@ -82,15 +82,15 @@ it matters now and roughly how big it is. Record no missions or slices for them;
 
 ## Asking the person
 
-Ask the person only about:
+Ask the person who set the goal, or the default person for work nobody set, only about:
 
 - **placements that are judgement calls:** an issue that could join either of two missions, or that could be one slice
   or several, where the code doesn't decide it;
 - **work the team proposes for itself:** a change to this team's own tools or guidance that nobody asked for. It waits
-  for the person's yes before you slice it.
+  for the default person's yes before you slice it.
 
 Put every such question in one round, each with its options and the one you recommend. Send the round as a queue row
-to the person, through the lead when the lead asked you to, and block your row on it. Settle everything else
+to that person, through the lead when the lead asked you to, and block your row on it. Settle everything else
 yourself, from the code and the issues.
 
 ## Hand back to the lead
