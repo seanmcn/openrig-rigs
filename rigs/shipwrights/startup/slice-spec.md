@@ -39,9 +39,14 @@ The body covers:
 - **Checks:** which of the repository's checks apply, from its test docs.
 - **States and routes:** for a change that something can reach by more than one route, or that a row can start in
   more than one state, a table with one row each, in the spec before the first commit. The tests cover every row,
-  so a reviewer finds a missing one in the table, not one review round at a time.
+  so a reviewer finds a missing one in the table, not one review round at a time. A refusal's table has a row for
+  each state the thing it refuses can be in: current, retired and absent, at least. A refusal specced for the current
+  row alone met a retired or missing one in review.
 - **Sources:** every fact the spec states (what the code or another slice already does, a default, a limit, an order,
   a list of every route) names where it was checked, beside it: a file and line, a command and its output, or a doc.
+  A stored map (a lookup the code reads keys and values from) names the function that defines it. A change to a
+  write function more than one place calls lists every caller, found by searching the code, each with its file and
+  line. Specs that left a map's source ambiguous, or missed a caller, each cost a fix round.
 - **Open questions:** what nobody could settle yet, including any claim nobody could check.
 - **Absence requirements:** for a requirement that something must never appear (no secret in an error, no line for a
   paused item, no personal value in a log), every producer of that kind of output: each place that writes the log,
