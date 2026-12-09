@@ -72,6 +72,7 @@ SETTINGS = {
     "Risky slices": "`risky: true` in the spec",
     "Seats are dispatched": "off",
     "Seat request command": "none",
+    "Retrospective batches come from the rig": "off",
 }
 
 # (guidance file, startup/<file> or a doc at the team's root such as README.md, phrase it must contain, why)
@@ -401,6 +402,10 @@ GUIDANCE_RULES = [
     ("clerk.md", "planner --work <the goal's row>", "the clerk sends a clear goal as a seat request"),
     ("clerk.md", "--after-merge", "a rebase that waits for a merge is held by the dispatcher"),
     ("lead.md", "## When seats are dispatched", "the lead's dispatched rules"),
+    # With the setting "Retrospective batches come from the rig" on, the rig counts deliveries and sends the lead each ten.
+    ("lead.md", "\"Retrospective batches come from the rig\" is on", "the lead takes the rig's batch row rather than keeping its own"),
+    ("lead.md", "close any you kept before the setting was on", "with the setting on, the lead keeps no counting row"),
+    ("settings.md", "When off, the lead keeps the row", "the retrospective setting is off by default"),
     ("startup/context.md", "Seats are dispatched", "every seat knows which way seats are assigned"),
 ]
 

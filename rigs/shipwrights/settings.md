@@ -13,6 +13,7 @@ default here, or ship your own copy of this file in its place.
 | Risky slices | `risky: true` in the spec | planner, lead, judge |
 | Seats are dispatched | off | every seat but the peer |
 | Seat request command | none | every seat but the peer |
+| Retrospective batches come from the rig | off | lead |
 
 - **Disagreement rounds before the person is asked.** How many fix rounds a disagreement
   between the builder and a reviewer or QA may go before the lead takes it to the person
@@ -53,3 +54,8 @@ default here, or ship your own copy of this file in its place.
   seat dispatcher, such as `<seat request command> qa --slice <mission>/<slice> ...`. The
   rig that provides the dispatcher names it here. It has no default, and is read only while
   "Seats are dispatched" is on.
+- **Retrospective batches come from the rig.** When on, the rig counts the delivered slices itself, and each
+  time ten more are delivered sends the lead one row listing them with where each one's progress is. The lead
+  keeps no row of its own to count them on, and works through the batch from that row, as "Retrospectives" in
+  its guidance says. Turn it on only in a rig that sends those rows. When off, the lead keeps the row and counts
+  the deliveries itself.
