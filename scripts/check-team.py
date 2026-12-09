@@ -382,6 +382,8 @@ GUIDANCE_RULES = [
     ("startup/team-shape.md", "That history is your own earlier work on the slice", "a moved conversation is the seat's own"),
     ("startup/team-shape.md", "a seat never relaunches itself", "the dispatcher starts seats fresh"),
     ("startup/team-shape.md", "it asks the default person, through the lead", "a review on one runtime needs a person's yes"),
+    ("startup/team-shape.md", "run the command it names, then close the row", "the dispatcher's row says how to record the answer"),
+    ("lead.md", "run the command it names, then close the row", "the lead records a one-runtime answer as the dispatcher's row says"),
     ("startup/team-shape.md", "4h on the lead's rows, 2h on a planner's", "a wait on a person reminds them on a short timer"),
     ("startup/team-shape.md", "What it says about several clerks still holds", "the clerk's own rules hold with seats dispatched"),
     ("settings.md", "\"Dispatched seats\" in \"This team's shape\"", "the setting points to the rules it turns on"),

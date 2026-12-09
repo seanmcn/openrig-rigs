@@ -288,9 +288,8 @@ it the same rows as before. `<seat request command>` is the team setting's value
   the clerk, a release manager and the peer you answer as before.
 - **Two reviewers on one runtime:** before any review would use two reviewers on one runtime, the dispatcher sends you a
   row asking whether it may. Ask the default person, with what it costs (the review loses a second runtime's view),
-  then close the row with their answer first in its note:
-  `rig queue update <row> --state done --closure-reason no-follow-on --note "<agreed|declined>: <their words>"`.
-  The one-runtime setting isn't read, and the clerk no longer asks you.
+  then record it. The seat dispatcher's row says how to record the default person's answer: run the command it names,
+  then close the row. The one-runtime setting isn't read, and the clerk no longer asks you.
 - **A wait on a person** has a 4h wake, which reminds them of the question rather than asking it anew ("Waits" in "This
   team's shape").
 
