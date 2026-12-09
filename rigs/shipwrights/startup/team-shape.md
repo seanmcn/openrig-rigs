@@ -248,7 +248,8 @@ These replace the rows one seat sends another, and the clerk's assignment, in "W
   `builder --after-merge <owner>/<repo>#<number>`, and a clear goal to a planner with `planner --work <the goal's row>`.
 
 The dispatcher never pairs two reviewers on one runtime on its own: before any review would use two reviewers on one
-runtime, it asks the default person, through the lead, and the slice waits for the answer. The team setting
+runtime, it asks the default person, through the lead, and the slice waits for the answer. The seat dispatcher's row says how
+to record the default person's answer: run the command it names, then close the row. The team setting
 "One-runtime review pairs while a runtime is out" is not read.
 
 ### Shelving, and the seats that aren't shelved
