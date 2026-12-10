@@ -160,8 +160,8 @@ rig queue block <the lead's row> --on external:merge:<owner>/<repo>#<number> --w
   --continuation "give out the rebase of <slice> once <owner>/<repo>#<number> has merged"
 ```
 
-When the release manager tells you the team has several open pull requests in one repository, give a free QA seat a
-row to check them merged together, naming the pull requests, their branches and the release manager that asked. Then
+When the release manager asks you to have pull requests checked together, give a free QA seat a row to check them
+merged together, naming the pull requests and branches it named, and the release manager that asked. Then
 close the release manager's row with the QA seat's row in its note (`--note "QA's row: <row>"`): the release manager
 blocks on that row, and QA's closing it carries the result. Relaunch the QA seat once its row closes, as "Release the
 seats" says.

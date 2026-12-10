@@ -45,8 +45,9 @@ issue and who has it, and block your row on it.
   request is already open as a draft ("Drafts, CI and review rounds" in "This team's shape"). Publish it rather than
   opening another: push the judged commit if the draft's head isn't it, then give the draft everything above (its title
   from the record in place of the builder's, the description, the merge gate, the labels and the links between a
-  slice's pull requests), and mark it ready last (`gh pr ready <pull request link>`). Its CI already passed at the
-  judged commit, which the judge checked; watch the run marking it ready starts, as "Watch CI" says.
+  slice's pull requests), and mark it ready last (`gh pr ready <pull request link>`), once it has passed any check
+  together ("Several slices together"). Its CI already passed at the judged commit, which the judge checked; watch the
+  run marking it ready starts, as "Watch CI" says.
 
 Record the pull request's link in the slice progress, as "What goes in the slice progress" says, and send its link to
 the clerk as a queue row, with the slice and its mission. The clerk records it, and the lead hears of the mission's pull
@@ -133,16 +134,40 @@ a branch a person has pushed to. Before you push, check the branch's commits sin
 
 ## Several slices together
 
-When this team has two or more open pull requests in one repository, tell the clerk as a queue row, naming them and
-their branches, before a person merges the first, and block your row on it. The clerk gives a QA seat a row to check
-them merged together, and closes yours naming that row: block your row on QA's row, and its closing note carries the
-result.
+Before a person merges one of this team's pull requests in a repository where the team has another open, have it
+checked merged together with the ones that count:
 
-When they work together, say so on each pull request. When they fail together, send the failure to the lead as a
-queue row, with the combination that fails, the failing check and its output, and block on that row: the lead decides
-the fix and has it made through the clerk, as for a failing CI run. Once the fix is pushed, have them checked together
-again. Only this team's pull requests
-count: leave anyone else's alone, even in the same repository.
+- **the pull request you are releasing;**
+- **the team's ready pull requests** in that repository, out of draft;
+- **a draft ahead of it in the merge order:** a slice it depends on in `rig scope mission graph <mission>`, or one the
+  lead has said merges before it.
+
+Drafts don't count otherwise: they are still changing, and each is checked against what is ready when its own release
+comes. Only this team's pull requests count: leave anyone else's alone, even in the same repository. When no other
+pull request counts, there is nothing to check together: mark yours ready as below.
+
+Tell the clerk as a queue row, naming the pull requests that count and their branches, and block your row on it. The
+clerk gives a QA seat a row to check them merged together, and closes yours naming that row: block your row on QA's
+row, and its closing note carries the result, with the commit of the base and of each pull request QA merged.
+
+When they work together, say so on each pull request. Before you mark yours ready, list the repository's open pull
+requests again (`gh pr list --json number,isDraft,headRefName`): one of the team's that left draft while the check ran,
+and isn't in it, means one more check with it added.
+
+**Then mark it ready** and tell the person straight away, once CI is green at the published commit too (for a draft,
+its green run at the judged commit): for a draft, `gh pr ready <pull request link>`, as "Publish" says, then for every
+pull request the one line "Merging, tagging and releasing" asks for. The CI run that marking a draft ready starts
+repeats a green run at the same commit, so watch it as "Watch CI" says without waiting on it to tell the person.
+
+**A passed check stays passed** until the base moves past the commit QA merged onto, or a pull request in the check
+gets a new commit. A pull request that opens, or leaves draft, after the check passed doesn't reopen it: that pull
+request's own release check covers the combination. Nor does the base moving by the merge of a pull request that was
+in a check with yours, its own or yours: that combination passed. When the check does reopen, have it checked again
+before you next tell the person the pull request is ready, such as after a fix or a rebase.
+
+When they fail together, send the failure to the lead as a queue row, with the combination that fails, the failing
+check and its output, and block on that row: the lead decides the fix and has it made through the clerk, as for a
+failing CI run. Once the fix is pushed, have them checked together again.
 
 ## A person's comments
 
@@ -234,9 +259,10 @@ slices and your parked rows. `<seat request command>` is the team setting's valu
   `release` hand-off.
 - **Pull requests checked together:** rather than asking the clerk, make a row of your own for the check
   (`rig queue create --destination <your session> --summary "Check <pull requests> together" --body-file <file>`),
-  and send it to QA with `qa --work <that row>`, naming the pull requests and their branches. Block that row on
-  `external:dispatch`; QA's result comes back to you as a hand-off of `release --work <that row>`. Tell no one a pull
-  request is ready while the check is open.
+  and send it to QA with `qa --work <that row>`, naming the pull requests that count ("Several slices together") and
+  their branches. Block that row on `external:dispatch`; QA's result comes back to you as a hand-off of
+  `release --work <that row>`. Tell no one the pull request is ready while its check is open; once it passes, mark it
+  ready and tell the person straight away. A check another slice opens later doesn't hold yours back.
 - **The reviews' models** come from each reviewer's "Review rev1-r1" and "Review rev1-r2" lines in the slice progress,
   in place of the clerk's "Review pair" line.
 - **You are long-lived:** the clerk no longer relaunches you after each slice you deliver. Hand over at 85% context, as
@@ -253,9 +279,9 @@ rig scope slice progress <slice> --mission <mission> --add "<what changed>"
 ```
 
 Record a line when something changes that the next session would need: the pull request published (its link and
-commit), the CI median, a red run and what you did about it, a combined check's result, the person told it's ready, a
-comment handled, a merge. A wake that finds nothing changed records nothing: the row's continuation and its next wake
-already hold that. A line about several pull requests, such as a combined check, goes in each of their slices once,
+commit), the CI median, a red run and what you did about it, a combined check's result with the commits it checked, the
+person told it's ready, a comment handled, a merge. A wake that finds nothing changed records nothing: the row's
+continuation and its next wake already hold that. A line about several pull requests, such as a combined check, goes in each of their slices once,
 saying only what it means for that slice. Never edit `PROGRESS.md` by hand or add a section of your own: a hand-written
 line lands in whatever section ends the file. Logs of each wake, written into the Retrospective section and copied
 into every open slice, buried the notes in five slices of one retrospective.
