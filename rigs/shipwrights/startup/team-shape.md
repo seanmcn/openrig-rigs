@@ -500,6 +500,10 @@ Seats often run on one machine, so a fixed port and the machine's capacity are s
     matched no tests reports no failures and tests nothing.
   - A fault run (an edit made to show a test turns red) prints `git diff --stat` before the tests run, to show the
     edit applied. An edit that didn't apply ran the tests against the unchanged code, and the run proved nothing.
+  - A fault run also shows the test ids it ran (`pytest -v`, or the runner's own list), and reads its red from the
+    assertion it aimed at. Aim it at a test that runs the real code: a test that stubs or mocks out the code under
+    fault stays green whatever the edit does. Run it without an xfail mark or a wrapper that turns a failure into a
+    pass, since either reports the fault as expected. Four fault runs in one retrospective proved nothing this way.
   - Run a command that may outlast your tool's foreground limit (Claude Code's is 10 minutes) in the background with
     its log in a file, and wait for it to exit, rather than letting the limit cut it off.
   - A script that edits code to test it (a mutation or fault run) sets `PYTHONDONTWRITEBYTECODE=1`: an edit of the
