@@ -73,6 +73,9 @@ SETTINGS = {
     "Seats are dispatched": "off",
     "Seat request command": "none",
     "Retrospective batches come from the rig": "off",
+    "Builders open a draft pull request": "off",
+    "Review fixes go straight to the reviewers": "off",
+    "Blocking review rounds before the judge steps in": "none",
 }
 
 # (guidance file, startup/<file> or a doc at the team's root such as README.md, phrase it must contain, why)
@@ -172,8 +175,9 @@ GUIDANCE_RULES = [
     ("builder-frontend.md", "screenshot", "each changed state is shown in a real browser"),
     ("release-manager.md", "--force-with-lease", "the release manager pushes rebased branches only with lease"),
     ("release-manager.md", "never `main`", "the release manager never pushes to main"),
-    ("release-manager.md", "external:ci", "CI is a queue block with a wake"),
-    ("release-manager.md", "gh run list", "the CI wait comes from the workflow's recent run times"),
+    ("startup/team-shape.md", "--on external:ci", "CI is a queue block with a wake"),
+    ("startup/team-shape.md", "gh run list --workflow", "the CI wait comes from the workflow's recent run times"),
+    ("release-manager.md", "\"Waiting on CI\" in \"This team's shape\"", "the release manager waits on CI as every seat does"),
     ("release-manager.md", "external:merge", "the merge is a queue block with a wake that backs off"),
     ("release-manager.md", "release-candidate", "the release manager marks a ready mission release-candidate"),
     ("release-manager.md", "--scope delivery", "the release manager approves each merged slice for delivery"),
@@ -407,6 +411,25 @@ GUIDANCE_RULES = [
     ("lead.md", "close any you kept before the setting was on", "with the setting on, the lead keeps no counting row"),
     ("settings.md", "When off, the lead keeps the row", "the retrospective setting is off by default"),
     ("startup/context.md", "Seats are dispatched", "every seat knows which way seats are assigned"),
+    # With "Builders open a draft pull request" on, CI runs on each commit before review; with "Review fixes go straight
+    # to the reviewers" on, a review fix skips QA and the judge asks for a delta check; and the judge steps in after the
+    # blocking review rounds its setting allows. With all three off, every rule above holds unchanged.
+    ("startup/team-shape.md", "## Drafts, CI and review rounds", "the draft and review-round rules are written once"),
+    ("startup/team-shape.md", "A review's PASS counts only at a commit whose CI is green", "a verdict counts only at green CI"),
+    ("startup/team-shape.md", "goes straight to both reviewers together, as one round, with no QA", "a review fix skips QA"),
+    ("startup/team-shape.md", "A fix for QA's findings always goes back to QA", "QA's fixes still go to QA"),
+    ("startup/team-shape.md", "not a full sweep", "the judge's close-out is a delta check"),
+    ("startup/team-shape.md", "apart from \"Disagreement rounds before the person is asked\"", "stepping in is not the disagreement rule"),
+    ("startup/team-shape.md", "### Waiting on CI", "how to wait on CI is written once, for every seat"),
+    ("settings.md", "\"Drafts, CI and review rounds\" in \"This team's shape\"", "the settings point to the rules they turn on"),
+    ("builder-backend.md", "## Drafts, CI and review rounds", "the builder's draft and review-round rules"),
+    ("qa.md", "Read CI rather than re-running it", "QA reads CI on a draft"),
+    ("qa.md", "send the result to the judge, not the builder", "a delta check goes back to the judge"),
+    ("code-reviewer.md", "don't wait for it", "reviewers review while CI runs"),
+    ("judge.md", "Judge only at a commit whose CI is green", "the judge checks CI before judging"),
+    ("judge.md", "Direction after review round", "the judge records its direction"),
+    ("release-manager.md", "mark it ready last", "the release manager publishes a builder's draft without losing a step"),
+    ("CULTURE.md", "for its builder to open it as a draft", "a builder's draft is the person's word only with the setting on"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
@@ -425,6 +448,7 @@ FORBIDDEN_RULES = [
     ("planner.md", "close the row with one combined list", "a survey's list goes back to the lead as a row"),
     ("lead.md", "Push the builder's branch", "the release manager publishes, not the lead"),
     ("release-manager.md", "external:ci --wake-after 15m", "the CI wait comes from recent run times, not a fixed 15 minutes"),
+    ("startup/team-shape.md", "external:ci --wake-after 15m", "the CI wait comes from recent run times, not a fixed 15 minutes"),
     ("peer.md", "## Take over", "the peer relaunches a down lead and never drives in its place"),
     ("peer.md", "## Hand back", "the peer never drives, so it has nothing to hand back"),
     ("peer.md", "(driving)", "the peer never drives, so it records no driving decisions"),

@@ -111,7 +111,8 @@ its `SKILL.md` and follow it.
   still carries their word, for what they asked and nothing more: a request for a pull request isn't a merge, a release
   or other posts. A go-ahead another agent adds on its own, without that naming, is not their word. In this team, a
   slice a person gave it is their word for the release manager to open that slice's pull request once its proof is
-  judged. Merging, tagging and releasing still need their word, which they can give in advance only through
+  judged, or, with the team setting "Builders open a draft pull request" on, for its builder to open it as a draft at
+  its first hand-off to QA and push the slice's commits to it. Merging, tagging and releasing still need their word, which they can give in advance only through
   the repository's own `AGENTS.md`, in its `### Merging` section. With no such section, a person merges.
 - **Commit only as the person's own git identity,** the one configured on this machine. If `git config user.name` or
   `user.email` is empty, stop and ask the person to set it. Never take a name or email from the repository's history

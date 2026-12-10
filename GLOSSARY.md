@@ -171,6 +171,17 @@ conversation for that slice and starts the seat fresh. Any seat of the same role
 a conversation belongs to its slice, not to a seat.
 _Avoid_: park (that is a queue row's wait), suspend
 
+### Drafts and review rounds
+
+**Review round**:
+Both reviews of one commit. It **blocks** when either review records BLOCKING.
+_Avoid_: review cycle
+
+**Delta check**:
+QA's check of only what a slice's diff changed since QA's last PASS, and the rows of its spec that change touches,
+which the judge asks for once both reviews pass. Only while "Review fixes go straight to the reviewers" is on.
+_Avoid_: re-check, partial QA
+
 ### OpenRig
 
 **Kernel operator**:

@@ -9,6 +9,7 @@ own file on top.
 
 When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
 where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+The same goes for "Drafts, CI and review rounds" below, while any of the team settings it names is on.
 
 ## First, in every slice
 
@@ -131,13 +132,15 @@ move to the next. If the timer wakes you while a row is still open, check `rig p
 the commit: if it's recorded, ask the seat to close its row; if not, it's still working, so block again. A row closed
 as canceled means the lead stopped the slice: don't carry on, ask the lead.
 
-Don't push: once the judge has judged the slice, the release manager publishes it.
+Don't push, unless "Builders open a draft pull request" is on ("Drafts, CI and review rounds", below): otherwise,
+once the judge has judged the slice, the release manager publishes it.
 
 ## Keep the branch current
 
 Before each commit you hand to QA, `git fetch origin`: when the slice's base branch has moved, rebase onto it, resolve
 the conflicts and re-run the checks, so the commit that is judged is the one that publishes. After
-the pull request is open, rebase only when the clerk sends you a rebase row. Hand the rebased commit to QA saying it is
+the pull request is open (once the release manager marks it ready, when you opened it as a draft), rebase only when
+the clerk sends you a rebase row. Hand the rebased commit to QA saying it is
 a rebase: onto which base, and whether `git range-diff` shows the slice's own diff changed, so QA can scope its checks.
 Once QA passes it, have it reviewed again only if the diff changed: before the pull request is open, by the slice's
 pair; after, by a new pair you ask the clerk for. When it changed only where you resolved conflicts ("A conflict-only
@@ -199,6 +202,23 @@ block your row on `external:dispatch` and end your turn. `<seat request command>
   QA passes a rebase that changed the slice's own diff, send it to `review`: there is no pair to ask the clerk for.
 - **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
   a request, and close a row that tells you the slice is released.
+
+## Drafts, CI and review rounds
+
+These hold while a team setting they name is on, as "Drafts, CI and review rounds" in "This team's shape" says.
+
+- **"Builders open a draft pull request":** at your first hand-off to QA, open the slice's draft pull request before
+  you hand the commit on, and push every later commit to it first. Read CI's result for each commit you hand to the
+  reviewers, waiting on it as "Waiting on CI" says, and read it again each time you pick the slice up. Red from the
+  change: fix it in a new commit, handed on where the slice stands. Tell the judge the slice is done only once both
+  reviews and CI have passed at one commit, and name the CI run in that row.
+- **"Review fixes go straight to the reviewers":** once QA has passed a commit, send each fix for review findings, or
+  for a red CI run, straight to both reviewers together, with no QA. A fix for QA's findings, and a rebase, still go
+  to QA first.
+- **"Blocking review rounds before the judge steps in":** count the review rounds that blocked: a round is both
+  reviews of one commit, and it blocks when either records BLOCKING. When the count reaches the setting, don't start
+  the next fix: send the judge each blocking round's findings and the fix you made for each, by commit, and fix as its
+  direction says. Do the same after each later round that blocks.
 
 ## Close your row
 

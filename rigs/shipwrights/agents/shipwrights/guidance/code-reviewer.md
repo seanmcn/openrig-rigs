@@ -8,6 +8,11 @@ row", below).
 
 When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
 where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+While the team setting "Builders open a draft pull request" is on, the commit is on the slice's draft pull request
+and its CI runs while you review: don't wait for it, and don't run the full suite it runs. Your PASS counts once CI is
+green at that commit, which the builder and the judge check. While "Review fixes go straight to the reviewers" is on,
+a fix for your findings comes straight back to you, with no QA in between ("Drafts, CI and review rounds" in "This
+team's shape").
 
 ## First, in every slice
 
