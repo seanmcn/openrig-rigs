@@ -207,12 +207,13 @@ A builder, QA seat, code reviewer, judge or planner whose next step belongs to a
 3. Blocks its own row on the slice on `external:dispatch`, and ends its turn:
 
    ```sh
-   rig queue block <your row> --on external:dispatch --wake-after 7d \
+   rig queue block <your row> --on external:dispatch --wake-after 168h \
      --continuation "seat request: <role> for <slice>: <its summary>"
    ```
 
    It doesn't close that row: the dispatcher hands it on or closes it. It never waits for the other role, and never
-   checks on it. The wake is only a backstop.
+   checks on it. The wake is only a backstop. `--wake-after` takes seconds, minutes or hours, such as `90s`, `15m`
+   or `2h`: a week is `168h`, and OpenRig refuses `7d`.
 4. Works only on the slice its current row names. It never starts a row for another slice in the same conversation:
    the dispatcher switches the seat to it.
 
@@ -538,8 +539,8 @@ slice keep their own times, such as the release manager's CI and merge waits and
 
 With seats dispatched, two more rules hold:
 
-- **A seat request is `external:dispatch`:** the row you block on it waits with a 7d backstop, as "Dispatched seats"
-  says, since the dispatcher, not a seat, moves it on.
+- **A seat request is `external:dispatch`:** the row you block on it waits with a week's backstop, `168h`, as
+  "Dispatched seats" says, since the dispatcher, not a seat, moves it on.
 - **A wait on a person has a short timer, and its wake reminds them:** 4h on the lead's rows, 2h on a planner's. When
   it fires with no answer, send the person a one-line reminder of the question, on the same row or channel, and block
   again; don't do the work again or ask anew. A wait on something inside the team keeps its long backstop: its own

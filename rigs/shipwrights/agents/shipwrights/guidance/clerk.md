@@ -327,7 +327,7 @@ pausing and resuming missions, the slice time limit and the roster. `<seat reque
 value. What changes:
 
 - **Route work to a planner** with a seat request rather than a handoff to a free planner, the row's words unchanged
-  in the body. Then block the row on `external:dispatch` with `--wake-after 7d`, and don't close it: the dispatcher
+  in the body. Then block the row on `external:dispatch` with `--wake-after 168h`, and don't close it: the dispatcher
   hands it on to a planner, so it stays one linked line of rows. Make no relaunch row for the planner.
 
   ```sh

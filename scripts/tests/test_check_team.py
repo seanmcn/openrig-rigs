@@ -87,6 +87,11 @@ class CheckTeamTest(unittest.TestCase):
         self.assertFailsWith("startup/review-pair-lead.md: `rig queue handoff-and-complete <row> --to <judge>` has no "
                              "--summary")
 
+    def test_a_wake_after_in_days_fails_since_rig_takes_seconds_minutes_or_hours(self):
+        page = self.team / "agents" / "shipwrights" / "guidance" / "clerk.md"
+        page.write_text(page.read_text() + "\nBlock it on `external:dispatch` with `--wake-after 7d`.\n")
+        self.assertFailsWith("guidance/clerk.md: `--wake-after 7d` fails: OpenRig takes a whole number of s, m or h")
+
     def test_guidance_may_name_a_skill_the_team_ships_in_skills(self):
         own = self.team / "agents" / "shipwrights" / "skills" / "team-made"
         own.mkdir()
