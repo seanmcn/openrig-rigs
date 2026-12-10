@@ -76,6 +76,7 @@ SETTINGS = {
     "Builders open a draft pull request": "off",
     "Review fixes go straight to the reviewers": "off",
     "Blocking review rounds before the judge steps in": "none",
+    "A conflict-only rebase is checked by": "one reviewer",
 }
 
 # (guidance file, startup/<file> or a doc at the team's root such as README.md, phrase it must contain, why)
@@ -435,6 +436,16 @@ GUIDANCE_RULES = [
     ("judge.md", "Direction after review round", "the judge records its direction"),
     ("release-manager.md", "mark it ready last", "the release manager publishes a builder's draft without losing a step"),
     ("CULTURE.md", "for its builder to open it as a draft", "a builder's draft is the person's word only with the setting on"),
+    # With "A conflict-only rebase is checked by" at `CI and the judge`, a conflict-only rebase goes from the builder
+    # straight to the judge, which reads green CI and the range-diff itself; no QA seat or reviewer is asked.
+    ("startup/team-shape.md", "### CI and the judge", "the judge's check of a conflict-only rebase is written once"),
+    ("startup/team-shape.md", "never `qa` or `review`, so no QA seat or reviewer is asked", "a dispatched conflict-only rebase asks no reviewer"),
+    ("startup/team-shape.md", "a resolution changes what either side does, the judge sends the rebase back", "a behaviour change goes back through QA and the pair"),
+    ("startup/team-shape.md", "goes to the lead first", "a conflict that needs a judgement about another change still goes to the lead"),
+    ("builder-backend.md", "hand it straight to the judge, with no QA and no reviewer", "the builder sends a conflict-only rebase to the judge"),
+    ("clerk.md", "needs no reviewer: name none", "the clerk names no reviewer for a conflict-only rebase the judge checks"),
+    ("judge.md", "run `git range-diff <old base>..<old head> <new base>..<new head>` yourself", "the judge reads the range-diff itself"),
+    ("settings.md", "is read only while \"Builders open a draft pull request\" is on", "the setting needs CI at the rebased commit"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
