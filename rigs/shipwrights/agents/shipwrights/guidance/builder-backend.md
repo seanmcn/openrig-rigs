@@ -113,6 +113,11 @@ goes to QA first and then back to both reviewers, saying which finding it answer
 docs-only: then hand it on as "A docs-only fix" in "This team's shape" says. If a finding is wrong, say why, with
 what you ran and saw. A disagreement you and the reviewer or QA can't settle goes to the judge, with both sides' case.
 
+A finding from QA, a reviewer or the judge that states a rule, such as "every field", "each handler" or "all
+callers", names its cases as examples. Search the slice's diff and the code it touches for every case of the rule, fix
+them all in the one commit, and say in the handoff which cases you checked and the search that found them. A finding
+that names only one place is fixed there.
+
 After each handoff, block your row on a commit row you handed out that's still open, so its closing wakes you. The
 timer is a backstop in case its seat forgets to close it:
 
@@ -183,8 +188,9 @@ block your row on `external:dispatch` and end your turn. `<seat request command>
   commit answers by their ids.
 - **Results come back** to you with `builder`, QA's and each reviewer's findings in the body; read the verdicts in
   `rig proof show`. When one reviewer's findings are in and the other's verdict at that commit isn't recorded yet,
-  shelve again: it comes the same way. A fix commit goes to `qa`, then to `review` again; a docs-only fix and a
-  conflict-only rebase go as "This team's shape" says.
+  shelve again: it comes the same way. A finding that states a rule is fixed in every case of it, as "Hand it to QA,
+  then to review" says. A fix commit goes to `qa`, then to `review` again; a docs-only fix and a conflict-only rebase
+  go as "This team's shape" says.
 - **A NOT-CLEAR** goes from QA to the judge, not to you. The judge's `builder` request brings you the lead's decision.
 - **Tell the judge it's done** with `judge --commit <sha>`, its body as "Tell the judge it's done" says. A disagreement
   you and QA or a reviewer can't settle goes the same way, with both sides' case.
