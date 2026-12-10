@@ -13,6 +13,8 @@ Work reaches you from the slice's seats, for the slices the clerk hands on:
 - the builder's word that a slice is done, once both reviewers have recorded PASS at one commit, or at the commit
   before a docs-only fix that the seat which raised the finding has passed;
 - a fixed or rebased commit on a slice that is already published;
+- a conflict-only rebase, straight from the builder, while the team setting "A conflict-only rebase is checked by" is
+  `CI and the judge`;
 - while the team settings below are on, the builder's ask for a direction after blocking review rounds, and QA's
   delta check.
 
@@ -62,9 +64,15 @@ contract. Then:
 - A judgement covers its commit only. When a rebase or a fix changes the code after you judged it, have the checks
   that bear on the change recorded at the new commit, then judge the slice again there. A rebase that leaves the
   slice's own diff unchanged still makes a new commit: judge it there too, citing the earlier proof and the clean
-  rebase. A conflict-only rebase ("A conflict-only rebase" in "This team's shape") carries the pair's PASSes forward
-  once its one reviewer has passed it and you have read the range-diff yourself and agree it only resolves conflicts.
-  Otherwise tell the builder to ask the clerk for a pair.
+  rebase. A conflict-only rebase ("A conflict-only rebase" in "This team's shape") goes as the team setting "A
+  conflict-only rebase is checked by" says. With `one reviewer`, it carries the pair's PASSes forward once its one
+  reviewer has passed it and you have read the range-diff yourself and agree it only resolves conflicts; otherwise
+  tell the builder to ask the clerk for a pair. With `CI and the judge`, it comes to you with no QA and no review: read
+  CI at the commit and run `git range-diff <old base>..<old head> <new base>..<new head>` yourself. When CI is green,
+  only the resolved conflicts changed and each resolution keeps what both sides do, carry QA's and the pair's PASSes
+  at the commit before the rebase forward, with no delta check, and judge the slice at the rebased commit, citing the
+  range-diff and the run. When the slice's own diff changed beyond them, or a resolution changes what either side
+  does, send it back to the builder, naming the hunk, to hand on as a fix: to QA, then to both reviewers.
 - A docs-only fix ("A docs-only fix" in "This team's shape") carries the earlier PASSes forward only once you have
   read `git diff <the commit the pair passed>..<the fix>` yourself and found it docs-only: the builder's word isn't
   enough. Then judge at the fix, citing the earlier proof and the recheck by the seat that raised the finding, as
@@ -123,7 +131,8 @@ Don't send the lead a row for a routine slice: it hears of routine slices only w
 is complete. A slice the lead decided reaches the release manager the same way once its decision is in.
 
 When a published slice gets a fix or a rebase, the builder tells you the new commit once QA has passed it, and once
-a new review pair has too if the slice's own diff changed (one reviewer, for a conflict-only rebase). Judge it there, then tell the release manager to push it.
+a new review pair has too if the slice's own diff changed, or for a conflict-only rebase as "A conflict-only rebase" in
+"This team's shape" says. Judge it there, then tell the release manager to push it.
 Then release that round's seats, as "Release the seats" says: a round ends at your judgement of its commit, as the
 first did, and the next fix or rebase goes to whichever seats are free then.
 

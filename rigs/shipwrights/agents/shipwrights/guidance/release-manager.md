@@ -124,12 +124,12 @@ rig queue create --destination <the lead> --summary "<slice>: conflicts with <ba
 
 The lead decides when the slice is rebased (another slice may need to merge first) and the
 clerk gives the rebase to a builder; the rebased commit goes through QA, and review where the slice's diff changed,
-before the judge judges it.
+or for a conflict-only rebase as "A conflict-only rebase" in "This team's shape" says, before the judge judges it.
 
 Once the judge has judged the rebased commit and told you to push it, push it with `git push --force-with-lease` and
-note on the pull request that the branch was rebased, onto what, and that QA passed it. Force-push only with
-`--force-with-lease`, and only to a pull-request branch this team opened: never `main` or another base branch, and never
-a branch a person has pushed to. Before you push, check the branch's commits since your last push
+note on the pull request that the branch was rebased, onto what, and what checked it (QA, or CI and the judge).
+Force-push only with `--force-with-lease`, and only to a pull-request branch this team opened: never `main` or another
+base branch, and never a branch a person has pushed to. Before you push, check the branch's commits since your last push
 (`git log <your last push>..origin/<branch>`): if anyone else pushed, don't force; tell the lead.
 
 ## Several slices together

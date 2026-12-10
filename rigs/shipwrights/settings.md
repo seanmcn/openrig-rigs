@@ -17,6 +17,7 @@ default here, or ship your own copy of this file in its place.
 | Builders open a draft pull request | off | builders, QA, code reviewers, judge, release manager |
 | Review fixes go straight to the reviewers | off | builders, QA, judge |
 | Blocking review rounds before the judge steps in | none | builders, judge |
+| A conflict-only rebase is checked by | one reviewer | builders, clerk, QA, code reviewers, judge |
 
 - **Disagreement rounds before the person is asked.** How many fix rounds a disagreement
   between the builder and a reviewer or QA may go before the lead takes it to the person
@@ -76,3 +77,11 @@ default here, or ship your own copy of this file in its place.
   reads the findings and the fixes and gives the builder one direction for the next fix, and again after each later
   round that blocks. This is apart from "Disagreement rounds before the person is asked", which counts only
   disagreements. When none, the judge doesn't step in.
+- **A conflict-only rebase is checked by.** What checks a rebase that changed the slice only where it resolved
+  conflicts with its new base ("A conflict-only rebase" in "This team's shape"). With `one reviewer`, QA and then one
+  code reviewer check it. With `CI and the judge`, the builder hands it straight to the judge, with no QA and no
+  reviewer: the judge carries QA's and the pair's PASSes forward once CI is green at it and its own reading of
+  `git range-diff` shows only the resolved conflicts changed, each keeping what both sides do, and otherwise sends it
+  back as a fix. `CI and the judge` is read only while "Builders open a draft pull request" is on, since it needs CI at
+  the rebased commit; with that off, or in a repository whose CI doesn't run on the draft, a conflict-only rebase is
+  checked as with `one reviewer`.

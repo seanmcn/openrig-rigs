@@ -146,8 +146,8 @@ later work to. Wherever a role file says "the clerk", it means the slice's clerk
   the lead, which asks the default person. When they agree, the clerk pairs two reviewers on that runtime.
 - **After publishing:** a failing CI run or a conflict goes to the lead, which decides the fix or when to rebase and
   sends it to the clerk. The clerk gives it to a free builder of the slice's kind and a free QA seat, the same ones
-  when they are free, and to a free review pair again when the slice's own diff changes, or to one reviewer for a
-  conflict-only rebase ("A conflict-only rebase"). A rebase that waits for
+  when they are free, and to a free review pair again when the slice's own diff changes, or as "A conflict-only
+  rebase" says for a conflict-only one. A rebase that waits for
   another pull request to merge holds no seat until it has: only the clerk's row waits, on that merge. Each round ends
   at the judge's judgement of its commit, which releases its seats, as the first round's does.
 - **Planner:** the person's goals come to the clerk, and the lead sends it each slice to re-cut, survey for work and
@@ -320,7 +320,13 @@ QA's proof covered. The reviewer whose finding it doesn't answer records nothing
 ## A conflict-only rebase
 
 A rebase is conflict-only when `git range-diff` shows the slice's commits unchanged except where it resolved
-conflicts with the new base. When unsure, it isn't conflict-only.
+conflicts with the new base. When unsure, it isn't conflict-only. Whatever checks it, a conflict whose resolution needs
+a judgement about someone else's change goes to the lead first.
+
+The team setting "A conflict-only rebase is checked by" says what checks one: `one reviewer`, by default, or `CI and
+the judge`.
+
+### One reviewer
 
 Once QA passes it, a conflict-only rebase goes to one reviewer, not a pair: one of the slice's earlier pair when it is
 free, otherwise any free reviewer. It reviews the range-diff and each resolved conflict against both sides, not the
@@ -332,6 +338,28 @@ when it keeps both sides' intent, and the reviewer says how; when it doesn't, th
 With seats dispatched, the builder sends a conflict-only rebase with `review`, its body saying it is conflict-only and
 naming the files it resolved. The `rev1-r1` reviewer reviews it; the `rev1-r2` reviewer records nothing, and sends
 `builder` saying so.
+
+### CI and the judge
+
+Read only while "Builders open a draft pull request" is on: CI at the rebased commit stands in for QA's run. With that
+setting off, or in a repository whose CI doesn't run on the draft, a conflict-only rebase goes as "One reviewer" says.
+
+1. **The builder** pushes the rebased commit to the slice's pull request and, once its CI is green ("Waiting on CI"),
+   hands it straight to the judge, with no QA and no reviewer. Its row says it is a conflict-only rebase, names the
+   commit before the rebase, the files whose conflicts it resolved and the CI run, and holds the output of
+   `git range-diff <old base>..<old head> <new base>..<new head>`. Red CI from the change is a fix, handed on where the
+   slice stands.
+2. **The judge** reads CI at the commit and runs the range-diff itself. When only the resolved conflicts changed, and
+   each resolution keeps what both sides do, it carries QA's and the pair's PASSes at the commit before the rebase
+   forward, with no delta check, and judges the slice at the rebased commit, citing the range-diff and the run.
+3. **Anything else goes back.** When the slice's own diff changed beyond the resolved conflicts, or a resolution changes
+   what either side does, the judge sends the rebase back to the builder, which hands it on as a fix: to QA, then to
+   both reviewers.
+
+With seats dispatched, the builder sends it with `judge --commit <sha>`, never `qa` or `review`, so no QA seat or
+reviewer is asked; the judge sends one it doesn't carry forward back with `builder`. With seats not dispatched, the
+builder hands it to the judge with a row and asks the clerk for no reviewer, and the slice's QA seat stays parked
+until the judge has judged; one the judge sends back gets a pair as a rebase that changed the slice's own diff does.
 
 ## Drafts, CI and review rounds
 
@@ -374,7 +402,7 @@ only while "Builders open a draft pull request" is on, since CI on each fix stan
 1. **Build and QA, until QA passes.** A fix for QA's findings always goes back to QA.
 2. **Then build and review.** A fix for review findings, or for a red CI run once QA has passed, goes straight to both
    reviewers together, as one round, with no QA. "A docs-only fix" and "A conflict-only rebase" still choose which
-   reviewers see it. A rebase goes to QA first, as before.
+   reviewers see it. A rebase goes to QA first, as before, unless "A conflict-only rebase" sends it to the judge.
 3. **The judge closes it out.** Once both reviews have passed at one commit with green CI, the judge reads what the
    slice's own diff changed since QA's last PASS: `git diff <QA's commit> <the commit>`, or `git range-diff` when the
    slice was rebased in between. When it changed only tests, docs or proof files, the judge carries QA's PASS forward,

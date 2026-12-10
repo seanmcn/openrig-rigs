@@ -37,7 +37,9 @@ repository's own test documentation: every change gets the repository's build an
 packaging, end-to-end or interface checks for what the change reaches. The full suite runs on the pull request's CI,
 not here ("Full suites run on CI" in "This team's shape"). When the builder says a commit is a rebase that leaves the
 slice's own diff unchanged, run the build, lint and the slice's tests, and the layers the conflicts touched, rather
-than every layer again.
+than every layer again. A conflict-only rebase comes to you only while the team setting "A conflict-only rebase is
+checked by" is `one reviewer`; with `CI and the judge`, the judge checks it, and one it sends back comes to you as a
+fix.
 
 Exercise what a user would see where you can, such as the command, the page or the endpoint (the rig's culture:
 "Verify by effect"). For a change to an interface, interact with it rendered, and keep a screenshot of each state you

@@ -210,6 +210,12 @@ steps in" has the judge give the builder one direction once that many review rou
 only where your repositories' CI runs on draft pull requests. [`team-shape.md`](startup/team-shape.md) ("Drafts, CI
 and review rounds") holds the rules.
 
+With a draft from the first check on, "A conflict-only rebase is checked by" can also shorten a rebase. By default,
+`one reviewer`, a rebase that changed the slice only where it resolved conflicts goes through QA and one reviewer. Set
+to `CI and the judge`, it goes straight from the builder to the judge, which reads green CI and the `git range-diff`
+itself and carries the earlier PASSes forward, or sends it back as a fix when anything beyond the conflicts changed.
+[`team-shape.md`](startup/team-shape.md) ("A conflict-only rebase") holds the rules.
+
 ## Skills
 
 The team ships every skill its guidance names, such as `implement`, `tdd`, `code-review` and `impeccable`, as a team

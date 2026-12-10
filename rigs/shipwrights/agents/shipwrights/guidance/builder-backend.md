@@ -140,20 +140,26 @@ once the judge has judged the slice, the release manager publishes it.
 Before each commit you hand to QA, `git fetch origin`: when the slice's base branch has moved, rebase onto it, resolve
 the conflicts and re-run the checks, so the commit that is judged is the one that publishes. After
 the pull request is open (once the release manager marks it ready, when you opened it as a draft), rebase only when
-the clerk sends you a rebase row. Hand the rebased commit to QA saying it is
-a rebase: onto which base, and whether `git range-diff` shows the slice's own diff changed, so QA can scope its checks.
-Once QA passes it, have it reviewed again only if the diff changed: before the pull request is open, by the slice's
-pair; after, by a new pair you ask the clerk for. When it changed only where you resolved conflicts ("A conflict-only
-rebase" in "This team's shape"), say so in your row to the clerk and in the commit row, naming the files you resolved:
-one reviewer reviews it instead of a pair. If the diff didn't change, tell the judge the new commit, so it can
-judge it there citing the earlier reviews. A conflict that needs a judgement about someone else's change goes
-to the lead.
+the clerk sends you a rebase row. A conflict that needs a judgement about someone else's change goes to the lead
+before you hand the rebase on.
+
+A rebase that changed the slice only where you resolved conflicts ("A conflict-only rebase" in "This team's shape")
+goes as the team setting "A conflict-only rebase is checked by" says. With `one reviewer`, hand it to QA, and once QA
+passes it, say it is conflict-only in your row to the clerk and in the commit row, naming the files you resolved: one
+reviewer reviews it instead of a pair. With `CI and the judge`, push it, and once its CI is green hand it straight to
+the judge, with no QA and no reviewer: your row says it is a conflict-only rebase and names the commit before it, the
+files you resolved and the run, and holds the `git range-diff` output. If the judge sends it back, hand it on as a fix.
+
+Hand any other rebased commit to QA saying it is a rebase: onto which base, and whether `git range-diff` shows the
+slice's own diff changed, so QA can scope its checks. Once QA passes it, have it reviewed again only if the diff
+changed: before the pull request is open, by the slice's pair; after, by a new pair you ask the clerk for. If the diff
+didn't change, tell the judge the new commit, so it can judge it there citing the earlier reviews.
 
 A rebase reaches you from the clerk as a row of its own, once the lead has decided when. Once you've handed the
-rebased commit to QA, block the rebase row on QA's row, as after any handoff:
+rebased commit on, block the rebase row on the row you handed it with (QA's, or the judge's), as after any handoff:
 
 ```sh
-rig queue block <the rebase row> --on <QA's row> --wake-after 15m --continuation "check QA's row for the rebased <commit>"
+rig queue block <the rebase row> --on <QA's or the judge's row> --wake-after 15m --continuation "check the row for the rebased <commit>"
 ```
 
 A fix's or a rebase's row is that round's build row: QA and the pair park on it, so keep it open, as your first build
@@ -193,13 +199,15 @@ block your row on `external:dispatch` and end your turn. `<seat request command>
   `rig proof show`. When one reviewer's findings are in and the other's verdict at that commit isn't recorded yet,
   shelve again: it comes the same way. A finding that states a rule is fixed in every case of it, as "Hand it to QA,
   then to review" says. A fix commit goes to `qa`, then to `review` again; a docs-only fix and a conflict-only rebase
-  go as "This team's shape" says.
+  go as "This team's shape" says: with "A conflict-only rebase is checked by" at `CI and the judge`, a conflict-only
+  rebase goes to `judge --commit <sha>`, never `qa` or `review`.
 - **A NOT-CLEAR** goes from QA to the judge, not to you. The judge's `builder` request brings you the lead's decision.
 - **Tell the judge it's done** with `judge --commit <sha>`, its body as "Tell the judge it's done" says. A disagreement
   you and QA or a reviewer can't settle goes the same way, with both sides' case.
 - **Ask the lead** a scope question, or about a gap in the slice's intent, with `lead`.
 - **A fix or a rebase** of a published slice reaches you from the clerk through the dispatcher, like a new slice. Once
-  QA passes a rebase that changed the slice's own diff, send it to `review`: there is no pair to ask the clerk for.
+  QA passes a rebase that changed the slice's own diff, send it to `review`: there is no pair to ask the clerk for. A
+  conflict-only rebase goes as "Keep the branch current" says.
 - **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
   a request, and close a row that tells you the slice is released.
 
@@ -214,7 +222,7 @@ These hold while a team setting they name is on, as "Drafts, CI and review round
   reviews and CI have passed at one commit, and name the CI run in that row.
 - **"Review fixes go straight to the reviewers":** once QA has passed a commit, send each fix for review findings, or
   for a red CI run, straight to both reviewers together, with no QA. A fix for QA's findings, and a rebase, still go
-  to QA first.
+  to QA first, except a conflict-only rebase that "Keep the branch current" sends to the judge.
 - **"Blocking review rounds before the judge steps in":** count the review rounds that blocked: a round is both
   reviews of one commit, and it blocks when either records BLOCKING. When the count reaches the setting, don't start
   the next fix: send the judge each blocking round's findings and the fix you made for each, by commit, and fix as its

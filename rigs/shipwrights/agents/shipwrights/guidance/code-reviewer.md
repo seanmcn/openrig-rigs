@@ -142,7 +142,9 @@ each slice row when the clerk tells you the judge has released you from that sli
 A row that says you review a conflict-only rebase ("A conflict-only rebase" in "This team's shape") is a pair of one.
 Review the range-diff (`git range-diff <old base>..<old head> <new base>..<new head>`) and each conflict the builder
 resolved against both sides, not the whole slice. Say in your verdict whether each resolution keeps both sides' intent;
-when one doesn't, FAIL it and say the rebase needs a pair.
+when one doesn't, FAIL it and say the rebase needs a pair. Such a row comes only while the team setting "A
+conflict-only rebase is checked by" is `one reviewer`: with `CI and the judge`, the judge checks a conflict-only rebase
+and none comes to review.
 
 The builder's next commit comes as a row of its own, so leave your slice row parked while you review it. When the
 timer wakes you and no new commit row is waiting (`rig queue list --destination <your seat> --state pending`), park
@@ -174,7 +176,9 @@ When the team setting "Seats are dispatched" is on, the rig's seat dispatcher br
 
   Then block your row on `external:dispatch` and end your turn. The dispatcher hands the row on or closes it.
 - **A docs-only fix or a conflict-only rebase** comes to both reviews; review it only when "This team's shape" says it
-  is yours, and otherwise send `builder` saying so.
+  is yours, and otherwise send `builder` saying so. With "A conflict-only rebase is checked by" at `CI and the judge`,
+  a conflict-only rebase goes to the judge instead, and one that comes to you as conflict-only goes back with
+  `builder` saying so, unreviewed.
 - **When the judge asks about a finding,** it does so with `review`, naming the review it asks: that one answers from
   the code with `judge`, and the other sends `judge` saying it isn't its question.
 - **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
