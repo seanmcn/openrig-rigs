@@ -381,7 +381,7 @@ GUIDANCE_RULES = [
     ("startup/team-shape.md", "Conversations belong to slices, not to seats", "a shelved conversation goes to any seat of the role"),
     ("startup/team-shape.md", "<seat request command> <role> --slice <mission>/<slice>", "the seat request's form is written once"),
     ("startup/team-shape.md", "--section \"Where I am\"", "a seat leaves a \"Where I am\" note before it is shelved"),
-    ("startup/team-shape.md", "--on external:dispatch --wake-after 7d", "a seat waits on its request with a long backstop"),
+    ("startup/team-shape.md", "--on external:dispatch --wake-after 168h", "a seat waits on its request with a long backstop"),
     ("startup/team-shape.md", "It doesn't close that row", "the dispatcher hands on or closes a seat's row"),
     ("startup/team-shape.md", "never starts a row for another slice in the same conversation", "one slice per conversation"),
     ("startup/team-shape.md", "That history is your own earlier work on the slice", "a moved conversation is the seat's own"),
@@ -741,6 +741,9 @@ FLAG_VALUES = {
                                         "workflow-keepalive", "idle-gate-qitem", "context-usage-threshold"},
     ("ps", "--fields"): PS_NODE_FIELDS,
 }
+# What OpenRig's `--wake-after` takes: a whole number of seconds, minutes or hours. It refuses `7d`, and on
+# 10 Dec 2026 every dispatched seat met that once, from guidance that wrote it so.
+WAKE_AFTER = r"\d+[smh]?"
 
 SKILL_NAME = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
 
@@ -1204,6 +1207,16 @@ def rig_commands(text):
     return commands
 
 
+def check_wake_after(team, problems):
+    """Every `--wake-after` the team's text gives, in a command or in prose, is a value OpenRig takes. A placeholder such
+    as `<time>` isn't checked."""
+    for path, text in markdown(team.files).items():
+        for value in re.findall(r"--wake-after[ =]([^\s`,;)]+)", text):
+            if not value.startswith("<") and not re.fullmatch(WAKE_AFTER, value):
+                fail(problems, f"{path}: `--wake-after {value}` fails: OpenRig takes a whole number of s, m or h, "
+                               f"such as 15m or 168h")
+
+
 def check_commands(team, problems):
     """Every `rig` command in the team's text uses only flags OpenRig accepts for it, and only the values it accepts for
     a flag that takes a fixed set, so no example fails as written. A placeholder such as `<state>` isn't checked."""
@@ -1464,6 +1477,7 @@ def main():
     check_skills(team, problems)
     check_guidance(team, problems)
     check_commands(team, problems)
+    check_wake_after(team, problems)
     check_profiles(team, problems)
     check_review_runtimes(team, problems)
     check_members(team, problems)

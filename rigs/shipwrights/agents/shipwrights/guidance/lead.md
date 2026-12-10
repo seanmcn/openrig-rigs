@@ -284,7 +284,7 @@ it the same rows as before. `<seat request command>` is the team setting's value
   ```
 
   `builder` answers a builder, and `planner --work <the row>` a planner. Then block the row you answered on
-  `external:dispatch` with `--wake-after 7d`, and don't close it: the dispatcher hands it on or closes it. Rows from
+  `external:dispatch` with `--wake-after 168h`, and don't close it: the dispatcher hands it on or closes it. Rows from
   the clerk, a release manager and the peer you answer as before.
 - **Two reviewers on one runtime:** before any review would use two reviewers on one runtime, the dispatcher sends you a
   row asking whether it may. Ask the default person, with what it costs (the review loses a second runtime's view),
