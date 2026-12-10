@@ -329,6 +329,11 @@ GUIDANCE_RULES = [
     ("release-manager.md", "block your row on QA's row", "the release manager waits for the result on QA's row"),
     ("release-manager.md", "fail together, send the failure to the lead", "a failure goes to the lead, as after a CI run"),
     ("lead.md", "fail together, the release manager tells you", "the lead hears of a failure from the release manager"),
+    # A combined check counts ready pull requests, and a passed one doesn't reopen for every new draft.
+    ("release-manager.md", "Drafts don't count otherwise", "a draft another slice opens doesn't hold a ready slice back"),
+    ("release-manager.md", "A passed check stays passed", "a passed combined check stands until the base or a checked pull request moves"),
+    ("release-manager.md", "tell the person straight away", "a slice whose combined check passed reaches the person at once"),
+    ("qa.md", "exactly the pull requests the row names", "QA merges only the pull requests the release manager chose"),
     # Every row a slice's seats send the judge is closed, and the builder waits out a NOT-CLEAR on QA's row to the judge.
     ("judge.md", "## Close each row you are sent", "no verdict, NOT-CLEAR or disagreement row stays open on the judge"),
     ("judge.md", "closing it is what wakes the builder", "the judge's closing QA's NOT-CLEAR row wakes the builder"),
@@ -434,6 +439,7 @@ GUIDANCE_RULES = [
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
 FORBIDDEN_RULES = [
+    ("release-manager.md", "two or more open pull requests", "a combined check counts ready pull requests, not every open one"),
     # The lead hears of a goal's missions completing, never of a single delivery.
     ("lead.md", "Each time a piece they picked is delivered", "the lead finds work again when a picked goal is done"),
     ("README.md", "each time a piece you picked is delivered", "the lead finds work again when a picked goal is done"),

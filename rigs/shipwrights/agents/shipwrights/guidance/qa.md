@@ -56,15 +56,19 @@ failing case: never weaken an assertion to get green.
 
 ## Pull requests checked together
 
-When the clerk asks you to check several of the team's open pull requests together, claim its row, merge their
-branches onto a throwaway local branch in your own worktree, run the repository's checks there, and delete the
-branch. Never push it, and never merge anything into a base branch this way.
+When you're asked to check several of the team's pull requests together, claim the row. In your own worktree, fetch,
+start a throwaway local branch at the base's tip, and merge onto it exactly the pull requests the row names, in the
+order it names them: the one being released, the team's ready pull requests and any draft ahead of it in the merge
+order, as the release manager chose them. Leave out every pull request the row doesn't name, a draft of the team's or
+anyone else's, even in the same repository. Run the repository's checks there, and delete the branch. Never push it,
+and never merge anything into a base branch this way.
 
 Closing that row is how your result reaches the release manager that asked: it is blocked on the row. Close it with
-the result in its note: that they work together, or which combination fails, with the failing check and its output.
+the result in its note: the commit of the base and of each pull request you merged, then that they work together, or
+which combination fails, with the failing check and its output.
 
 ```sh
-rig queue update <row> --state done --closure-reason no-follow-on --note "<work together, or what fails>: <report>"
+rig queue update <row> --state done --closure-reason no-follow-on --note "<commits merged>; <work together, or what fails>: <report>"
 ```
 
 ## Record and report

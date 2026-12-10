@@ -246,9 +246,9 @@ decide when the slice is rebased (now, or after another slice merges first, so i
 to the clerk the same way, naming the pull request it waits for: the clerk gives it to no seat until that one merges. The new commit goes through QA, and to a review pair again if the slice's own diff changed (one reviewer, for a conflict-only rebase).
 The judge judges it there, then tells the release manager to push it.
 
-The release manager asks the clerk to have the team's open pull requests in one repository checked merged together,
-and QA sends the result to the release manager. When they fail together, the release manager tells you: decide the
-fix and send it to the clerk the same way as a CI failure.
+The release manager asks the clerk to have a pull request it is releasing checked merged together with the team's ready
+ones in its repository, and QA sends the result to the release manager. When they fail together, the release manager
+tells you: decide the fix and send it to the clerk the same way as a CI failure.
 
 Anything beyond the slice's pull request needs a person's word: a merge, tag or release the repository's settings don't allow,
 a comment on someone else's work, or a pull request for work nobody gave you.
