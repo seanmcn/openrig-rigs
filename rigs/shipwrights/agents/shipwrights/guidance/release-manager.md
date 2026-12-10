@@ -41,6 +41,12 @@ issue and who has it, and block your row on it.
 - **Labels:** add the risk labels the repository defines, if it defines any (its `AGENTS.md` or contributing guide
   says), from what the change touches.
 - Push the branch and open the pull request with the repository's usual tools, such as `git push` and `gh pr create`.
+- **A draft the builder opened:** while the team setting "Builders open a draft pull request" is on, the slice's pull
+  request is already open as a draft ("Drafts, CI and review rounds" in "This team's shape"). Publish it rather than
+  opening another: push the judged commit if the draft's head isn't it, then give the draft everything above (its title
+  from the record in place of the builder's, the description, the merge gate, the labels and the links between a
+  slice's pull requests), and mark it ready last (`gh pr ready <pull request link>`). Its CI already passed at the
+  judged commit, which the judge checked; watch the run marking it ready starts, as "Watch CI" says.
 
 Record the pull request's link in the slice progress, as "What goes in the slice progress" says, and send its link to
 the clerk as a queue row, with the slice and its mission. The clerk records it, and the lead hears of the mission's pull
@@ -87,33 +93,11 @@ slice.
 
 ## Watch CI
 
-Don't poll CI. Block your row on it with a wake, timed from how long the workflow usually takes:
+Don't poll CI: wait on it as "Waiting on CI" in "This team's shape" says, timing each wait from the workflow's median
+run, which you record once per pull request in the slice progress.
 
-```sh
-rig queue block <row> --on external:ci --wake-after <wait> --continuation "check CI on <pull request link>"
-```
-
-Work out each wait like this:
-
-1. **Its usual time.** Take the median duration (`updatedAt` minus `startedAt`) of the workflow's last 10 successful
-   runs: `gh run list --workflow <workflow file> --status success --limit 10 --json startedAt,updatedAt`. The median,
-   so one stuck or very fast run doesn't skew it. With several workflows on the pull request, time the slowest. Work
-   it out once per pull request, record it in the slice progress so a relaunch keeps it ("CI median for <pull
-   request link>: <seconds>s, from <workflow file>"), and reuse it for every wait after, through fix commits and
-   re-runs.
-2. **The first wait** is the median minus how long the current run has already been going (its `startedAt`, from
-   `gh run list --commit <commit> --json startedAt,workflowName,status`; a re-run keeps its first `createdAt` but
-   gets a new `startedAt`). A pull request opened 2 minutes into a 4-minute run waits about 2 minutes.
-3. **Still running at the wake:** wait about a quarter of the median, not a whole median again.
-4. **A new run starts over.** A fix commit, or a re-run of a flaky job, goes back to step 2 for that run.
-5. **Stuck:** a run going for more than three times the median, or 15 minutes if that's longer, is stuck. Say so on the
-   pull request and tell the lead, rather than waking again.
-6. **No history:** for a new workflow, or one with no successful runs, count its median as 15 minutes.
-
-Never wait less than 2 minutes.
-
-When it wakes you, run `rig queue show <row> --full --json`, then check the run. Still running: call it stuck if step 5
-says so, and otherwise block again, as step 3 says. Green: update the merge gate. Red from the change: send the failure
+When it wakes you, run `rig queue show <row> --full --json`, then check the run. Still running: call it stuck, or block
+again, as that section says. Green: update the merge gate. Red from the change: send the failure
 to the lead as a new queue row, with the failing job, its log excerpt and the commit, and block on that row; the lead
 decides the fix, and the clerk gives it to a builder. Red from something outside the change (a flaky test, an outage):
 re-run it once, and say what you saw on the pull request if it fails again.

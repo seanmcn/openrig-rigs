@@ -198,6 +198,18 @@ you, through the lead, before any review uses two reviewers on one runtime. A wa
 wake reminds you of the question. [`team-shape.md`](startup/team-shape.md) ("Dispatched seats") holds the rules, and
 each role file says what changes for it. With the setting off, the team works exactly as it did before it had one.
 
+### Drafts, CI and review rounds
+
+Three settings, off by default, shorten a slice's loop between building, QA and review. "Builders open a draft pull
+request" has the builder open the slice's pull request as a draft at its first hand-off to QA, so CI runs on every
+commit while QA and the reviewers work: QA reads CI rather than re-running the suite, a review's PASS counts only at a
+commit whose CI is green, and the release manager marks the draft ready rather than opening it. "Review fixes go
+straight to the reviewers" sends a fix for review findings back to both reviewers with no QA, and has the judge ask QA
+for a delta check of only the production code changed since QA's last PASS. "Blocking review rounds before the judge
+steps in" has the judge give the builder one direction once that many review rounds have blocked. Turn the first on
+only where your repositories' CI runs on draft pull requests. [`team-shape.md`](startup/team-shape.md) ("Drafts, CI
+and review rounds") holds the rules.
+
 ## Skills
 
 The team ships every skill its guidance names, such as `implement`, `tdd`, `code-review` and `impeccable`, as a team

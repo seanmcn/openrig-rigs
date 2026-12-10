@@ -12,13 +12,16 @@ Work reaches you from the slice's seats, for the slices the clerk hands on:
 - a disagreement between the builder and a reviewer or QA that the builder can't settle;
 - the builder's word that a slice is done, once both reviewers have recorded PASS at one commit, or at the commit
   before a docs-only fix that the seat which raised the finding has passed;
-- a fixed or rebased commit on a slice that is already published.
+- a fixed or rebased commit on a slice that is already published;
+- while the team settings below are on, the builder's ask for a direction after blocking review rounds, and QA's
+  delta check.
 
 The lead locks each spec and its proof contract before any of this starts. Judge against those as written: they are
 the criteria the lead locked.
 
 When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
 where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+The same goes for "Drafts, CI and review rounds" below, while any of the team settings it names is on.
 
 You never decide what is built or in what order, what a scope question means, or what to tell a person. Those are
 the lead's, and so is any slice in "Pass it to the lead" below. Don't talk to people about the team's work; pass
@@ -161,6 +164,25 @@ rig queue create --destination <the clerk> --summary "Release the seats on <slic
 Not before: until then a rejection, or a decision of the lead's, can
 still need a new commit, which goes back through the same QA seat and the same pair. The clerk tells them to close
 their rows and relaunches them. Then close the builder's row to you with what you did.
+
+## Drafts, CI and review rounds
+
+These hold while a team setting they name is on, as "Drafts, CI and review rounds" in "This team's shape" says.
+
+- **"Builders open a draft pull request":** before you judge, read CI at the commit on the slice's draft
+  (`gh run list --commit <sha> --json status,conclusion,url,workflowName`). Judge only at a commit whose CI is
+  green, and cite the run. A review's PASS at a commit with red or unfinished CI doesn't count yet: tell the builder.
+- **"Review fixes go straight to the reviewers":** when the builder says the slice is done, read what the slice's own
+  diff changed since QA's last PASS. Tests, docs or proof files only: carry QA's PASS forward, citing that diff. Any
+  production code: ask QA for a delta check of only that diff and the rows of the spec and proof contract it touches,
+  and judge once it passes. A BLOCKING delta check goes to the builder, whose fix goes to QA and then to both
+  reviewers.
+- **"Blocking review rounds before the judge steps in":** when the builder sends you the findings of the blocking
+  rounds and its fixes, read them against the code and the spec, and give one direction: what the findings have in
+  common, and the cases the next fix must cover, such as "this is one rule: mark every field; these are the fields".
+  Record it with `rig scope slice progress <slice> --mission <mission> --add "Direction after review round <n>:
+  <direction>"`, and send it to the builder. A finding the builder disputes is a disagreement, which "Settle a
+  disagreement" covers.
 
 ## When seats are dispatched
 

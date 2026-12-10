@@ -10,6 +10,8 @@ docs-only fix that touches nothing you proved skips you ("A docs-only fix" in "T
 
 When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
 where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+The same goes for "When the slice has a draft pull request" below, while the team setting "Builders open a draft pull
+request" is on.
 
 If your seat runs on Codex: this rig launches Codex seats with full access, so they can run `rig` commands, install
 dependencies and start servers on localhost. That changes only if the rig was moved back to OpenRig's default
@@ -163,6 +165,24 @@ When the team setting "Seats are dispatched" is on, the rig's seat dispatcher br
   dispatcher gives to the release manager that asked.
 - **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
   a request, and close a row that tells you the slice is released.
+
+## When the slice has a draft pull request
+
+While "Builders open a draft pull request" is on, the builder pushes each commit to the slice's draft before handing
+it to you, and its CI runs the repository's build, lint and full suite at that commit ("Drafts, CI and review rounds"
+in "This team's shape").
+
+- **Read CI rather than re-running it.** Don't run what CI runs for the commit. Spend your check on what CI can't
+  do: the spec's rows, one by one, exercised as a user meets them; the fault runs that show each new test can fail;
+  and each item of the proof contract. Read CI's result for the commit before you record your verdict, waiting on it
+  as "Waiting on CI" in "This team's shape" says if it is still running. Name the run in your report. Red from the
+  change is BLOCKING, with the failing job and its log excerpt. Red from something outside the change: re-run it once
+  (`gh run rerun <run> --failed`); still red, say so, and record NOT-CLEAR.
+- **A delta check,** which the judge asks for while "Review fixes go straight to the reviewers" is on, covers only the
+  diff it names and the rows of the spec and proof contract that diff touches, not a full sweep. Record it with
+  `rig proof add` at the commit it names, and send the result to the judge, not the builder.
+- **A repository whose CI doesn't run on the draft:** the builder records that in the slice progress, and you run your
+  layers as the rest of this file says.
 
 ## Close your row
 

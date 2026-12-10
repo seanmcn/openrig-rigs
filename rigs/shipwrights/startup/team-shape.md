@@ -332,6 +332,90 @@ With seats dispatched, the builder sends a conflict-only rebase with `review`, i
 naming the files it resolved. The `rev1-r1` reviewer reviews it; the `rev1-r2` reviewer records nothing, and sends
 `builder` saying so.
 
+## Drafts, CI and review rounds
+
+Three team settings change how a slice moves between building, QA, review and the judge. Each is off by default, and
+with all three off the team works as the rest of this file and the role files say. While one is on, where this section
+and a role file differ, this section wins.
+
+### A draft pull request from the first check
+
+With "Builders open a draft pull request" on, CI runs on every commit while QA and the reviewers work, rather than
+once the slice is judged:
+
+- **The draft.** At its first hand-off to QA, the builder pushes the slice's branch and opens its pull request as a
+  draft, one in each repository its `SPEC.md` lists, with the repository's usual tools (`git push`, then
+  `gh pr create --draft`). Its title says what a user gets; its body says it is a draft so that CI runs, and that the
+  release manager writes the description once the slice is judged. The builder records each link in the slice progress
+  (`Draft: <pull request link>`), and pushes every later commit to the draft before handing it on: a rebase with
+  `git push --force-with-lease`, and only to a branch this team opened.
+- **CI's result.** Each push runs the repository's CI, which is the full suite for that commit. QA reads it rather than
+  running what it covers. The builder reads it for each commit it hands to the reviewers, waiting as "Waiting on CI" in
+  "Waits" says, and reads it again each time it picks the slice up. A run that is red from the change sends the slice
+  back to the builder: the fix is a new commit, handed on where the slice stands. A run that is red from something
+  outside the change, such as a flaky test or an outage, is re-run once (`gh run rerun <run> --failed`), and the row
+  says so.
+- **A verdict counts only at green CI.** The reviewers don't wait for CI: they review a commit while its CI runs. A
+  review's PASS counts only at a commit whose CI is green. The builder tells the judge the slice is done only once both
+  reviews and CI have passed at one commit, and the judge reads CI at that commit before it judges.
+- **Publishing** marks the draft ready instead of opening a pull request. Everything else the release manager does
+  when it publishes still happens: the title, the description, the merge gate, the labels and the links.
+- **A repository whose CI doesn't run on a draft,** or that has no CI: when no check has started on a pushed commit 10
+  minutes after the push (`gh pr checks <pull request link>`), the builder records that in the slice progress, and the
+  slice goes on as though the setting were off, keeping its draft: QA runs its layers, a review fix goes through QA,
+  and verdicts count without CI.
+
+### Review fixes go straight to the reviewers
+
+With "Review fixes go straight to the reviewers" on, QA and the reviewers each see a slice in one stretch. It is read
+only while "Builders open a draft pull request" is on, since CI on each fix stands in for QA's checks.
+
+1. **Build and QA, until QA passes.** A fix for QA's findings always goes back to QA.
+2. **Then build and review.** A fix for review findings, or for a red CI run once QA has passed, goes straight to both
+   reviewers together, as one round, with no QA. "A docs-only fix" and "A conflict-only rebase" still choose which
+   reviewers see it. A rebase goes to QA first, as before.
+3. **The judge closes it out.** Once both reviews have passed at one commit with green CI, the judge reads what the
+   slice's own diff changed since QA's last PASS: `git diff <QA's commit> <the commit>`, or `git range-diff` when the
+   slice was rebased in between. When it changed only tests, docs or proof files, the judge carries QA's PASS forward,
+   citing that diff. When it changed any production code, the judge asks QA for a **delta check**: only that diff, and
+   the rows of the spec and its proof contract the diff touches, not a full sweep. QA records it at the commit and
+   tells the judge. A BLOCKING delta check goes to the builder, whose fix goes to QA and then to both reviewers.
+   Then the judge judges as before.
+
+### When the judge steps in
+
+"Blocking review rounds before the judge steps in" sets how many review rounds may block before the judge gives the
+builder one direction. A review round is both reviews of one commit, and it blocks when either review records
+BLOCKING. This is apart from "Disagreement rounds before the person is asked", which counts only rounds where the
+builder and a reviewer or QA disagree; the findings here may be ones the builder agrees with and keeps not quite
+fixing.
+
+Once a slice's blocking rounds reach the setting, the builder doesn't start the next fix. It sends the judge the
+findings of each blocking round and the fix it made for each, by commit. The judge reads them against the code and
+gives one direction: what the findings have in common, and the cases the next fix must cover, such as "this is one
+rule: mark every field; these are the fields". It records the direction in the slice progress
+(`Direction after review round <n>: <direction>`) and sends it to the builder, whose next fix follows it. Each later
+round that blocks goes to the judge the same way. When the setting is none, as by default, the judge doesn't step in.
+
+### Who asks for whom in these rounds
+
+With seats dispatched:
+
+- **The builder** sends a review fix with `review --commit <sha>`, not `qa`. After a `review` request it blocks its
+  row on `external:ci`, timed as "Waiting on CI" says, rather than on `external:dispatch`: the dispatcher shelves it
+  and brings the conversation back when the wake fires. Once CI is green, or once it has sent a fix for a red run, it
+  blocks on `external:dispatch` as usual. When the reviews reach it first, the dispatcher closes that waiting row, so it
+  reads CI at the commit then. To have the judge step in, it sends `judge`, summary
+  `"<slice>: review round <n> blocked; direction wanted"`.
+- **The judge** sends its direction with `builder`, and a delta check with `qa --commit <sha>`, its body naming the
+  diff and the rows to check.
+- **QA** sends a delta check's result back with `judge`, not `builder`.
+
+With seats not dispatched, the same moves are rows: the builder hands a review fix to both reviewers as commit rows and
+waits on CI before it blocks on their rows; it asks the judge for a direction with a row and blocks on it, and the
+judge hands that row back with the direction; the judge gives the slice's QA seat a row for a delta check, blocks on
+it, and QA closes it with its result.
+
 ## Fresh seats and long-lived seats
 
 With seats dispatched, the dispatcher starts every seat fresh, never the clerk: builders, QA seats, code reviewers,
@@ -464,6 +548,34 @@ With seats dispatched, two more rules hold:
 When a wake fires, run `rig queue show <row> --full --json` first, then check, and block again or carry
 on. A row you hold while it still waits is blocked again before your turn ends: a claimed row left open trips the
 stuck sweep, which tells the lead.
+
+### Waiting on CI
+
+Don't poll CI. Block your row on it with a wake, timed from how long the workflow usually takes:
+
+```sh
+rig queue block <row> --on external:ci --wake-after <wait> --continuation "check CI on <pull request link> at <commit>"
+```
+
+Work out each wait like this:
+
+1. **Its usual time.** Take the median duration (`updatedAt` minus `startedAt`) of the workflow's last 10 successful
+   runs: `gh run list --workflow <workflow file> --status success --limit 10 --json startedAt,updatedAt`. The median,
+   so one stuck or very fast run doesn't skew it. With several workflows on the pull request, time the slowest. Work
+   it out once per pull request, record it in the slice progress so a later session keeps it ("CI median for <pull
+   request link>: <seconds>s, from <workflow file>"), and reuse it for every wait after, through fix commits and
+   re-runs.
+2. **The first wait** is the median minus how long the current run has already been going (its `startedAt`, from
+   `gh run list --commit <commit> --json startedAt,workflowName,status`; a re-run keeps its first `createdAt` but
+   gets a new `startedAt`). A pull request opened 2 minutes into a 4-minute run waits about 2 minutes.
+3. **Still running at the wake:** wait about a quarter of the median, not a whole median again.
+4. **A new run starts over.** A fix commit, or a re-run of a flaky job, goes back to step 2 for that run.
+5. **Stuck:** a run going for more than three times the median, or 15 minutes if that's longer, is stuck. Say so on the
+   pull request and tell the lead, rather than waking again.
+6. **No history:** for a new workflow, or one with no successful runs, count its median as 15 minutes.
+
+Never wait less than 2 minutes. When the wake fires, run `rig queue show <row> --full --json`, then check the run
+(`gh run list --commit <commit> --json status,conclusion,url,workflowName`).
 
 ## Rows and their summaries
 
