@@ -74,6 +74,7 @@ SETTINGS = {
     "Seat request command": "none",
     "Retrospective batches come from the rig": "off",
     "Builders open a draft pull request": "off",
+    "CI runs on the draft": "on",
     "Review fixes go straight to the reviewers": "off",
     "Blocking review rounds before the judge steps in": "none",
     "A conflict-only rebase is checked by": "one reviewer",
@@ -446,6 +447,19 @@ GUIDANCE_RULES = [
     ("clerk.md", "needs no reviewer: name none", "the clerk names no reviewer for a conflict-only rebase the judge checks"),
     ("judge.md", "run `git range-diff <old base>..<old head> <new base>..<new head>` yourself", "the judge reads the range-diff itself"),
     ("settings.md", "is read only while \"Builders open a draft pull request\" is on", "the setting needs CI at the rebased commit"),
+    # With "CI runs on the draft" off, for repositories whose CI skips drafts, the draft takes every commit but nothing
+    # waits on CI until the release manager marks it ready; a red run goes back to draft and to the slice's builder.
+    ("startup/team-shape.md", "### A draft that runs no CI", "the rules for a draft without CI are written once"),
+    ("startup/team-shape.md", "tells the person the pull request is ready only once the run is green", "the one CI run gates telling the person"),
+    ("startup/team-shape.md", "`gh pr ready --undo <pull request link>`", "a red run goes back to draft so the fix round runs no CI"),
+    ("startup/team-shape.md", "With \"CI runs on the draft\" off, it blocks on `external:dispatch` straight away", "a builder waits on no CI on a draft that runs none"),
+    ("settings.md", "\"A draft that runs no CI\" in \"This team's shape\"", "the setting points to the rules it changes"),
+    ("builder-backend.md", "run the failing tests it names first", "the builder reruns CI's failures before fixing"),
+    ("qa.md", "record your verdict without waiting on CI", "QA waits on no CI on a draft that runs none"),
+    ("code-reviewer.md", "your PASS counts at its commit", "a review counts without CI on a draft that runs none"),
+    ("judge.md", "judge without CI", "the judge judges without CI on a draft that runs none"),
+    ("release-manager.md", "put it back to draft", "the release manager sends a red run back to draft"),
+    ("startup/team-shape.md", "a command that runs the tests a change can reach", "seats use the repository's changed-tests command"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)

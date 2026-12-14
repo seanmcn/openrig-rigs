@@ -207,8 +207,11 @@ commit whose CI is green, and the release manager marks the draft ready rather t
 straight to the reviewers" sends a fix for review findings back to both reviewers with no QA, and has the judge ask QA
 for a delta check of only the production code changed since QA's last PASS. "Blocking review rounds before the judge
 steps in" has the judge give the builder one direction once that many review rounds have blocked. Turn the first on
-only where your repositories' CI runs on draft pull requests. [`team-shape.md`](startup/team-shape.md) ("Drafts, CI
-and review rounds") holds the rules.
+only where your repositories' CI runs on draft pull requests, or turn "CI runs on the draft" off with it where their CI
+skips drafts so that fix rounds cost no CI: the draft still takes every commit, QA, the reviewers and the builder run
+the tests the change can reach, verdicts count without CI, and the release manager marks the draft ready once the slice
+is judged, which runs CI once, and sends a red run back to draft and to the builder. [`team-shape.md`](startup/team-shape.md)
+("Drafts, CI and review rounds") holds the rules.
 
 With a draft from the first check on, "A conflict-only rebase is checked by" can also shorten a rebase. By default,
 `one reviewer`, a rebase that changed the slice only where it resolved conflicts goes through QA and one reviewer. Set
