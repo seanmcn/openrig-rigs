@@ -175,8 +175,10 @@ When the team setting "Seats are dispatched" is on, the rig's seat dispatcher br
 ## When the slice has a draft pull request
 
 While "Builders open a draft pull request" is on, the builder pushes each commit to the slice's draft before handing
-it to you, and its CI runs the repository's build, lint and full suite at that commit ("Drafts, CI and review rounds"
-in "This team's shape").
+it to you, and, while "CI runs on the draft" is on as by default, its CI runs the repository's build, lint and full
+suite at that commit ("Drafts, CI and review rounds" in "This team's shape"). With "CI runs on the draft" off, the
+draft runs no CI: run your layers as the rest of this file says, and a delta check as below, and record your verdict
+without waiting on CI ("A draft that runs no CI").
 
 - **Read CI rather than re-running it.** Don't run what CI runs for the commit. Spend your check on what CI can't
   do: the spec's rows, one by one, exercised as a user meets them; the fault runs that show each new test can fail;
@@ -187,8 +189,8 @@ in "This team's shape").
 - **A delta check,** which the judge asks for while "Review fixes go straight to the reviewers" is on, covers only the
   diff it names and the rows of the spec and proof contract that diff touches, not a full sweep. Record it with
   `rig proof add` at the commit it names, and send the result to the judge, not the builder.
-- **A repository whose CI doesn't run on the draft:** the builder records that in the slice progress, and you run your
-  layers as the rest of this file says.
+- **A repository whose CI doesn't run on the draft:** the builder records that in the slice progress, and you work as
+  with "CI runs on the draft" off.
 
 ## Close your row
 

@@ -216,10 +216,15 @@ block your row on `external:dispatch` and end your turn. `<seat request command>
 These hold while a team setting they name is on, as "Drafts, CI and review rounds" in "This team's shape" says.
 
 - **"Builders open a draft pull request":** at your first hand-off to QA, open the slice's draft pull request before
-  you hand the commit on, and push every later commit to it first. Read CI's result for each commit you hand to the
-  reviewers, waiting on it as "Waiting on CI" says, and read it again each time you pick the slice up. Red from the
-  change: fix it in a new commit, handed on where the slice stands. Tell the judge the slice is done only once both
-  reviews and CI have passed at one commit, and name the CI run in that row.
+  you hand the commit on, and push every later commit to it first. While "CI runs on the draft" is on, as by default,
+  read CI's result for each commit you hand to the reviewers, waiting on it as "Waiting on CI" says, and read it again
+  each time you pick the slice up. Red from the change: fix it in a new commit, handed on where the slice stands. Tell
+  the judge the slice is done only once both reviews and CI have passed at one commit, and name the CI run in that row.
+- **"CI runs on the draft" off:** push each commit to the draft before you hand it on, and wait on no CI: run the tests
+  the change can reach ("Full suites run on CI" in "This team's shape"), and tell the judge the slice is done once both
+  reviews have passed at one commit. When the release manager sends you a red run from the draft marked ready, it is
+  back in draft: run the failing tests it names first, then fix them in a new commit, run the tests the fix can reach,
+  and hand it on as a fix for review findings ("A draft that runs no CI" in "This team's shape").
 - **"Review fixes go straight to the reviewers":** once QA has passed a commit, send each fix for review findings, or
   for a red CI run, straight to both reviewers together, with no QA. A fix for QA's findings, and a rebase, still go
   to QA first, except a conflict-only rebase that "Keep the branch current" sends to the judge.

@@ -178,9 +178,13 @@ their rows and relaunches them. Then close the builder's row to you with what yo
 
 These hold while a team setting they name is on, as "Drafts, CI and review rounds" in "This team's shape" says.
 
-- **"Builders open a draft pull request":** before you judge, read CI at the commit on the slice's draft
-  (`gh run list --commit <sha> --json status,conclusion,url,workflowName`). Judge only at a commit whose CI is
-  green, and cite the run. A review's PASS at a commit with red or unfinished CI doesn't count yet: tell the builder.
+- **"Builders open a draft pull request":** while "CI runs on the draft" is on, as by default, before you judge, read
+  CI at the commit on the slice's draft (`gh run list --commit <sha> --json status,conclusion,url,workflowName`).
+  Judge only at a commit whose CI is green, and cite the run. A review's PASS at a commit with red or unfinished CI
+  doesn't count yet: tell the builder.
+- **"CI runs on the draft" off:** judge without CI. CI runs once the release manager marks the draft ready, and a red
+  run from the change comes back to you as a fix, through the builder and the reviewers: judge again at the fix, as
+  for any fix ("A draft that runs no CI" in "This team's shape").
 - **"Review fixes go straight to the reviewers":** when the builder says the slice is done, read what the slice's own
   diff changed since QA's last PASS. Tests, docs or proof files only: carry QA's PASS forward, citing that diff. Any
   production code: ask QA for a delta check of only that diff and the rows of the spec and proof contract it touches,

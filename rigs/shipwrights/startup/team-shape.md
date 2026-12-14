@@ -342,7 +342,8 @@ naming the files it resolved. The `rev1-r1` reviewer reviews it; the `rev1-r2` r
 ### CI and the judge
 
 Read only while "Builders open a draft pull request" is on: CI at the rebased commit stands in for QA's run. With that
-setting off, or in a repository whose CI doesn't run on the draft, a conflict-only rebase goes as "One reviewer" says.
+setting off, with "CI runs on the draft" off, or in a repository whose CI doesn't run on the draft, a conflict-only
+rebase goes as "One reviewer" says.
 
 1. **The builder** pushes the rebased commit to the slice's pull request and, once its CI is green ("Waiting on CI"),
    hands it straight to the judge, with no QA and no reviewer. Its row says it is a conflict-only rebase, names the
@@ -363,14 +364,16 @@ until the judge has judged; one the judge sends back gets a pair as a rebase tha
 
 ## Drafts, CI and review rounds
 
-Three team settings change how a slice moves between building, QA, review and the judge. Each is off by default, and
-with all three off the team works as the rest of this file and the role files say. While one is on, where this section
-and a role file differ, this section wins.
+Four team settings change how a slice moves between building, QA, review and the judge. "Builders open a draft pull
+request", "Review fixes go straight to the reviewers" and "Blocking review rounds before the judge steps in" are off by
+default, and with those three off the team works as the rest of this file and the role files say. "CI runs on the
+draft" is on by default, and read only while "Builders open a draft pull request" is on. While one changes the rules,
+where this section and a role file differ, this section wins.
 
 ### A draft pull request from the first check
 
-With "Builders open a draft pull request" on, CI runs on every commit while QA and the reviewers work, rather than
-once the slice is judged:
+With "Builders open a draft pull request" on, and "CI runs on the draft" on as by default, CI runs on every commit while
+QA and the reviewers work, rather than once the slice is judged:
 
 - **The draft.** At its first hand-off to QA, the builder pushes the slice's branch and opens its pull request as a
   draft, one in each repository its `SPEC.md` lists, with the repository's usual tools (`git push`, then
@@ -389,23 +392,48 @@ once the slice is judged:
   reviews and CI have passed at one commit, and the judge reads CI at that commit before it judges.
 - **Publishing** marks the draft ready instead of opening a pull request. Everything else the release manager does
   when it publishes still happens: the title, the description, the merge gate, the labels and the links.
-- **A repository whose CI doesn't run on a draft,** or that has no CI: when no check has started on a pushed commit 10
-  minutes after the push (`gh pr checks <pull request link>`), the builder records that in the slice progress, and the
-  slice goes on as though the setting were off, keeping its draft: QA runs its layers, a review fix goes through QA,
-  and verdicts count without CI.
+- **A repository whose CI doesn't run on a draft:** when no check has started on a pushed commit 10 minutes after the
+  push (`gh pr checks <pull request link>`), the builder records that in the slice progress, and the slice goes on as
+  "A draft that runs no CI" says. A repository with no CI at all goes on as though "Builders open a draft pull request"
+  were off, keeping its draft: QA runs its layers, a review fix goes through QA, and verdicts count without CI.
+
+### A draft that runs no CI
+
+With "CI runs on the draft" off, the builder opens the draft and pushes each commit to it as "A draft pull request from
+the first check" says, but the repositories' CI skips drafts, so a fix round costs no CI and nothing waits on CI until
+the release manager marks the draft ready:
+
+- **No CI in the loop.** The builder pushes each commit to the draft before it hands it on, and waits on no CI. QA runs
+  its layers itself, as its guidance says for a slice with no draft, and the builder and the reviewers run the tests
+  the change can reach ("Full suites run on CI" in "One machine, shared"). A review's PASS counts at its commit, and
+  the judge judges without CI.
+- **CI runs once, when the draft is marked ready.** Once the slice is judged and has passed any check together, the
+  release manager publishes the draft and marks it ready, which runs the repository's CI, its full suite, once. It
+  waits on that run as "Waiting on CI" says, and tells the person the pull request is ready only once the run is green.
+- **A red run from the change** goes back to draft (`gh pr ready --undo <pull request link>`), so the fix round runs no
+  CI either. The release manager records the run in the slice progress and sends the failure straight to the slice's
+  builder, naming each failing test and the commit, with the log excerpt. The builder runs those tests first, then the
+  tests its fix can reach, fixes them in a new commit and hands it on as a fix for review findings: straight to both
+  reviewers while "Review fixes go straight to the reviewers" is on, otherwise to QA first. The judge judges again at
+  the fix, and the release manager marks the draft ready again, which runs CI again. A red run from something outside
+  the change is re-run once, as the release manager's "Watch CI" says.
+- **After the pull request is ready,** a push runs CI as on any ready pull request, such as a rebase the clerk asks
+  for, and the release manager watches it.
 
 ### Review fixes go straight to the reviewers
 
 With "Review fixes go straight to the reviewers" on, QA and the reviewers each see a slice in one stretch. It is read
-only while "Builders open a draft pull request" is on, since CI on each fix stands in for QA's checks.
+only while "Builders open a draft pull request" is on, since CI on each fix stands in for QA's checks; with "CI runs on
+the draft" off, the reviewers' runs of the tests the fix can reach stand in for them, and CI runs once the draft is
+marked ready.
 
 1. **Build and QA, until QA passes.** A fix for QA's findings always goes back to QA.
 2. **Then build and review.** A fix for review findings, or for a red CI run once QA has passed, goes straight to both
    reviewers together, as one round, with no QA. "A docs-only fix" and "A conflict-only rebase" still choose which
    reviewers see it. A rebase goes to QA first, as before, unless "A conflict-only rebase" sends it to the judge.
-3. **The judge closes it out.** Once both reviews have passed at one commit with green CI, the judge reads what the
-   slice's own diff changed since QA's last PASS: `git diff <QA's commit> <the commit>`, or `git range-diff` when the
-   slice was rebased in between. When it changed only tests, docs or proof files, the judge carries QA's PASS forward,
+3. **The judge closes it out.** Once both reviews have passed at one commit, with green CI there while "CI runs on the
+   draft" is on, the judge reads what the slice's own diff changed since QA's last PASS: `git diff <QA's commit> <the
+   commit>`, or `git range-diff` when the slice was rebased in between. When it changed only tests, docs or proof files, the judge carries QA's PASS forward,
    citing that diff. When it changed any production code, the judge asks QA for a **delta check**: only that diff, and
    the rows of the spec and its proof contract the diff touches, not a full sweep. QA records it at the commit and
    tells the judge. A BLOCKING delta check goes to the builder, whose fix goes to QA and then to both reviewers.
@@ -430,12 +458,15 @@ round that blocks goes to the judge the same way. When the setting is none, as b
 
 With seats dispatched:
 
-- **The builder** sends a review fix with `review --commit <sha>`, not `qa`. After a `review` request it blocks its
-  row on `external:ci`, timed as "Waiting on CI" says, rather than on `external:dispatch`: the dispatcher shelves it
-  and brings the conversation back when the wake fires. Once CI is green, or once it has sent a fix for a red run, it
-  blocks on `external:dispatch` as usual. When the reviews reach it first, the dispatcher closes that waiting row, so it
-  reads CI at the commit then. To have the judge step in, it sends `judge`, summary
+- **The builder** sends a review fix with `review --commit <sha>`, not `qa`. While "CI runs on the draft" is on, after
+  a `review` request it blocks its row on `external:ci`, timed as "Waiting on CI" says, rather than on
+  `external:dispatch`: the dispatcher shelves it and brings the conversation back when the wake fires. Once CI is
+  green, or once it has sent a fix for a red run, it blocks on `external:dispatch` as usual. When the reviews reach it
+  first, the dispatcher closes that waiting row, so it reads CI at the commit then. With "CI runs on the draft" off, it
+  blocks on `external:dispatch` straight away. To have the judge step in, it sends `judge`, summary
   `"<slice>: review round <n> blocked; direction wanted"`.
+- **The release manager**, with "CI runs on the draft" off, sends a red run from the change to the slice's builder
+  with `builder --slice <mission>/<slice>`, the failing tests and the commit in the body.
 - **The judge** sends its direction with `builder`, and a delta check with `qa --commit <sha>`, its body naming the
   diff and the rows to check.
 - **QA** sends a delta check's result back with `judge`, not `builder`.
@@ -511,7 +542,10 @@ Seats often run on one machine, so a fixed port and the machine's capacity are s
 - **Full suites run on CI.** Locally, run the repository's quick checks (its build, lint, typecheck and fast test
   target) and the test files that bear on the change, even where those start a container. Never run its full suite:
   the pull request's CI runs that, and on a shared machine two at once make both time out with a failure that says
-  nothing about the change. Where the repository's `AGENTS.md` names its local test commands, those are the ones.
+  nothing about the change. Where the repository's `AGENTS.md` names its local test commands, those are the ones, and
+  where it names a command that runs the tests a change can reach, such as `make test-changed`, that is how you run
+  the tests that bear on the change; when that command would run everything, run what the `AGENTS.md` says to for that
+  case, or the change's own test files, and leave the rest to CI.
   Only for a repository with no CI on its pull requests does QA run the full suite, one run at a time across the rig:
   if another seat's run is going (`docker ps`, or the process list), wait for it rather than starting yours beside it.
 - **One test run at a time for each seat, with at most two workers.** A seat, its sub-agents included, starts no test

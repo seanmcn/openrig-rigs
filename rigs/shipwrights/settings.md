@@ -15,6 +15,7 @@ default here, or ship your own copy of this file in its place.
 | Seat request command | none | every seat but the peer |
 | Retrospective batches come from the rig | off | lead |
 | Builders open a draft pull request | off | builders, QA, code reviewers, judge, release manager |
+| CI runs on the draft | on | builders, QA, code reviewers, judge, release manager |
 | Review fixes go straight to the reviewers | off | builders, QA, judge |
 | Blocking review rounds before the judge steps in | none | builders, judge |
 | A conflict-only rebase is checked by | one reviewer | builders, clerk, QA, code reviewers, judge |
@@ -67,12 +68,19 @@ default here, or ship your own copy of this file in its place.
   hand-off to QA and pushes each later commit to it, so CI runs while QA and the reviewers work: QA reads CI's result
   rather than running what it covers, a review's PASS counts only at a commit whose CI is green, and the release
   manager marks the draft ready rather than opening a pull request. "Drafts, CI and review rounds" in "This team's
-  shape" holds the rules. Turn it on only where the repositories' CI runs on draft pull requests; one that doesn't
-  falls back to the rules with the setting off. When off, nothing is pushed until the release manager publishes.
+  shape" holds the rules. Turn it on only where the repositories' CI runs on draft pull requests, or with "CI runs on
+  the draft" off where it doesn't. When off, nothing is pushed until the release manager publishes.
+- **CI runs on the draft.** Whether the repositories' CI runs on each push to a draft pull request. Read only while
+  "Builders open a draft pull request" is on. When on, as by default, the rules above hold. When off, for repositories
+  whose CI skips drafts so a fix round costs no CI, the draft still opens at the first hand-off to QA and takes every
+  later commit, but nothing waits on CI until the release manager marks it ready: QA, the code reviewers and the
+  builder run the tests the change can reach, a review's PASS counts at its commit, and the release manager marks the
+  draft ready once the slice is judged, which runs CI once, and tells the person only once that run is green. "A draft
+  that runs no CI" in "This team's shape" holds the rules.
 - **Review fixes go straight to the reviewers.** When on, once QA has passed a commit, a fix for review findings goes
-  straight back to both reviewers with no QA, and the judge, once both reviews pass with green CI, asks QA for a delta
-  check of only the production code changed since QA's last PASS. Read only while "Builders open a draft pull request"
-  is on. When off, every fix goes through QA before the reviewers see it.
+  straight back to both reviewers with no QA, and the judge, once both reviews pass (with green CI, while "CI runs on
+  the draft" is on), asks QA for a delta check of only the production code changed since QA's last PASS. Read only
+  while "Builders open a draft pull request" is on. When off, every fix goes through QA before the reviewers see it.
 - **Blocking review rounds before the judge steps in.** How many review rounds may block a slice before the judge
   reads the findings and the fixes and gives the builder one direction for the next fix, and again after each later
   round that blocks. This is apart from "Disagreement rounds before the person is asked", which counts only
@@ -83,5 +91,5 @@ default here, or ship your own copy of this file in its place.
   reviewer: the judge carries QA's and the pair's PASSes forward once CI is green at it and its own reading of
   `git range-diff` shows only the resolved conflicts changed, each keeping what both sides do, and otherwise sends it
   back as a fix. `CI and the judge` is read only while "Builders open a draft pull request" is on, since it needs CI at
-  the rebased commit; with that off, or in a repository whose CI doesn't run on the draft, a conflict-only rebase is
-  checked as with `one reviewer`.
+  the rebased commit; with that off, with "CI runs on the draft" off, or in a repository whose CI doesn't run on the
+  draft, a conflict-only rebase is checked as with `one reviewer`.

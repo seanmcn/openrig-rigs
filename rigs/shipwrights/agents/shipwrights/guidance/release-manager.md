@@ -48,6 +48,13 @@ issue and who has it, and block your row on it.
   slice's pull requests), and mark it ready last (`gh pr ready <pull request link>`), once it has passed any check
   together ("Several slices together"). Its CI already passed at the judged commit, which the judge checked; watch the
   run marking it ready starts, as "Watch CI" says.
+- **A draft that runs no CI:** with "CI runs on the draft" off, the draft's CI first runs when you mark it ready, so
+  the merge gate shows CI as running until then ("A draft that runs no CI" in "This team's shape"). Wait on that run
+  as "Watch CI" says, and tell the person the pull request is ready only once it is green. Red from the change: put it
+  back to draft (`gh pr ready --undo <pull request link>`), so the fix round runs no CI, update the merge gate, record
+  the run in the slice progress, and send the failure straight to the slice's builder (with seats dispatched,
+  `<seat request command> builder --slice <mission>/<slice>`), naming each failing test, the commit and the log
+  excerpt, rather than to the lead. Once the judge has judged the fix, publish it again and mark it ready.
 
 Record the pull request's link in the slice progress, as "What goes in the slice progress" says, and send its link to
 the clerk as a queue row, with the slice and its mission. The clerk records it, and the lead hears of the mission's pull
@@ -100,7 +107,9 @@ run, which you record once per pull request in the slice progress.
 When it wakes you, run `rig queue show <row> --full --json`, then check the run. Still running: call it stuck, or block
 again, as that section says. Green: update the merge gate. Red from the change: send the failure
 to the lead as a new queue row, with the failing job, its log excerpt and the commit, and block on that row; the lead
-decides the fix, and the clerk gives it to a builder. Red from something outside the change (a flaky test, an outage):
+decides the fix, and the clerk gives it to a builder; with "CI runs on the draft" off, red from the change on the run
+that marking a draft ready started goes back to draft and to the slice's builder instead, as "A draft that runs no CI"
+in "Publish" says. Red from something outside the change (a flaky test, an outage):
 re-run it once, and say what you saw on the pull request if it fails again.
 
 ## Keep it mergeable
@@ -157,7 +166,9 @@ and isn't in it, means one more check with it added.
 **Then mark it ready** and tell the person straight away, once CI is green at the published commit too (for a draft,
 its green run at the judged commit): for a draft, `gh pr ready <pull request link>`, as "Publish" says, then for every
 pull request the one line "Merging, tagging and releasing" asks for. The CI run that marking a draft ready starts
-repeats a green run at the same commit, so watch it as "Watch CI" says without waiting on it to tell the person.
+repeats a green run at the same commit, so watch it as "Watch CI" says without waiting on it to tell the person. With
+"CI runs on the draft" off, there is no earlier run: mark the draft ready, then tell the person once the run it starts
+is green, as "A draft that runs no CI" in "Publish" says.
 
 **A passed check stays passed** until the base moves past the commit QA merged onto, or a pull request in the check
 gets a new commit. A pull request that opens, or leaves draft, after the check passed doesn't reopen it: that pull
