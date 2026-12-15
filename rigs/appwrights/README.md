@@ -35,7 +35,9 @@ builders, to about two for each.
 
 The clerk gives each ready slice the builder that is building nothing with the fewest open slices, and the QA seat and
 reviewers with the fewest, and names its judge, the one with the fewest open rows; the judge gives the judged slice to
-the release manager that holds its mission's other slices. A slice keeps its seats through every fix round. On one
+the release manager that holds its mission's other slices. With the team setting "Seats are dispatched" on, a seat
+dispatcher chooses and restarts the seats instead ("Dispatched seats", below). A slice keeps its seats through every
+fix round. On one
 machine, seats share its ports, its database and its capacity: check that the repository's local stack can run once
 per seat before you add QA seats, and set "Heavy suites at once" to what the machine can run.
 
@@ -54,6 +56,24 @@ per seat before you add QA seats, and set "Heavy suites at once" to what the mac
 5. The release manager writes the description from the record and marks the pull request ready. It merges it where
    your repository's `AGENTS.md` allows; otherwise you merge. Then it closes the slice, and the planner tells the lead
    when the mission is complete.
+
+## Dispatched seats
+
+"Seats are dispatched", off by default, is for a rig that runs a seat dispatcher of its own: a program, not a seat,
+that you name in "Seat request command". With it on, a seat that needs another role for a slice's next step sends a
+seat request for the role, such as `qa` with the commit to check, rather than a row to a seat the clerk named. The
+dispatcher gives each request to a free seat of that role when it is needed, and shelves each builder, QA seat, code
+reviewer, judge and planner between steps: it saves the seat's conversation for the slice and starts the seat fresh,
+and any seat of the same role can pick the conversation up later. Conversations belong to slices, not seats, so no seat
+holds a slice while it waits and no conversation mixes two slices.
+
+The clerk then stops assigning and relaunching those seats, and stops counting slices in flight and ready ahead: the
+rig that provides the dispatcher bounds the slices in flight in each repository. The reviewers still send their
+verdicts to the judge, which still sends the builder one list for each commit, and the dispatcher, not the judge,
+picks the release manager. "One-runtime review pairs while a runtime is out" is no longer read: the dispatcher asks
+you, through the lead, before any review uses two reviewers on one runtime. Every wait keeps its time but a seat
+request's, which the dispatcher owns. [`team-shape.md`](startup/team-shape.md) ("Dispatched seats") holds the rules,
+and each role file says what changes for it. With the setting off, the team works exactly as it did before it had one.
 
 ## Models
 

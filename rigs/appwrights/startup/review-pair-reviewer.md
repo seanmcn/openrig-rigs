@@ -17,3 +17,6 @@ Your role file applies unchanged. In addition:
   it holds, and how you know.
 - Hold your row on the slice through every fix round, parked between commits as your role file says, until the clerk
   tells you to close it.
+- With seats dispatched, the seat dispatcher gives you each commit and shelves your conversation between them, so you
+  hold no row between commits, and you send your verdict and findings to the judge with `judge`, as your role file's
+  "When seats are dispatched" says. Your review and the other stay separate conversations.

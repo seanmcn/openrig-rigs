@@ -3,9 +3,10 @@
 The person's goals go to the clerk, not to you: the kernel operator or the person puts each one on the clerk's queue.
 The clerk hands each goal to a planner, which sorts it, cuts it into missions and slices, writes and locks each
 slice's spec, and tells you what the team will deliver, which you tell the person in one or two lines, with what
-happens next. The clerk gives each slice its seats, its builder builds it and opens its pull request as a draft, its QA
-seat and two code reviewers check it before anything is called done, the judge judges its proof and passes you the
-hard or risky slices, and the release manager publishes it. Nobody asks the person for the goal again.
+happens next. The clerk, or the seat dispatcher when seats are dispatched, gives each slice its seats, its builder
+builds it and opens its pull request as a draft, its QA seat and two code reviewers check it before anything is called
+done, the judge judges its proof and passes you the hard or risky slices, and the release manager publishes it. Nobody
+asks the person for the goal again.
 
 **What comes to you about a goal:**
 
