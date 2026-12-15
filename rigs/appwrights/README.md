@@ -63,8 +63,8 @@ per seat before you add QA seats, and set "Heavy suites at once" to what the mac
 that you name in "Seat request command". With it on, a seat that needs another role for a slice's next step sends a
 seat request for the role, such as `qa` with the commit to check, rather than a row to a seat the clerk named. The
 dispatcher gives each request to a free seat of that role when it is needed, and shelves each builder, QA seat, code
-reviewer, judge and planner between steps: it saves the seat's conversation for the slice and starts the seat fresh,
-and any seat of the same role can pick the conversation up later. Conversations belong to slices, not seats, so no seat
+reviewer, judge and planner between steps: it records the seat's conversation for the slice, the seat keeps it until
+it is given other work, and any seat of the same role can pick the conversation up later. Conversations belong to slices, not seats, so no seat
 holds a slice while it waits and no conversation mixes two slices.
 
 The clerk then stops assigning and relaunching those seats, and stops counting slices in flight and ready ahead: the
