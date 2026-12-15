@@ -22,8 +22,8 @@ declarations and each profile's skills from it, and `scripts/check-team.py` chec
 
 | Skill | Source | Path | Commit | Licence | Seats | Need |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `skills/ponytail` | `7801d061243d7b753bad0e0b3c057cd250b11755` | MIT | all | required |
-| `ponytail-review` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `skills/ponytail-review` | `7801d061243d7b753bad0e0b3c057cd250b11755` | MIT | builder-backend, builder-frontend, code-reviewer | required |
+| `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `skills/ponytail` | `4b36f09c2754e7663f93afe1ee8b79b684e59356` | MIT | all | required |
+| `ponytail-review` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `skills/ponytail-review` | `4b36f09c2754e7663f93afe1ee8b79b684e59356` | MIT | builder-backend, builder-frontend, code-reviewer | required |
 | `pr` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/pr` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | release-manager | required |
 | `retro` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/retro` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead | required |
 | `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/triage` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | planner | required |
@@ -36,7 +36,7 @@ declarations and each profile's skills from it, and `scripts/check-team.py` chec
 | `sharp-edges` | [trailofbits/skills](https://github.com/trailofbits/skills) | `plugins/sharp-edges/skills/sharp-edges` | `e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff` | CC-BY-SA-4.0 | code-reviewer | required |
 | `supply-chain-risk-auditor` | [trailofbits/skills](https://github.com/trailofbits/skills) | `plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor` | `e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff` | CC-BY-SA-4.0 | code-reviewer | required |
 | `agentic-actions-auditor` | [trailofbits/skills](https://github.com/trailofbits/skills) | `plugins/agentic-actions-auditor/skills/agentic-actions-auditor` | `e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff` | CC-BY-SA-4.0 | code-reviewer | required |
-| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `.agents/skills/impeccable` | `b49177d32788f2dc585c42831d845dacf1ebed2c` | Apache-2.0 | builder-frontend | required |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `.agents/skills/impeccable` | `df119e726bdb4cb2d3a86a9c45b91eaaaabb5135` | Apache-2.0 | builder-frontend | required |
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/productivity/grilling` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, planner | optional |
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/domain-modeling` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, planner, builder-backend, builder-frontend | optional |
 | `research` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/research` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | lead, planner, builder-backend, builder-frontend | optional |
@@ -45,8 +45,8 @@ declarations and each profile's skills from it, and `scripts/check-team.py` chec
 | `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/codebase-design` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder-backend, builder-frontend | optional |
 | `wizard` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/wizard` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder-backend, builder-frontend | optional |
 | `prototype` | [mattpocock/skills](https://github.com/mattpocock/skills) | `skills/engineering/prototype` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | MIT | builder-frontend | optional |
-| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | `.` | `b48c832f0f809c1b5658edbb838c2521b72f2413` | MIT | lead, builder-backend, builder-frontend | optional |
-| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | `skills/diagram-design` | `0eeda75a708f419560d5e032693618bb9954f17b` | MIT | lead, builder-backend, builder-frontend | optional |
+| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | `.` | `a7d8ee075f06e624024beac0d4485b179a5e16ab` | MIT | lead, builder-backend, builder-frontend | optional |
+| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | `skills/diagram-design` | `649625125295c9befca4151a6c06838d2f735fd4` | MIT | lead, builder-backend, builder-frontend | optional |
 
 **Path** is where the skill sits in its source; `.` means the repository is the skill. Each skill keeps its own
 licence, beside it in its folder: the Trail of Bits skills are CC-BY-SA-4.0, so a changed copy you share must keep that
@@ -64,10 +64,10 @@ is the tag at the pin, or `none` for a branch.
 | Source | Follows | Release |
 | --- | --- | --- |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `v<version>` tags | v1.3.2 |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `v<version>` tags | v5.3.3 |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `v<version>` tags | v5.4.0 |
 | [trailofbits/skills](https://github.com/trailofbits/skills) | `main` | none |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v<version>` tags | skill-v4.10.0 |
-| [blader/humanizer](https://github.com/blader/humanizer) | `v<version>` tags | v4.0.0 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v<version>` tags | skill-v4.13.16 |
+| [blader/humanizer](https://github.com/blader/humanizer) | `v<version>` tags | v5.0.0 |
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | `main` | none |
 
 ## Keeping them current
