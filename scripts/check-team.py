@@ -471,10 +471,22 @@ GUIDANCE_RULES = [
     ("builder-backend.md", "Name each test the slice adds or changes with the line it fails", "the judge gets each base run's failing line"),
     ("code-reviewer.md", "or its lines in the slice progress", "a reviewer skips the other's verdict in the slice progress"),
     ("startup/review-pair-reviewer.md", "lines in the slice progress", "the pair's startup file says the same"),
+    # The 15 Dec 2026 depot retrospective: fault edits in a worktree checks were reading, work lost when a runtime
+    # stopped, contract faults an assertion over a union or a rollback hook couldn't show, and blocks on a row the
+    # dispatcher had already handed on.
+    ("startup/team-shape.md", "- **A fault worktree** is the worktree it faults", "fault runs and scratch tests edit a worktree of their own"),
+    ("startup/team-shape.md", "runs in a fault worktree", "the fault-run habit points to it"),
+    ("startup/team-shape.md", "**A runtime can stop mid-turn,**", "a seat keeps its work on a slice on disk as it goes"),
+    ("startup/team-shape.md", "A seat that takes over a row reads that folder first", "a successor starts from that folder"),
+    ("startup/slice-spec.md", "names the assertion that sees that fault", "a contract fault names an assertion that can see it"),
+    ("startup/team-shape.md", "the dispatcher hands that row itself on, and may do it before the block", "a refused block on a handed-on row ends the turn"),
+    ("release-manager.md", "The dispatcher hands that row itself on to QA", "the release manager leaves its combined check's row unblocked"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
 FORBIDDEN_RULES = [
+    # The dispatcher hands a --work row on, so the release manager can't block it after the request.
+    ("release-manager.md", "Block that row on `external:dispatch`", "the release manager leaves its combined check's row unblocked"),
     ("release-manager.md", "two or more open pull requests", "a combined check counts ready pull requests, not every open one"),
     # The lead hears of a goal's missions completing, never of a single delivery.
     ("lead.md", "Each time a piece they picked is delivered", "the lead finds work again when a picked goal is done"),

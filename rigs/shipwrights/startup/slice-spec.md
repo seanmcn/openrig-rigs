@@ -57,7 +57,10 @@ The body covers:
 - **Proof contract:** a `## Proof contract` section at the end, one checkbox per thing that must be shown before the
   slice is ready. These are the items the judge judges. Every slice that adds or changes tests has one more: each such
   test fails at the slice's base commit on its own assertion, and each term or route of a guard, removed alone, turns a
-  test red, both recorded with the failing line. Three kinds of slice need a particular item:
+  test red, both recorded with the failing line. An item that names a fault names the assertion that sees that fault
+  on its own, and any hook or listener that would undo the fault's edit, to remove with it. An assertion over a union
+  or a total that another part also satisfies stayed green under its fault (slice 135, an extra QA and lead round),
+  and so did an edit a rollback listener put back (slice 131). Three kinds of slice need a particular item:
   - **A check or a gate** (a lint rule, a CI step, a guard): an item that it fails when its input fails, shown by a
     test that injects the failure, in the slice's first commit. A check that only ever passes proves nothing.
   - **A pin moved** (a dependency, a vendored copy, a tool version): the spec lists everything the new version brings,
