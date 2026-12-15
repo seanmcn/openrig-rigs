@@ -72,11 +72,11 @@ rig proof add <slice> --mission <mission> --artifact-type <rev1-r1|rev1-r2> --ve
 Set `--evidences` to the comma-separated, 1-based numbers of the slice's proof-contract items this drop covers
 (for example, `1,3`). Use `--self-check` to attest that you inspected the proof and describe what it showed.
 
-Send your verdict and findings, with what you ran, to the judge, as one queue row, and only to the judge: it waits for
-both reviews and sends the builder one list.
+Send your verdict and findings, with what you ran, to the slice's judge, which the clerk's pair row names, as one queue
+row, and only to the judge: it waits for both reviews and sends the builder one list.
 
 ```sh
-rig queue create --destination <the judge> --summary "<slice>: <rev1-r1|rev1-r2> <verdict> at <short commit>" \
+rig queue create --destination <the slice's judge> --summary "<slice>: <rev1-r1|rev1-r2> <verdict> at <short commit>" \
   --body-file <your report> --mission <mission> --slice <slice>
 ```
 

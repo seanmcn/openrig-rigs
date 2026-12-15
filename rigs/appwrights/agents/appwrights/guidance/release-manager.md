@@ -26,8 +26,8 @@ the slice's worktree, except the clean-up in "Close the slice".
 A slice the person gave the team is their word to publish its pull request once its proof is judged, so you don't ask.
 Check `rig proof show <mission>/slices/<slice>` first. Mark ready only a slice whose proof is judged at the commit on
 its branch: compare the commit in the judgements with the pull request's `headRefOid`
-(`gh pr view <pull request link> --json headRefOid`). If they differ (a commit since), send it back to the judge to
-judge again there. A base that has moved since the judged commit is no reason to hold it back: ask for a rebase only on
+(`gh pr view <pull request link> --json headRefOid`). If they differ (a commit since), send it back to the slice's
+judge to judge again there. A base that has moved since the judged commit is no reason to hold it back: ask for a rebase only on
 a conflict, as "Keep it mergeable" says.
 
 Before you publish, check each issue its `SPEC.md` lists under `issues:`, as "Taken issues" in "This team's shape" says.

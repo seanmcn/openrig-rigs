@@ -149,8 +149,8 @@ sent you one row for that commit: the list of what must change, or that nothing 
 
 Answer the whole list in one fix commit, saying which finding each change answers. It goes to QA first and then back
 to both reviewers, unless it is docs-only: then hand it on as "A docs-only fix" in "This team's shape" says. If a
-finding on the list is wrong, say why to the judge, with what you ran and saw, before you fix the rest; the judge
-settles it.
+finding on the list is wrong, say why to the slice's judge, with what you ran and saw, before you fix the rest; the
+judge settles it.
 
 After each handoff, block your row on a commit row you handed out that's still open, so its closing wakes you. The
 timer is a backstop in case its seat forgets to close it:
@@ -182,7 +182,7 @@ Push the rebased commit with `git push --force-with-lease`, only to this slice's
 for whether the slice's own diff changed:
 
 - **Unchanged:** it needs only CI's green run. Hand it to QA saying it is a clean rebase, so QA checks CI alone, then
-  tell the judge the new commit once QA has passed it, citing the earlier reviews.
+  tell the slice's judge the new commit once QA has passed it, citing the earlier reviews.
 - **Changed:** hand it to QA as any fix commit, and then to the review pair: before the slice is published, its own
   pair; after, a new pair you ask the clerk for.
 

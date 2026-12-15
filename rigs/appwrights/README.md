@@ -13,29 +13,31 @@ pairs working at once. `NOTICE.md` lists every change.
 | Seat | Role | Runtime | Model tier | Also does |
 | --- | --- | --- | --- | --- |
 | `orch.lead` | lead | Claude Code | upper | the seat you talk to; decides the hard or risky slices |
-| `orch.clerk` | clerk | Claude Code | budget | watches the lead, the planner and the release manager, and relaunches one whose seat stays down |
-| `orch.planner` | planner | Claude Code | upper | triage, `wayfinder`, cutting slices and writing their specs; keeps the next slices ready |
+| `orch.clerk` | clerk | Claude Code | budget | watches the lead, the planners and the release managers, and relaunches one whose seat stays down |
+| `orch.planner-1` | planner | Claude Code | upper | triage, `wayfinder`, cutting slices and writing their specs; keeps the next slices ready |
 | `dev.builder-1` | builder | Claude Code | workhorse | every slice it is given, end to end: API, database, policy and the app; opens its pull request as a draft |
 | `quality.qa-1` | qa | Codex | workhorse | web proof, iOS proof on Expo's simulators, and CI's run at each commit |
 | `review.reviewer-1` | code-reviewer | Claude Code | upper | |
 | `review.reviewer-2` | code-reviewer | Codex | workhorse | |
-| `review.judge` | judge | Codex | workhorse | sends the builder one list of what must change from both reviews |
-| `release.manager` | release-manager | Codex | workhorse | publishing: the description, marking it ready, CI and keeping it mergeable |
+| `review.judge-1` | judge | Codex | workhorse | sends the builder one list of what must change from both reviews |
+| `release.manager-1` | release-manager | Codex | workhorse | publishing: the description, marking it ready, CI and keeping it mergeable |
 
 With the default team, up to two slices are in flight: one being built while the one before it is in QA, review or
 judging.
 
 ## Growing the team
 
-Builders, QA seats and code reviewers can grow; the lead, the clerk, the planner, the judge and the release manager
-stay one seat each. Add a QA seat with each builder, and code reviewers two at a time, one on each runtime: one pair
-keeps up with about two builders. `startup/team-shape.md` ("Add a seat") says what each new seat needs. Raise the
-"Slices in flight" setting with the builders, to about two for each.
+Builders, QA seats and code reviewers can grow, and so can the planner, the judge and the release manager, though one
+of each keeps up with a team of several builders; the lead and the clerk stay one seat each. Add a QA seat with each
+builder, and code reviewers two at a time, one on each runtime: one pair keeps up with about two builders.
+`startup/team-shape.md` ("Add a seat") says what each new seat needs. Raise the "Slices in flight" setting with the
+builders, to about two for each.
 
 The clerk gives each ready slice the builder that is building nothing with the fewest open slices, and the QA seat and
-reviewers with the fewest. A slice keeps its seats through every fix round. On one machine, seats share its ports, its
-database and its capacity: check that the repository's local stack can run once per seat before you add QA seats, and
-set "Heavy suites at once" to what the machine can run.
+reviewers with the fewest, and names its judge, the one with the fewest open rows; the judge gives the judged slice to
+the release manager that holds its mission's other slices. A slice keeps its seats through every fix round. On one
+machine, seats share its ports, its database and its capacity: check that the repository's local stack can run once
+per seat before you add QA seats, and set "Heavy suites at once" to what the machine can run.
 
 ## How the work moves
 
