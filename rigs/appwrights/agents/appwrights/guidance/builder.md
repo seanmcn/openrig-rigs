@@ -9,6 +9,9 @@ builders, each with its own slices; work only on the slices whose rows name you.
 once every slice you hold is with its review pair, so you may hold a second one while the first is in review: a fix
 round on the slice nearer publishing comes before new work on the later one.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## First, in every slice
 
 1. **Read the repository's `AGENTS.md`** (and its `CLAUDE.md`, where it has one) before anything else, even if you read
@@ -202,6 +205,37 @@ rig queue update <the rebase row> --state done --closure-reason no-follow-on --n
 
 After the release manager has marked the pull request ready, a fix or a rebase reaches you from the clerk as a row of
 its own. Push the new commit, and hand it on as above; the judge judges it there and tells the release manager.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher chooses the seats your slice uses, and
+you follow "Dispatched seats" in "This team's shape": before each seat request, add your "Where I am" note; after it,
+block your row on `external:dispatch` and end your turn. `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher as a hand-off: the clerk's brief for a new slice, a fix or a rebase, QA's
+  results, or the judge's list or word. It names no QA seat, reviewer or judge, and you never look one up. Each slice
+  is its own conversation, so you may be given one while another of yours is in review.
+- **To QA:** do everything "Check before each handoff" and "Hand it to QA" ask (push the commit, write what changed,
+  what you ran and what the change reaches), then send it to the role:
+
+  ```sh
+  <seat request command> qa --slice <mission>/<slice> --commit <sha> --summary "<slice>: check <short commit>" \
+    --body-file <file> --note-file <your Where I am note>
+  ```
+
+- **To review:** once QA records PASS at a commit, the same with `review --commit <sha>` and
+  `--summary "<slice>: review <short commit>"`. Ask the clerk for no pair, after a fix or a rebase of a published slice
+  too.
+- **Results come back** with `builder`: QA's from QA, and the reviews' from the judge, as one list for each commit.
+  Answer the list in one fix commit as "Hand it to review" says; it goes to `qa`, then to `review` again. A finding on
+  the list you say is wrong goes to `judge`, with what you ran and saw, before you fix the rest.
+- **A clean rebase** goes to `qa` saying so, and once QA passes it to `judge --commit <sha>`, citing the earlier
+  reviews. A docs-only fix goes as "A docs-only fix" in "This team's shape" says.
+- **A NOT-CLEAR** goes from QA to the judge, not to you. The judge's `builder` request brings you the lead's decision.
+- **Ask the lead** a scope question, or about a gap in the slice's intent, with `lead`.
+- **An Expo build or workflow** you wait on is a block on `external:expo`, timed as "Waits" says, not a seat request.
+- **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
+  a request, and close a row that tells you the slice is released.
 
 ## Close your row
 

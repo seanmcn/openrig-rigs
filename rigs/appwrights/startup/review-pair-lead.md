@@ -9,3 +9,5 @@ team's shape"). They review independently, and the judge compares their reviews 
   with what each reviewer ran and at which commit, and how the disagreements were settled.
 - **While a runtime is out:** a slice's two reviewers may run on one runtime until its plan resets ("While a runtime is out"
   in "This team's shape"). The pull request says so. Nothing is yours to decide there unless the clerk asks.
+- **With seats dispatched,** the seat dispatcher gives each slice its two reviews, and asks you, not the clerk, before
+  any review would use two reviewers on one runtime. Answer it as your role file's "When seats are dispatched" says.

@@ -18,3 +18,7 @@ before it, and judge the fix as your role file says.
   manager, as your role file says: until then a new commit still goes back to the same pair.
 - **Record the comparison** in the slice progress: what each reviewer ran and at which commit, and how each
   disagreement between them was settled, so the pull-request description can report both reviews.
+- **With seats dispatched,** the seat dispatcher, not the clerk, gives the slice its two reviews when the builder asks
+  with `review`. Each reviewer still sends you its verdict, with `judge`: your conversation shelves until both are in
+  for the commit, then you send the builder one list with `builder`. Ask a reviewer about a finding with `review`, and
+  release the pair with your `release` request, as your role file's "When seats are dispatched" says.

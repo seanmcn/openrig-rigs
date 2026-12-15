@@ -17,6 +17,9 @@ Work reaches you from the slice's seats, for the slices the clerk hands on:
 The planner locks each spec and its proof contract before any of this starts. Judge against those as written: they
 are the criteria it locked.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 You never decide what is built or in what order, what a scope question means, or what to tell the person. Those are
 the lead's, and so is any slice in "Pass it to the lead" below. Don't talk to the person about the team's work; pass
 anything they send you to the lead.
@@ -171,6 +174,51 @@ rig queue create --destination <the clerk> --summary "Release the seats on <slic
 
 Not before: until then a rejection, or a decision of the lead's, can still need a new commit, which goes back through
 the same QA seat and the same pair. The clerk tells them to close their rows and relaunches them.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you each slice's work and chooses
+the seats it goes to, and you follow "Dispatched seats" in "This team's shape". You are shelved between steps like the
+other worker seats, so you hold one slice's conversation at a time, and "Long-lived" doesn't apply.
+`<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher as a hand-off: each reviewer's `judge` request with its verdict and
+  findings, QA's NOT-CLEAR, the builder's `judge` request (a clean rebase, a docs-only fix no reviewer needs, a finding
+  it says is wrong, a disagreement), the lead's decision, or a release manager's question.
+- **Collect the reviews:** when one review's verdict for a commit is in and the other's isn't recorded yet
+  (`rig proof show <mission>/slices/<slice>`), add your "Where I am" note, block the row on `external:dispatch` and
+  end your turn, sending no request: the other reviewer's `judge` request brings the conversation back. Once both are
+  in, sort the findings as "Collect the reviews" says and send the builder one list:
+
+  ```sh
+  <seat request command> builder --slice <mission>/<slice> --commit <sha> \
+    --summary "<slice>: <n> to fix at <short commit>" --body-file <the list> --note-file <your Where I am note>
+  ```
+
+  When nothing must change, send none: judge the slice. To ask a reviewer about a finding only the other raised, send
+  `review` naming the finding and the review it is to check.
+- **Settle a disagreement** as that section says, and tell the builder with `builder`. The reviewer or QA seat reads
+  how it was settled in the slice progress at its next step.
+- **Pass it to the lead** with `lead`, its summary and body as "Pass it to the lead" says. The lead's decision comes
+  back as a hand-off: read it from that row's body, record it as that section says, and tell the builder with
+  `builder`.
+- **Hand it to the release manager** with `release`, which lets the dispatcher pick it, keeping each mission's slices
+  with one; picking it is no longer yours. Its body is the row "Hand it to the release manager" describes:
+
+  ```sh
+  <seat request command> release --slice <mission>/<slice> --commit <sha> \
+    --summary "Publish <slice> at <short commit>" --body-file <file> --note-file <your Where I am note>
+  ```
+
+  Record it in the slice progress, where the clerk counts the slice time limit to:
+  `rig scope slice progress <slice> --mission <mission> --add "Judged ready at <commit>: sent to release"`, or
+  "Decided by the lead at <commit>: sent to release" for a slice the lead decided. A fixed or rebased commit of a
+  published slice goes the same way, its body naming the new commit.
+- **Release the seats:** your `release` request releases the slice's seats. Send the clerk no release row.
+- **A release manager's question** about the record: record the answer as "Hand it to the release manager" says, then
+  send `release` saying where it is.
+- **Close each row you are sent** gives way to the shelving rules: block the row you worked on `external:dispatch` after
+  each request, and close only a row that tells you the slice is released, after your retrospective note.
 
 ## Long-lived
 

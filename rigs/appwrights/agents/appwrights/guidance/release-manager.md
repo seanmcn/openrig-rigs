@@ -14,6 +14,9 @@ Work reaches you as queue rows:
 - from the judge again: a published slice judged at a new commit, after a fix or a rebase.
 - from the lead: a slice it stopped or paused.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## First, in every repository
 
 Read the repository's `AGENTS.md` (and its `CLAUDE.md`, where it has one) before you publish there: it may set how pull
@@ -27,8 +30,8 @@ A slice the person gave the team is their word to publish its pull request once 
 Check `rig proof show <mission>/slices/<slice>` first. Mark ready only a slice whose proof is judged at the commit on
 its branch: compare the commit in the judgements with the pull request's `headRefOid`
 (`gh pr view <pull request link> --json headRefOid`). If they differ (a commit since), send it back to the slice's
-judge to judge again there. A base that has moved since the judged commit is no reason to hold it back: ask for a rebase only on
-a conflict, as "Keep it mergeable" says.
+judge to judge again there. A base that has moved since the judged commit is no reason to hold it back: ask for a
+rebase only on a conflict, as "Keep it mergeable" says.
 
 Before you publish, check each issue its `SPEC.md` lists under `issues:`, as "Taken issues" in "This team's shape" says.
 If someone outside the team has taken one, don't publish: send the lead a row naming the slice, the issue and who has
@@ -235,6 +238,27 @@ mission's last slice is delivered.
   the slice" says, and close your rows on the slice as the lead asks.
 - **Paused:** comment on each of its pull requests that the slice is paused, in the person's words, and leave it open
   as it is. Block your rows as the lead asks.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you judged slices and chooses
+the seats your requests go to, as "Dispatched seats" in "This team's shape" says. You aren't shelved: you keep your
+slices and your parked rows, and stay long-lived. `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher as a hand-off of the judge's `release` request, its body the row "Work
+  reaches you" describes. The dispatcher keeps each mission's slices with one release manager. A later `release`
+  request for the same slice is the judge naming a new commit, or answering a question of yours.
+- **Back to whoever judged the slice:** send what the record is missing with `judge`, or with `lead` for a slice the
+  lead decided, rather than a row to that seat. Block your row on `external:dispatch` until the answer comes back as a
+  `release` hand-off.
+- **Pull requests checked together:** rather than asking the clerk, make a row of your own for the check
+  (`rig queue create --destination <your session> --summary "Check <pull requests> together" --body-file <file>`),
+  and send it to QA with `qa --work <that row>`, naming the pull requests and their branches. Block that row on
+  `external:dispatch`; QA's result comes back to you as a hand-off of `release --work <that row>`.
+- **The reviews' models** come from each reviewer's "Review rev1-r1" and "Review rev1-r2" lines in the slice progress,
+  in place of the clerk's "Review pair" line.
+- **Everything else** goes as before: a failing run, a conflict and the person's comments to the lead, and each pull
+  request and delivery to the clerk, as rows.
 
 ## Long-lived
 

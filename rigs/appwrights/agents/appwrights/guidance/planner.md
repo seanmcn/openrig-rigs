@@ -13,6 +13,9 @@ Work reaches you as queue rows:
 - from the lead: a goal the person gave it directly, a survey for work, a re-cut of a slice, or a question that needs
   reading the code.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## First, in every repository
 
 Read the repository's `AGENTS.md` (and its `CLAUDE.md`, where it has one) before you plan work there, then its other
@@ -156,6 +159,37 @@ rig queue create --destination <the lead> --summary "<goal or mission>: <what to
 A goal's row you hand to the lead, for an answer, a decision or its result, goes with
 `rig queue handoff-and-complete <the goal's row> --to <the lead> --summary "<goal>: <what you hand it>" --body-file <file>`,
 so the goal stays one linked line of rows.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you your work and shelves your
+conversation between steps, one conversation for each goal or row of work you take, and you follow "Dispatched seats"
+in "This team's shape". "Long-lived" doesn't apply. `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher: a goal from the clerk's `planner --work <the goal's row>`, or the lead's
+  `planner` request, such as a re-cut, a survey or the person's answer. Work only on the row it names; another row of
+  work is never started in the same conversation.
+- **"Slices ready ahead" isn't read,** and the clerk sends you no row about it. Cut and lock each goal's slices as far
+  as its decisions settle, and hand them to the clerk as "Hand it on" says: the clerk hands each on once it is ready,
+  and the rig that provides the dispatcher bounds the slices in flight.
+- **The clerk and the lead aren't dispatched:** hand locked slices to the clerk, tell the lead what the person should
+  hear, and send it your questions for the person, as rows, as before.
+- **Hand a goal's row to the lead** with a seat request in place of `rig queue handoff-and-complete`, from the same
+  file, then block your row on `external:dispatch` and end your turn. The dispatcher hands your row to the lead, so the
+  goal stays one linked line of rows:
+
+  ```sh
+  <seat request command> lead --work <your row> --summary "<goal>: <what you hand it>" \
+    --body-file <file> --note-file <your Where I am note>
+  ```
+
+- **Your "Where I am" note** goes in the mission's progress
+  (`rig scope mission progress <mission> --section "Where I am" --add "<your seat>: <note>"`), or, before there is a
+  mission, only in `--note-file`.
+- **Waits:** park the goal's row as "Hand it on" says, and block your row on a question as "Asking the person" says,
+  then end your turn: the dispatcher shelves you, and gives the conversation back to a planner when that row closes or
+  the wake fires. The clerk hands back your row for a mission, and the lead answers a question, with
+  `planner --work <that row>`.
 
 ## Long-lived
 

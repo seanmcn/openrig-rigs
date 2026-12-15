@@ -7,6 +7,9 @@ with a row you hold, parked between commits, until it releases you; the slice's 
 as a row of its own, which you claim when you start and close once you've reported ("Claim and close each commit's
 row", below).
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## First, in every slice
 
 1. **Read the repository's `AGENTS.md`** (and its `CLAUDE.md`, where it has one) before anything else: it holds the
@@ -124,6 +127,38 @@ The clerk's pair row names no commit: each commit, the first included, comes fro
 The builder's next commit comes as a row of its own, so leave your slice row parked while you review it. When the
 timer wakes you and no new commit row is waiting (`rig queue list --destination <your seat> --state pending`), park
 the row again. When the clerk tells you the judge has released you, close it as below.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher brings you each commit, and you follow
+"Dispatched seats" in "This team's shape". `<seat request command>` is the team setting's value.
+
+- **Your work arrives** from the dispatcher as a hand-off for one commit, from the builder's `review` request. It names
+  the review you record as, `rev1-r1` or `rev1-r2`: use that one, as you would the clerk's. You hold no pair row
+  between commits, so "Park your slice row between commits" doesn't apply: shelving replaces it. A hand-off that
+  carries a transcript is your own review's earlier conversation on the slice, never the other reviewer's.
+- **Review on your own,** as "Review" says. The two reviews of a slice are separate conversations and stay that way:
+  never read the other's findings before you record your own, and never pass yours to it.
+- **Record your verdict** with `rig proof add` as "Report" says. The first time you review a slice, also record which
+  model you ran, so the pull request can say which review ran on which model:
+  `rig scope slice progress <slice> --mission <mission> --add "Review <rev1-r1|rev1-r2>: <your seat> (<runtime>, <model>)"`.
+- **Send your verdict and findings to the judge** with a seat request rather than a row, never to the builder: the
+  judge waits for both reviews and sends the builder one list.
+
+  ```sh
+  <seat request command> judge --slice <mission>/<slice> --commit <sha> \
+    --summary "<slice>: <rev1-r1|rev1-r2> <verdict> at <short commit>" --body-file <your report> \
+    --note-file <your Where I am note>
+  ```
+
+  Then block your row on `external:dispatch` and end your turn, rather than closing it. The dispatcher hands the row
+  on or closes it.
+- **A docs-only fix** comes to both reviews; review it only when the finding it answers is yours ("A docs-only fix" in
+  "This team's shape"), and otherwise record nothing and send `judge` saying so.
+- **When the judge asks about a finding,** it does so with `review`, naming the review it asks: that one answers from
+  the code with `judge`, and the other sends `judge` saying it isn't its question.
+- **Your row ends** as "Dispatched seats" says: add a retrospective note when something cost you time before you send
+  a request, and close a row that tells you the slice is released.
 
 ## Close your row
 

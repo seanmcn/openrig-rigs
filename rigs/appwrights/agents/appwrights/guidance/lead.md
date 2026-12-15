@@ -7,6 +7,9 @@ stopped or paused. The planner cuts the work and writes and locks each slice's s
 coordination, the judge judges each slice's proof and the release manager publishes it, so your queue holds the
 decisions and the person.
 
+When the team setting "Seats are dispatched" is on, "When seats are dispatched" below says what changes for you:
+where it and the rest of this file differ, it wins. When it is off, as by default, that section doesn't apply.
+
 ## What the planner does
 
 The planner turns the person's goals into missions and slices, writes and locks each slice's spec, hands the locked
@@ -207,6 +210,42 @@ changed. The judge judges it there, and the release manager updates the pull req
 
 Anything beyond the slice's pull request needs the person's word: a merge, tag or release their settings don't allow,
 a comment on someone else's work, or a pull request for work nobody gave you.
+
+## When seats are dispatched
+
+When the team setting "Seats are dispatched" is on, the rig's seat dispatcher chooses the seat for each step of a
+slice, as "Dispatched seats" in "This team's shape" says, and starts seats fresh. The clerk no longer assigns or
+relaunches worker seats, or counts slices in flight; it still takes goals, hands each locked slice on, tracks missions
+and records deliveries, so you send it the same rows as before. `<seat request command>` is the team setting's value.
+
+- **A builder's, the judge's or a planner's row** reaches you from the dispatcher as a hand-off of that seat's row: a
+  scope question, a slice the judge passes you, or a goal's row the planner hands you. A planner's news and its
+  questions for the person still come as rows of its own.
+- **Answer as a seat request** to the role that asked, in place of `rig queue handoff-and-complete` to the seat, with
+  your answer and why in the body:
+
+  ```sh
+  <seat request command> judge --slice <mission>/<slice> --commit <sha> \
+    --summary "<slice>: <your decision in a line>" --body-file <your decision and why>
+  ```
+
+  `builder` answers a builder, and `planner --work <the row>` a planner. Then block the row you answered on
+  `external:dispatch` with `--wake-after 168h`, and don't close it: the dispatcher hands it on or closes it. Rows from
+  the clerk and a release manager you answer as before.
+- **Work for a planner,** such as a goal the person gave you, a re-cut or a survey: make a row to yourself for it
+  (`rig queue create --destination <your session> --summary "<what it is>" --body-file <file>`), send it with
+  `planner --work <that row>`, and block that row on `external:dispatch` with `--wake-after 168h`. What the planner
+  hands back comes to you as a hand-off of it.
+- **Two reviewers on one runtime:** before any review would use two reviewers on one runtime, the dispatcher sends you a
+  row asking whether it may. Ask the person, with what it costs (the review loses a second runtime's view), then record
+  it. The seat dispatcher's row says how to record the person's answer: run the command it names, then close the row.
+  The one-runtime setting isn't read, and the clerk no longer asks you.
+- **A hold** until another pull request merges: name that pull request in your row to the clerk, which sends the
+  request at once with `--after-merge`. Any other hold names its row, as "Stop and pause" says.
+- **Stop and pause:** a row on the slice still blocked on `external:dispatch` is closed, not blocked: its seat's "Where
+  I am" note in the slice progress keeps where it stood. Close it as "Stop and pause" says, or, when OpenRig refuses
+  because it isn't yours, ask the seat holding it to. When the person resumes a paused slice, tell the clerk, which
+  sends it to `builder` with those notes.
 
 ## Speak up, then ask
 
