@@ -147,12 +147,16 @@ Before a person merges one of this team's pull requests in a repository where th
 checked merged together with the ones that count:
 
 - **the pull request you are releasing;**
-- **the team's ready pull requests** in that repository, out of draft;
+- **the team's ready pull requests** in that repository, out of draft, that merge cleanly onto the base;
 - **a draft ahead of it in the merge order:** a slice it depends on in `rig scope mission graph <mission>`, or one the
   lead has said merges before it.
 
 Drafts don't count otherwise: they are still changing, and each is checked against what is ready when its own release
-comes. Only this team's pull requests count: leave anyone else's alone, even in the same repository. When no other
+comes. Nor does a ready pull request that conflicts with the base, where
+`git merge-tree --write-tree origin/<base> origin/<its branch>` exits non-zero: it can't merge before yours without a
+rebase, and its rebased commit reopens its own check, which counts yours if it's still open. Leave it out, and name it
+and its conflicting files in your row and in the line you record; its release manager has it rebased, as "Wait for the
+merge" says. Only this team's pull requests count: leave anyone else's alone, even in the same repository. When no other
 pull request counts, there is nothing to check together: mark yours ready as below.
 
 Tell the clerk as a queue row, naming the pull requests that count and their branches, and block your row on it. The
@@ -161,7 +165,7 @@ row, and its closing note carries the result, with the commit of the base and of
 
 When they work together, say so on each pull request. Before you mark yours ready, list the repository's open pull
 requests again (`gh pr list --json number,isDraft,headRefName`): one of the team's that left draft while the check ran,
-and isn't in it, means one more check with it added.
+isn't in it and merges cleanly onto the base, means one more check with it added.
 
 **Then mark it ready** and tell the person straight away, once CI is green at the published commit too (for a draft,
 its green run at the judged commit): for a draft, `gh pr ready <pull request link>`, as "Publish" says, then for every
@@ -214,13 +218,17 @@ still open, and the next each time you block again. When something clears merge 
 or closes, with the news in the row's decision; the waits below are the backstop.
 
 When it wakes you, run `rig queue show <row> --full --json`, then check each of the slice's pull requests with
-`gh pr view <pull request link> --json state,mergedAt`:
+`gh pr view <pull request link> --json state,mergedAt,mergeable`:
 
 - **Merged:** once every one of them is, close the slice, as below.
 - **Closed without merging:** tell the lead, who asks the person whether to stop the slice.
-- **Still open:** block again with the next wait: 10 minutes, then 15, then 30, then every 30 minutes after that. A
-  person usually merges soon after the message if they're around, and if they've gone, the waits stop growing at 30
-  minutes.
+- **Still open and `CONFLICTING`:** the person can't merge it as it is, and while it sits ready every other release
+  in the repository would check against it. Confirm the conflict and send it to the lead, as "Keep it mergeable" says,
+  and block your row on the lead's row. Once the rebased commit is judged and pushed, have it checked together again
+  if its check reopened, tell the person it's ready again, and start the waits again at 5 minutes.
+- **Still open otherwise:** block again with the next wait: 10 minutes, then 15, then 30, then every 30 minutes
+  after that. A person usually merges soon after the message if they're around, and if they've gone, the waits stop
+  growing at 30 minutes. `UNKNOWN` means GitHub hasn't worked out whether it merges yet: look again at the next wake.
 
 If a person comments on or changes the pull request in the meantime, handle it as "A person's comments" says, and
 start the waits again at 5 minutes once it's ready again. When you merge it yourself, as the repository allows, there
