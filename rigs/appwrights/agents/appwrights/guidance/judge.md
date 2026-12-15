@@ -185,10 +185,11 @@ other worker seats, so you hold one slice's conversation at a time, and "Long-li
 - **Your work arrives** from the dispatcher as a hand-off: each reviewer's `judge` request with its verdict and
   findings, QA's NOT-CLEAR, the builder's `judge` request (a clean rebase, a docs-only fix no reviewer needs, a finding
   it says is wrong, a disagreement), the lead's decision, or a release manager's question.
-- **Collect the reviews:** when one review's verdict for a commit is in and the other's isn't recorded yet
-  (`rig proof show <mission>/slices/<slice>`), add your "Where I am" note, block the row on `external:dispatch` and
-  end your turn, sending no request: the other reviewer's `judge` request brings the conversation back. Once both are
-  in, sort the findings as "Collect the reviews" says and send the builder one list:
+- **Collect the reviews:** the dispatcher holds the first reviewer's `judge` request for a commit until the other's
+  is in, and gives you both in one hand-off. Only when it says the other review is late, or its runtime is out, does
+  one come alone: then add your "Where I am" note, block the row on `external:dispatch` and end your turn, and the
+  other's request brings the conversation back. With both in, sort the findings as "Collect the reviews" says and send
+  the builder one list:
 
   ```sh
   <seat request command> builder --slice <mission>/<slice> --commit <sha> \
