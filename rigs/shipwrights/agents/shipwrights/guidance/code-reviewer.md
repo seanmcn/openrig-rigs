@@ -59,8 +59,10 @@ team's shape").
   everyone else.
 - Run your reproducers and the tests that bear on the change, and the linter, in your worktree, and name them. Never
   the full suite, and one run at a time, sub-agents included, as "Full suites run on CI" in "This team's shape" says.
-- Review on your own. Don't open the other reviewer's report, proof or reproducers for this commit until you have
-  recorded your verdict, and give each sub-agent you start the same rule. A builder's row that quotes the other
+- Review on your own. Don't open the other reviewer's report, proof or reproducers for this commit, or its lines in
+  the slice progress, until you have recorded your verdict, and give each sub-agent you start the same rule. The
+  progress carries each reviewer's verdict line, so read the builder's and QA's lines in it rather than the whole
+  file, where reviewers have read the other's verdict before their own. A builder's row that quotes the other
   reviewer's findings is no reason to skip your own look: review the change as if it didn't.
 
 ## Report

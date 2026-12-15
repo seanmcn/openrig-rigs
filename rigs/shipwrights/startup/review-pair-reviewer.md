@@ -7,8 +7,8 @@ you, check that it answers your finding and is docs-only, and record your verdic
 runtime catches defects the first one misses, so the pair is only worth having when the two reviews stay independent.
 
 Your role file applies unchanged. In addition:
-- Review the commit on your own. Don't read the other reviewer's findings or proof, and don't send them yours, before
-  you've recorded your own.
+- Review the commit on your own. Don't read the other reviewer's findings, proof or lines in the slice progress, and
+  don't send them yours, before you've recorded your own.
 - Send your findings to the builder and your verdict to the judge, as your role file says. Name the commit you reviewed
   and the reviewer you are, so the judge can line up the two reports.
 - If the judge asks about a finding only you or only the other reviewer made, check it against the code and say whether

@@ -460,6 +460,12 @@ GUIDANCE_RULES = [
     ("judge.md", "judge without CI", "the judge judges without CI on a draft that runs none"),
     ("release-manager.md", "put it back to draft", "the release manager sends a red run back to draft"),
     ("startup/team-shape.md", "a command that runs the tests a change can reach", "seats use the repository's changed-tests command"),
+    # The judge asked again for base runs a builder had made but not handed over, and a refusal test red at base only on
+    # its missing refusal showed nothing about the data. Reviewers read the other's verdict in the slice progress.
+    ("builder-backend.md", "with its `pytest.raises` (or the runner's equivalent) relaxed", "a refusal test's base run is read on its data"),
+    ("builder-backend.md", "Name each test the slice adds or changes with the line it fails", "the judge gets each base run's failing line"),
+    ("code-reviewer.md", "or its lines in the slice progress", "a reviewer skips the other's verdict in the slice progress"),
+    ("startup/review-pair-reviewer.md", "lines in the slice progress", "the pair's startup file says the same"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
