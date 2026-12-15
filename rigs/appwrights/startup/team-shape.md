@@ -130,8 +130,9 @@ under "When seats are dispatched"; where it and the rest of that file differ, it
   each seat request into an ordinary hand-off row to a free seat of that role, chosen when it is needed, so seats still
   claim and close rows. It also starts seats fresh, so the clerk no longer assigns or relaunches worker seats.
 - **Shelve:** once a worker seat has sent a seat request, or blocked its row on a wait, and is idle, the dispatcher
-  saves its conversation for that slice and starts the seat fresh. Any seat of the same role may later pick that
-  slice's conversation up, as its own conversation or as a hand-off carrying a transcript of it. Conversations belong
+  records its conversation for that slice, and the seat is free. The seat keeps the conversation until it is given
+  other work, and the slice comes back to it while it does; otherwise any seat of the same role may pick it up, as its
+  own conversation or as a hand-off carrying a transcript of it. Conversations belong
   to slices, not to seats.
 
 ### Send a seat request
