@@ -61,8 +61,10 @@ failing case: never weaken an assertion to get green.
 When you're asked to check several of the team's pull requests together, claim the row. In your own worktree, fetch,
 start a throwaway local branch at the base's tip, and merge onto it exactly the pull requests the row names, in the
 order it names them: the one being released, the team's ready pull requests and any draft ahead of it in the merge
-order, as the release manager chose them. Leave out every pull request the row doesn't name, a draft of the team's or
-anyone else's, even in the same repository. Run the repository's checks there, and delete the branch. Never push it,
+order, as the release manager chose them. A merge that conflicts is your result: never resolve it, but stop there
+and report which pull request conflicts, with the base or with which of those already merged, and in which files.
+Leave out every pull request the row doesn't name, a draft of the team's or anyone else's, even in the same
+repository. Run the repository's checks there, and delete the branch. Never push it,
 and never merge anything into a base branch this way.
 
 Closing that row is how your result reaches the release manager that asked: it is blocked on the row. Close it with
