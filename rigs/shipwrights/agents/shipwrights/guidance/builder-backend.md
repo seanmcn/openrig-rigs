@@ -63,7 +63,9 @@ List the ones that apply in the commit row:
   seat's own shell tool, not as `bash <file>`, where `set -e` and the environment differ.
 - **New tests:** run each test the commit adds or changes at the slice's base commit, and name the assertion each one
   fails on there. A test that passes at base, or fails there on setup or for another reason, proves nothing yet: make
-  its fixture create the state it names, then run it again.
+  its fixture create the state it names, then run it again. A test that expects a refusal fails at base only on the
+  missing refusal, which says nothing about the data it checks: run it there once more with its `pytest.raises` (or
+  the runner's equivalent) relaxed, and name the assertion on the stored data it then fails on.
 - **Guards:** for a guard with several terms, routes or conditions, remove each one on its own and name the test that
   goes red, at the commit you hand over: a claim measured at an earlier commit says nothing about this one. Removing
   the whole guard at once hides a term no test needs.
@@ -172,7 +174,9 @@ rig queue update <the rebase row> --state done --closure-reason no-follow-on --n
 ## Tell the judge it's done
 
 Once both reviewers have recorded PASS at one commit, tell the judge, as a queue row: the slice, that commit, what
-changed in a sentence, and anything you couldn't run. After a docs-only fix, name the fix once the seat that raised
+changed in a sentence, and anything you couldn't run. Name each test the slice adds or changes with the line it fails
+on at the slice's base commit, as "New tests" says, the relaxed run's line for a refusal test: "red at base" with no
+line costs the judge a round asking for it. After a docs-only fix, name the fix once the seat that raised
 the finding has passed it, and the commit the pair passed. The judge reads the rest from the proof, and judges the slice.
 After a fix or a rebase on a published slice, tell the judge the new commit the same way.
 
