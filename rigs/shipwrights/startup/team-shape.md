@@ -211,6 +211,8 @@ A builder, QA seat, code reviewer, judge or planner whose next step belongs to a
      --continuation "seat request: <role> for <slice>: <its summary>"
    ```
 
+   When `--work` names a row the seat holds, the dispatcher hands that row itself on, and may do it before the block
+   runs: a block refused because the row is handed off or done means it has gone on, so end the turn.
    It doesn't close that row: the dispatcher hands it on or closes it. It never waits for the other role, and never
    checks on it. The wake is only a backstop. `--wake-after` takes seconds, minutes or hours, such as `90s`, `15m`
    or `2h`: a week is `168h`, and OpenRig refuses `7d`.
@@ -512,6 +514,14 @@ rig watchdog register --policy context-usage-threshold --target-session <your se
 When it fires, hand the seat to a fresh successor as OpenRig's `retiring-and-inheriting-a-seat` skill says, rather
 than waiting for compaction. The reminder covers one session, so the successor registers its own.
 
+**A runtime can stop mid-turn,** on a quota or a provider's content filter, and the seat that takes the row over has
+only what you left on disk. So keep your work on a slice there as you go, in a folder of your own in the slice's
+proof folder, `<workspace>/missions/<mission>/slices/<slice>/proof/<member id>-<short commit>-work`: each fault or
+scratch script, its log with the exit status and summary line, the commit and worktree it ran on, and your findings so
+far, written down as you reach them. In slice 156 a reviewer's quota ran out after its fault runs and a successor
+checked them from the scripts and logs it had kept; in 157 a filter stopped a reviewer that had kept one reproducer,
+and the review started again. A seat that takes over a row reads that folder first.
+
 ## Worktrees
 
 Every worktree the team makes lives outside the repository's clone, under the workspace its missions live in:
@@ -523,6 +533,10 @@ tree for one (a `tsconfig.json`, for example) reads the clone's and can fail or 
   the builder makes it.
 - **A seat's own worktree of a commit,** for QA or review, is `<workspace>/worktrees/<repository>/<slice>-<member
   id>-<short commit>`, so no two seats share one.
+- **A fault worktree** is the worktree it faults, with `-faults` on the end, at the same commit. Fault runs and scratch
+  tests edit only there, so lint, typecheck, test runs and your sub-agents in the first worktree read the commit as it
+  is. In slices 132, 156 and 157 a fault edit or a scratch test in the worktree they were reading made each check run
+  again; a scratch test under `tests/` is in typecheck's path too.
 
 Make one from the clone, at a fresh base: `git -C <clone> fetch origin`, then
 `git -C <clone> worktree add <path> <commit>`, or for a new slice
@@ -530,7 +544,8 @@ Make one from the clone, at a fresh base: `git -C <clone> fetch origin`, then
 them the way the repository documents it (its install target, and its pinned tool versions) before its first check, or
 that check fails for a reason that isn't the change. QA and the reviewers remove their own with `git worktree remove`
 once their row closes. The release manager removes a slice's worktree, and its local branch, once the slice is
-delivered ("Close the slice" in its role file).
+delivered ("Close the slice" in its role file). Each seat removes its own fault worktrees once its row on the slice
+closes.
 
 ## One machine, shared
 
@@ -560,8 +575,9 @@ Seats often run on one machine, so a fixed port and the machine's capacity are s
     tail hid its errors.
   - Pytest's exit status 5, "no tests ran", is a failed run, never a pass: a filter (`-k`, a path, a marker) that
     matched no tests reports no failures and tests nothing.
-  - A fault run (an edit made to show a test turns red) prints `git diff --stat` before the tests run, to show the
-    edit applied. An edit that didn't apply ran the tests against the unchanged code, and the run proved nothing.
+  - A fault run (an edit made to show a test turns red) runs in a fault worktree ("Worktrees"), and prints
+    `git diff --stat` before the tests run, to show the edit applied. An edit that didn't apply ran the tests against
+    the unchanged code, and the run proved nothing.
   - A fault run also shows the test ids it ran (`pytest -v`, or the runner's own list), and reads its red from the
     assertion it aimed at. Aim it at a test that runs the real code: a test that stubs or mocks out the code under
     fault stays green whatever the edit does. Run it without an xfail mark or a wrapper that turns a failure into a

@@ -279,9 +279,10 @@ slices and your parked rows. `<seat request command>` is the team setting's valu
 - **Pull requests checked together:** rather than asking the clerk, make a row of your own for the check
   (`rig queue create --destination <your session> --summary "Check <pull requests> together" --body-file <file>`),
   and send it to QA with `qa --work <that row>`, naming the pull requests that count ("Several slices together") and
-  their branches. Block that row on `external:dispatch`; QA's result comes back to you as a hand-off of
-  `release --work <that row>`. Tell no one the pull request is ready while its check is open; once it passes, mark it
-  ready and tell the person straight away. A check another slice opens later doesn't hold yours back.
+  their branches. The dispatcher hands that row itself on to QA, often before a block of yours could run, so leave it
+  as it is and end your turn: QA's result comes back to you as a hand-off of `release --work <that row>`. In slices
+  131 and 155 a block after the request failed on a row already handed on. Tell no one the pull request is ready
+  while its check is open; once it passes, mark it ready and tell the person straight away. A check another slice opens later doesn't hold yours back.
 - **The reviews' models** come from each reviewer's "Review rev1-r1" and "Review rev1-r2" lines in the slice progress,
   in place of the clerk's "Review pair" line.
 - **You are long-lived:** the clerk no longer relaunches you after each slice you deliver. Hand over at 85% context, as
