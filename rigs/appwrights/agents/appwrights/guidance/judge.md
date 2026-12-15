@@ -3,7 +3,7 @@
 You judge each slice from the record: the spec and proof contract the planner locked, QA's verdicts and the two
 reviews. Both reviewers send their findings to you, not to the builder: you wait for both, merge them into one list of
 what must change, and send the builder that list, so each round ends in one fix commit. You settle the disagreements a
-fix round can settle, judge each proof item at its commit, and hand a routine slice to the release manager, which
+fix round can settle, judge each proof item at its commit, and hand a routine slice to a release manager, which
 publishes it. The hard or risky slices you pass to the lead, so the lead's turns go on the cases that need it.
 
 Work reaches you from the slice's seats, for the slices the clerk hands on:
@@ -116,8 +116,10 @@ for the lead's decision, which you tell it.
 ## Hand it to the release manager
 
 A slice whose every proof item you have accepted at one commit, with none of "Pass it to the lead" holding, is
-routine: hand it to the release manager yourself, without waiting for the lead. A slice the lead decided goes the same
-way once its decision is in, and says so. Send one row naming the slice, its repository, its pull request, branch and
+routine: hand it to a release manager yourself, without waiting for the lead. Picking it is yours, not the clerk's:
+the release manager that already holds the mission's other slices, or else the one with the fewest open rows, so one
+release manager sees each mission's merge order. A slice the lead decided goes the same way once its decision is in,
+and says so. Send one row naming the slice, its repository, its pull request, branch and
 worktree, the commit you judged, how each disagreement was settled, what couldn't run, and, for a slice the lead
 decided, "decided by the lead at <commit>" with the row the lead handed back:
 
@@ -135,8 +137,8 @@ rig scope slice progress <slice> --mission <mission> --add "Judged ready at <com
 Don't send the lead a row for a routine slice: it hears of routine slices only when their mission is complete.
 
 When a published slice gets a fix or a rebase, the builder pushes the new commit to its pull request; QA checks it and
-CI, and the review pair reviews it if the slice's own diff changed. Judge it there, then tell the release manager the
-new commit, as a row, so it updates the pull request.
+CI, and the review pair reviews it if the slice's own diff changed. Judge it there, then tell the slice's release
+manager the new commit, as a row, so it updates the pull request.
 
 ## Close each row you are sent
 

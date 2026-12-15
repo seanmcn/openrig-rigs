@@ -46,7 +46,9 @@ them but never decide them. On a runtime without subagents, do the reading yours
    one someone outside the team has taken, even when the request names it: tell the lead who has it, so it can tell
    the person.
 2. **Find its mission.** Run `rig scope mission ls`. Put the work into an existing mission when it serves the same
-   outcome; otherwise create one: `rig scope mission create <name> --intent "<the outcome in one sentence>"`.
+   outcome; otherwise create one: `rig scope mission create <name> --intent "<the outcome in one sentence>"`, and record
+   yourself as its planner, so its later work comes to you:
+   `rig scope mission progress <mission> --add "Planner: <your session>"`.
 3. **Triage first.** Before planning an issue or a request, check whether it already carries a triage result: a brief
    from `triage` on the issue or in the request. If it does, reuse it. If not, run `triage` (open its `SKILL.md`; it is
    marked for a person to type), which checks the issue against the code, records what it found and asks the reporter

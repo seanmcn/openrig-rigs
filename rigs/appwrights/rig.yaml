@@ -9,8 +9,9 @@ summary: >
   code reviewers on different runtimes who review each slice as a pair, a judge that sends the
   builder one list from both reviews, judges each slice's proof and passes the hard or risky
   ones to the lead, and a release manager that publishes each judged slice. The builders, QA
-  seats and code reviewers can grow, so several slices are built at once; the default team has
-  one of each, with up to two slices in flight. Launch it with --cwd in a clone of your
+  seats and code reviewers can grow, so several slices are built at once, and the planner, the
+  judge and the release manager can too, though that is rarely needed; the default team has one
+  of each, with up to two slices in flight. Launch it with --cwd in a clone of your
   repository, or in a folder that holds several clones.
 
 culture_file: CULTURE.md
@@ -50,9 +51,9 @@ managed_blocks:
 permission_policy: builtin:yolo
 non_interruptive: true
 
-# Pods group seats by role. The builders, QA seats and code reviewers can grow: a grown seat takes
-# the next number in its pod, as startup/team-shape.md ("Add a seat") says. The lead, the clerk,
-# the planner, the judge and the release manager stay one seat each.
+# Pods group seats by role. The builders, QA seats and code reviewers can grow, and, rarely
+# needed, the planner, the judge and the release manager: a grown seat takes the next number in
+# its pod, as startup/team-shape.md ("Add a seat") says. The lead and the clerk stay one seat each.
 pods:
   - id: orch
     label: Orchestration
@@ -75,7 +76,7 @@ pods:
               delivery_hint: send_text
               required: true
       # Does the team's routine coordination by fixed rules, and is the watchdog of the lead, the
-      # planner and the release manager.
+      # planners and the release managers.
       - id: clerk
         agent_ref: "local:agents/appwrights"
         profile: clerk-claude
@@ -83,7 +84,7 @@ pods:
         cwd: "."
       # Cuts goals into missions and slices, writes and locks their specs, and keeps the next
       # slices ready.
-      - id: planner
+      - id: planner-1
         agent_ref: "local:agents/appwrights"
         profile: planner-claude
         runtime: claude-code
@@ -99,14 +100,14 @@ pods:
         to: lead
       - kind: can_observe
         from: clerk
-        to: planner
+        to: planner-1
       # The lead's edges to the seats in its own pod: OpenRig refuses a top-level edge within one pod.
       - kind: delegates_to
         from: lead
         to: clerk
       - kind: delegates_to
         from: lead
-        to: planner
+        to: planner-1
 
   - id: dev
     label: Development
@@ -163,7 +164,7 @@ pods:
               required: true
       # Collects both reviews into one fix list, judges each slice's proof against its locked spec,
       # passes the hard or risky ones to the lead, and hands the rest to the release manager.
-      - id: judge
+      - id: judge-1
         agent_ref: "local:agents/appwrights"
         profile: judge-codex
         runtime: codex
@@ -182,7 +183,7 @@ pods:
     label: Release
     summary: Publishes each judged slice's pull request, watches CI and keeps it true and mergeable until it merges.
     members:
-      - id: manager
+      - id: manager-1
         agent_ref: "local:agents/appwrights"
         profile: release-manager-codex
         runtime: codex
@@ -195,7 +196,7 @@ pods:
 edges:
   - kind: can_observe
     from: orch.clerk
-    to: release.manager
+    to: release.manager-1
   - kind: delegates_to
     from: orch.lead
     to: dev.builder-1
@@ -210,7 +211,7 @@ edges:
     to: review.reviewer-2
   - kind: delegates_to
     from: orch.lead
-    to: review.judge
+    to: review.judge-1
   - kind: delegates_to
     from: orch.lead
-    to: release.manager
+    to: release.manager-1

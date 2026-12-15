@@ -6,19 +6,19 @@ Seats are found by role, never by a name you remember: the team may have grown s
 | Role | Profiles | Pod | Seats in the default team | Can grow | Also does |
 | --- | --- | --- | --- | --- | --- |
 | Lead | `lead-claude`, `lead-codex` | `orch` | `lead` | No | the seat the person talks to |
-| Clerk | `clerk-claude`, `clerk-codex` | `orch` | `clerk` | No | the watchdog of the lead, the planner and the release manager |
-| Planner | `planner-claude`, `planner-codex` | `orch` | `planner` | No | keeps the slices ready ahead |
+| Clerk | `clerk-claude`, `clerk-codex` | `orch` | `clerk` | No | the watchdog of the lead, the planners and the release managers |
+| Planner | `planner-claude`, `planner-codex` | `orch` | `planner-1` | Yes, rarely needed | keeps the slices ready ahead |
 | Builder | `builder-claude`, `builder-codex` | `dev` | `builder-1` | Yes | every kind of slice: API, database, policy and the app; opens its pull request as a draft |
 | QA | `qa-claude`, `qa-codex` | `quality` | `qa-1` | Yes, with the builders | web and iOS proof, and CI's run at each commit |
 | Code reviewer | `code-reviewer-claude`, `code-reviewer-codex` | `review` | `reviewer-1` on Claude Code, `reviewer-2` on Codex | Yes, keeping both runtimes | |
-| Judge | `judge-claude`, `judge-codex` | `review` | `judge` | No | sends the builder one list from both reviews |
-| Release manager | `release-manager-claude`, `release-manager-codex` | `release` | `manager` | No | merges where the repository allows |
+| Judge | `judge-claude`, `judge-codex` | `review` | `judge-1` | Yes, rarely needed | sends the builder one list from both reviews |
+| Release manager | `release-manager-claude`, `release-manager-codex` | `release` | `manager-1` | Yes, rarely needed | merges where the repository allows |
 
 Each role has one profile per runtime: the `-claude` one for a seat on Claude Code, the `-codex` one for a seat on
 Codex. Both carry the same guidance; they differ only in the model and effort they suggest. A seat keeps its role
 whichever runtime it runs on. The default team has one builder, one QA seat and one review pair. A rig grows the
-builders, QA seats and code reviewers its work needs; the lead, the clerk, the planner, the judge and the release
-manager stay one seat each.
+builders, QA seats and code reviewers its work needs, and rarely needs a second planner, judge or release manager; the
+lead and the clerk stay one seat each.
 
 ## Find a role's seats
 
@@ -39,8 +39,11 @@ edges:
 - a `delegates_to` edge from `orch.lead`, so its stuck rows escalate to the lead;
 - a line for it in `configurations.yaml`, mapping each runtime to the role's profile there, as the role's other seats
   do;
-- for a builder, the `startup/review-pair-builder.md` start file, and for a code reviewer,
-  `startup/review-pair-reviewer.md`.
+- for a builder, the `startup/review-pair-builder.md` start file, for a code reviewer,
+  `startup/review-pair-reviewer.md`, for a planner, `startup/slice-spec.md`, and for a judge,
+  `startup/review-pair-judge.md` and `startup/slice-spec.md`;
+- for a planner or a release manager, a `can_observe` edge from `orch.clerk`, which watches it (a planner's goes in the
+  `orch` pod's own edges, from `clerk`).
 
 Add a QA seat with each builder, so every builder's slice has QA when it needs it. Add code reviewers two at a time,
 one on each runtime, so every review pair can have one of each. One review pair keeps up with about two builders.
@@ -52,8 +55,12 @@ Put the same member in your copy of `rig.yaml` too, so the seat comes back the n
 
 To shrink one, the clerk assigns the seat nothing new, and once it holds no open row
 (`rig queue list --destination <seat> --state pending,in-progress,blocked`), `rig remove <rig> <pod.member>` takes it
-out. Remove the highest-numbered seat in a pod first, keep at least one builder, one QA seat and a reviewer on each
-runtime, and take the member, its edge and its `configurations.yaml` line out of your copies too.
+out. A planner, a judge or a release manager holds rows across slices: wait until it holds none, or move them with
+`rig remove <rig> <pod.member> --fallback <session>` to another seat of its role, which carries on from the record.
+Stop the reminders registered on its session first (`rig watchdog list --json` gives each job's `jobId` and
+`targetSession`; `rig watchdog stop <jobId> --reason "seat removed"`). Remove the highest-numbered seat in a pod first,
+keep at least one builder, one QA seat, a reviewer on each runtime, and one planner, judge and release manager, and
+take the member, its edges and its `configurations.yaml` line out of your copies too.
 
 ## Slices in flight
 
@@ -69,9 +76,9 @@ slice nearer publishing goes before new work on a later one, so each seat's work
 
 ## Which seats a slice holds
 
-The clerk is the only role that assigns seats, by the rules below, so it always knows which seat holds what. The
-planner decides what is built and in what order, and the lead has the last word on it; the clerk decides which seats
-do it. Anything these rules don't settle goes to the lead.
+The clerk is the only role that assigns seats, by the rules below, but for the release manager, which the judge picks,
+so it always knows which seat holds what. The planner decides what is built and in what order, and the lead has the
+last word on it; the clerk decides which seats do it. Anything these rules don't settle goes to the lead.
 
 A seat's **open slices** are the slices it holds an open row on
 (`rig queue list --destination <seat> --state pending,in-progress,blocked`). Where several seats of a role could take
@@ -90,12 +97,19 @@ a slice, the clerk picks the one with the fewest open slices, and the lowest num
   fix or when to rebase and sends it to the clerk. The clerk gives it to the slice's own builder and QA seat, and to
   its own review pair again when the slice's own diff changes. Their slice progress and their memory of it are there;
   only when one of them has been removed does the clerk name another, by the rules above.
-- **Judge and release manager:** every slice's judge is `judge`, and its release manager `manager`. The judge passes
-  the hard or risky slices to the lead (below), and hands the rest to the release manager, which publishes them.
+- **Judge:** the clerk names the slice's judge when it hands the slice on: with more than one, the one with the fewest
+  open rows. The judge passes the hard or risky slices to the lead (below), and hands the rest to a release manager,
+  which publishes them.
+- **Release manager:** the judge, not the clerk, gives each judged slice to the release manager that already holds its
+  mission's other slices, or else to the one with the fewest open rows, so one release manager sees each mission's
+  merge order.
+- **Planner:** the clerk hands each goal to the planner with the fewest open rows, the lowest number between equals.
+  Later work on a mission, such as a re-cut, goes to the planner that cut it, which the mission's progress names
+  ("Planner: <session>").
 
-Every row about a slice names its seats, as the clerk's handoff does: send a slice's rows to its own builder, QA seat
-and reviewers, never to another seat of the same role. A seat closes its row on a slice when the clerk tells it the
-judge, or the lead, has released it.
+Every row about a slice names its seats, as the clerk's handoff does: send a slice's rows to its own builder, QA seat,
+reviewers and judge, and its release manager once the judge has named one, never to another seat of the same role. A
+seat closes its row on a slice when the clerk tells it the judge, or the lead, has released it.
 
 ## While a runtime is out
 
@@ -212,9 +226,9 @@ It keeps its address and gets its start steps again, but remembers nothing of th
 put whatever the next seat would need into the record: the slice progress, the spec or the proof. A seat never
 relaunches itself. While it still holds the next slice, it carries on in the same session.
 
-**The lead, the clerk, the planner, the judge and the release manager are long-lived:** they hold work across slices.
-The clerk relaunches the lead, the planner or the release manager if its seat stays down. Each registers one reminder
-on its own session when it starts, unless `rig watchdog list` already shows it:
+**The lead, the clerk, the planners, the judges and the release managers are long-lived:** they hold work across
+slices. The clerk relaunches the lead, a planner or a release manager if its seat stays down. Each registers one
+reminder on its own session when it starts, unless `rig watchdog list` already shows it:
 
 ```sh
 rig watchdog register --policy context-usage-threshold --target-session <your session> --registered-by <your session> \
@@ -224,7 +238,7 @@ rig watchdog register --policy context-usage-threshold --target-session <your se
 
 When it fires, hand the seat to a fresh successor as OpenRig's `retiring-and-inheriting-a-seat` skill says, rather
 than waiting for compaction. The reminder covers one session, so the successor registers its own. The release manager
-holds a parked row on each pull request it waits on, and the planner one on each goal, and those carry over to a
+holds a parked row on each pull request it waits on, and a planner one on each goal, and those carry over to a
 successor.
 
 ## Worktrees

@@ -29,7 +29,7 @@ Last, submit your startup proof: run the `rig startup-proof submit` command from
 challenge" in your startup text, exactly as given. It tells OpenRig and the lead that you read your start steps. If
 your `rig` commands fail in the sandbox, say so instead.
 
-Then the clerk takes the person's goal, usually delivered as a queue row from the kernel operator, and hands it to the
+Then the clerk takes the person's goal, usually delivered as a queue row from the kernel operator, and hands it to a
 planner, which cuts it into slices. Nobody asks for that goal again. With no goal, the team waits
 for one, and the lead looks for work only when the person asks it to. Everyone else waits for work. The planner, the
 clerk and the lead bring it as queue rows, and an idle seat is fine.
