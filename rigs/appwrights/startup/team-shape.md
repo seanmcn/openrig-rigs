@@ -205,8 +205,8 @@ These replace the rows one seat sends another, and the clerk's assignment, in "W
 - **Code reviewers:** record their verdicts with `rig proof add` as before, and send each verdict and its findings to
   the judge with `judge --commit <sha>`, never to the builder. Neither is ever told the other's findings before
   recording its own.
-- **Judge:** its conversation on a slice shelves until both verdicts for a commit are in, then it sends the builder one
-  list with `builder`. A routine judged slice goes on with `release`, and the dispatcher picks the release manager,
+- **Judge:** the dispatcher holds a commit's first verdict until the other is in and gives the judge both at once;
+  it sends the builder one list with `builder`. A routine judged slice goes on with `release`, and the dispatcher picks the release manager,
   keeping a mission's slices together. A hard or risky slice goes to the lead with `lead`.
 - **Lead:** its answer goes back as a seat request to the role that asked: `judge`, `builder` or `planner`. Work for
   a planner, such as a goal the person gave it, goes as `planner --work <a row of its own>`.
