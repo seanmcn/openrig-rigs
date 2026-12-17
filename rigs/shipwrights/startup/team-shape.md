@@ -406,9 +406,9 @@ the first check" says, but the repositories' CI skips drafts, so a fix round cos
 the release manager marks the draft ready:
 
 - **No CI in the loop.** The builder pushes each commit to the draft before it hands it on, and waits on no CI. QA runs
-  its layers itself, as its guidance says for a slice with no draft, and the builder and the reviewers run the tests
-  the change can reach ("Full suites run on CI" in "One machine, shared"). A review's PASS counts at its commit, and
-  the judge judges without CI.
+  its layers itself, as its guidance says for a slice with no draft. The builder runs the tests the change can reach,
+  and QA and the reviewers read that run rather than repeat it ("One wide run for each commit, the builder's" in "One
+  machine, shared"). A review's PASS counts at its commit, and the judge judges without CI.
 - **CI runs once, when the draft is marked ready.** Once the slice is judged and has passed any check together, the
   release manager publishes the draft and marks it ready, which runs the repository's CI, its full suite, once. It
   waits on that run as "Waiting on CI" says, and tells the person the pull request is ready only once the run is green.
@@ -426,8 +426,8 @@ the release manager marks the draft ready:
 
 With "Review fixes go straight to the reviewers" on, QA and the reviewers each see a slice in one stretch. It is read
 only while "Builders open a draft pull request" is on, since CI on each fix stands in for QA's checks; with "CI runs on
-the draft" off, the reviewers' runs of the tests the fix can reach stand in for them, and CI runs once the draft is
-marked ready.
+the draft" off, the builder's run of the tests the fix can reach, which both reviewers check, stands in for them, and
+CI runs once the draft is marked ready.
 
 1. **Build and QA, until QA passes.** A fix for QA's findings always goes back to QA.
 2. **Then build and review.** A fix for review findings, or for a red CI run once QA has passed, goes straight to both
@@ -558,11 +558,22 @@ Seats often run on one machine, so a fixed port and the machine's capacity are s
   target) and the test files that bear on the change, even where those start a container. Never run its full suite:
   the pull request's CI runs that, and on a shared machine two at once make both time out with a failure that says
   nothing about the change. Where the repository's `AGENTS.md` names its local test commands, those are the ones, and
-  where it names a command that runs the tests a change can reach, such as `make test-changed`, that is how you run
-  the tests that bear on the change; when that command would run everything, run what the `AGENTS.md` says to for that
-  case, or the change's own test files, and leave the rest to CI.
+  where it names a command that runs the tests a change can reach, such as `make test-changed`, that is how the
+  builder runs the tests that bear on the change, as the next item says; when that command would run everything, run
+  what the `AGENTS.md` says to for that case, or the change's own test files, and leave the rest to CI.
   Only for a repository with no CI on its pull requests does QA run the full suite, one run at a time across the rig:
   if another seat's run is going (`docker ps`, or the process list), wait for it rather than starting yours beside it.
+- **One wide run for each commit, the builder's.** The tests a change can reach (the command the repository's
+  `AGENTS.md` names for them, such as `make test-changed`, or else the test files that bear on the change) run once
+  for each commit, by the builder that made it, before it hands the commit on: a fix's commit and a rebased commit as
+  much as the first. The builder keeps that run's log in its work folder ("A runtime can stop mid-turn" in "Fresh seats
+  and long-lived seats"), with the command, the commit, the exit status and the summary line, and names the log in the
+  commit row. QA and the reviewers don't run that command again. Each reads the builder's log and checks that it ran
+  the repository's command at the commit in hand and passed: a log that is missing, at another commit or red is
+  BLOCKING, and goes back to the builder. Each runs the slice's own tests instead: the test files the commit adds or
+  changes, and any test a check or finding of its own needs. In slice 147 the builder, QA and both reviewers each ran
+  `make test-changed` at one commit, 13 to 14 minutes a run under the test lock and about half of the review on Codex,
+  while CI ran the same tests in under 5 minutes.
 - **One test run at a time for each seat, with at most two workers.** A seat, its sub-agents included, starts no test
   run while another of its own is going, and a parallel runner (`pytest -n`, a runner's workers) takes at most two.
   Several runs from one seat at once loaded a shared machine past its cores, and their containers timed out. Where

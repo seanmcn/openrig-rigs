@@ -481,10 +481,20 @@ GUIDANCE_RULES = [
     ("startup/slice-spec.md", "names the assertion that sees that fault", "a contract fault names an assertion that can see it"),
     ("startup/team-shape.md", "the dispatcher hands that row itself on, and may do it before the block", "a refused block on a handed-on row ends the turn"),
     ("release-manager.md", "The dispatcher hands that row itself on to QA", "the release manager leaves its combined check's row unblocked"),
+    # Slice 147, 17 Dec 2026: the builder, QA and both reviewers each ran the tests the change can reach at one commit.
+    ("startup/team-shape.md", "- **One wide run for each commit, the builder's.**", "the tests a change can reach run once a commit, by its builder"),
+    ("builder-backend.md", "Your run of the tests the change can reach is the commit's only one", "the builder keeps that run's log and names it"),
+    ("qa.md", "Don't run that command again", "QA checks the builder's run rather than repeating it"),
+    ("code-reviewer.md", "Don't run that command again, nor let a sub-agent run it", "a reviewer checks the builder's run rather than repeating it"),
+    ("code-reviewer.md", "A log that is missing, at another commit or red is BLOCKING", "a reviewer blocks on a missing or red run"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
 FORBIDDEN_RULES = [
+    # One wide run for each commit, the builder's: QA and the reviewers no longer run the tests the change can reach.
+    ("code-reviewer.md", "run the tests the change can reach, as you always do", "a reviewer checks the builder's run rather than repeating it"),
+    ("code-reviewer.md", "Run your reproducers and the tests that bear on the change", "a reviewer checks the builder's run rather than repeating it"),
+    ("qa.md", "build and lint and the tests that bear on it", "QA checks the builder's run rather than repeating it"),
     # The dispatcher hands a --work row on, so the release manager can't block it after the request.
     ("release-manager.md", "Block that row on `external:dispatch`", "the release manager leaves its combined check's row unblocked"),
     ("release-manager.md", "two or more open pull requests", "a combined check counts ready pull requests, not every open one"),

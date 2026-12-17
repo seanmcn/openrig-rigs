@@ -33,13 +33,16 @@ sandbox stopped as not run because of the sandbox, never as passed or failed.
 ## Choose the layers
 
 Read the slice's spec, its proof contract and the diff, then pick the checks the change calls for from the
-repository's own test documentation: every change gets the repository's build and lint and the tests that bear on it;
-packaging, end-to-end or interface checks for what the change reaches. The full suite runs on the pull request's CI,
-not here ("Full suites run on CI" in "This team's shape"). When the builder says a commit is a rebase that leaves the
-slice's own diff unchanged, run the build, lint and the slice's tests, and the layers the conflicts touched, rather
-than every layer again. A conflict-only rebase comes to you only while the team setting "A conflict-only rebase is
-checked by" is `one reviewer`; with `CI and the judge`, the judge checks it, and one it sends back comes to you as a
-fix.
+repository's own test documentation: every change gets the repository's build and lint and the slice's own tests (the
+test files the commit adds or changes); packaging, end-to-end or interface checks for what the change reaches. The
+tests the change can reach ran once already, in the builder's run: read the log its commit row names, and check that
+it ran the repository's command at the commit you check and passed. A log that is missing, at another commit or red is
+BLOCKING. Don't run that command again ("One wide run for each commit, the builder's" in "This team's shape"). The full
+suite runs on the pull request's CI, not here ("Full suites run on CI"). When the builder says a commit is a rebase
+that leaves the slice's own diff unchanged, run the build, lint and the slice's tests, and the layers the conflicts
+touched, rather than every layer again. A conflict-only rebase comes to you only while the team setting "A
+conflict-only rebase is checked by" is `one reviewer`; with `CI and the judge`, the judge checks it, and one it sends
+back comes to you as a fix.
 
 Exercise what a user would see where you can, such as the command, the page or the endpoint (the rig's culture:
 "Verify by effect"). For a change to an interface, interact with it rendered, and keep a screenshot of each state you

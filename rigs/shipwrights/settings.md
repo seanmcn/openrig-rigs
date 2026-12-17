@@ -73,10 +73,10 @@ default here, or ship your own copy of this file in its place.
 - **CI runs on the draft.** Whether the repositories' CI runs on each push to a draft pull request. Read only while
   "Builders open a draft pull request" is on. When on, as by default, the rules above hold. When off, for repositories
   whose CI skips drafts so a fix round costs no CI, the draft still opens at the first hand-off to QA and takes every
-  later commit, but nothing waits on CI until the release manager marks it ready: QA, the code reviewers and the
-  builder run the tests the change can reach, a review's PASS counts at its commit, and the release manager marks the
-  draft ready once the slice is judged, which runs CI once, and tells the person only once that run is green. "A draft
-  that runs no CI" in "This team's shape" holds the rules.
+  later commit, but nothing waits on CI until the release manager marks it ready: the builder runs the tests the
+  change can reach and QA and the code reviewers check that run, a review's PASS counts at its commit, and the release
+  manager marks the draft ready once the slice is judged, which runs CI once, and tells the person only once that run
+  is green. "A draft that runs no CI" in "This team's shape" holds the rules.
 - **Review fixes go straight to the reviewers.** When on, once QA has passed a commit, a fix for review findings goes
   straight back to both reviewers with no QA, and the judge, once both reviews pass (with green CI, while "CI runs on
   the draft" is on), asks QA for a delta check of only the production code changed since QA's last PASS. Read only
