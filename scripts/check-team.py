@@ -490,10 +490,17 @@ GUIDANCE_RULES = [
     # A builder rebases onto a moved base only when its commit conflicts with it, as the release manager asks.
     ("builder-backend.md", "git merge-tree --write-tree origin/<base> HEAD", "a builder rebases only on a conflict"),
     ("builder-backend.md", "A commit only behind its base goes on as it is", "a builder hands on a commit only behind its base"),
+    # 17 Dec 2026: two builders sat idle at their prompts with their rows in progress for the whole of a test run, so
+    # `rig parked` read them as parked.
+    ("startup/team-shape.md", "- **On a run of your own:**", "a seat's own background run is a wait, blocked on"),
+    ("startup/team-shape.md", "--on external:test-run --wake-after 15m", "the wait on a seat's own run has its gate and wake"),
+    ("builder-backend.md", "block your row on `external:test-run` while it goes", "the builder blocks its row while its wide run goes"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
 FORBIDDEN_RULES = [
+    # A seat no longer waits out its own background run at its prompt with its row in progress.
+    ("startup/team-shape.md", "and wait for it to exit, rather than", "a seat's own background run is a wait, blocked on"),
     # A builder no longer rebases whenever the base has moved, only on a conflict.
     ("builder-backend.md", "rebase onto a moved base", "a builder rebases only on a conflict"),
     ("builder-backend.md", "so the commit that is judged is the one that publishes", "a builder rebases only on a conflict"),

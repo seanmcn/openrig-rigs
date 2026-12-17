@@ -42,7 +42,8 @@ The same goes for "Drafts, CI and review rounds" below, while any of the team se
   rebased one included. Keep its log, with the command, the commit, the exit status and the summary line, in your work
   folder, and name the log in the commit row. QA and the reviewers check it rather than run it again, and a log that
   is missing, at another commit or red comes back as BLOCKING ("One wide run for each commit, the builder's" in "This
-  team's shape").
+  team's shape"). It takes minutes: run it in the background and block your row on `external:test-run` while it goes
+  ("On a run of your own" in "Waits" in "This team's shape").
 - Never restart the installed OpenRig daemon to try your change. It is running this rig.
 - Something you notice outside the spec goes to the lead as one note. It does not go into this change.
 

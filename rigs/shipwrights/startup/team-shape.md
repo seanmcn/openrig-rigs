@@ -594,7 +594,8 @@ Seats often run on one machine, so a fixed port and the machine's capacity are s
     fault stays green whatever the edit does. Run it without an xfail mark or a wrapper that turns a failure into a
     pass, since either reports the fault as expected. Four fault runs in one retrospective proved nothing this way.
   - Run a command that may outlast your tool's foreground limit (Claude Code's is 10 minutes) in the background with
-    its log in a file, and wait for it to exit, rather than letting the limit cut it off.
+    its log in a file, rather than letting the limit cut it off, and end your turn with your row blocked on it ("On a
+    run of your own" in "Waits"), never a loop or a sleep that waits for it.
   - A script that edits code to test it (a mutation or fault run) sets `PYTHONDONTWRITEBYTECODE=1`: an edit of the
     same size within the same second reuses the old bytecode, and the run tests the code you didn't mean to.
   - Give `rig proof add --candidate-sha` the full `git rev-parse` output: it stores a typo unchecked.
@@ -617,6 +618,14 @@ the thing you wait for:
   answer, a decision of the lead's, a slice's release: each has a row that closes when it comes, so wait on that row.
 - **On `external:` only when no row stands for the wait:** CI, a merge, the person, another team:
   `rig queue block <row> --on external:<what> --wake-after <time> --continuation "<what to check when it fires>"`.
+- **On a run of your own:** a test run of yours, or any command you left going in the background, is a wait like
+  the others. Before your turn ends while it runs, block your row on it, with a wake as the backstop:
+  `rig queue block <row> --on external:test-run --wake-after 15m --continuation "read <log>: exit status and summary"`.
+  Your runtime's notice that the command finished wakes you, and a later block or hand-off moves the row on; where the
+  runtime gives no notice, the wake does. If the wake comes first, the run is still going while its log has no exit
+  status: block again. A row left in progress meanwhile reads as parked, since `rig parked` counts a seat idle at its
+  prompt with an open row as stopped, whatever runs in its background: on 17 Dec 2026 two builders each read parked
+  for the whole of their test runs.
 - **A merge names its pull request:** `external:merge:<owner>/<repo>#<number>`, such as `external:merge:acme/api#42`,
   one pull request to a gate. For several, block on the first still open and, when it wakes, on the next. Something
   outside the seats may clear these gates as soon as the pull request merges or closes, with `rig queue resolve`,
