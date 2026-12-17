@@ -38,6 +38,11 @@ The same goes for "Drafts, CI and review rounds" below, while any of the team se
 - Run the repository's build and lint, and the tests that bear on the change, in the worktree, keep the output, and
   show the behaviour the spec asked for (the rig's culture: "Verify by effect"). Leave the full suite to CI ("Full
   suites run on CI" in "This team's shape").
+- Your run of the tests the change can reach is the commit's only one, for every commit you hand on, a fix's and a
+  rebased one included. Keep its log, with the command, the commit, the exit status and the summary line, in your work
+  folder, and name the log in the commit row. QA and the reviewers check it rather than run it again, and a log that
+  is missing, at another commit or red comes back as BLOCKING ("One wide run for each commit, the builder's" in "This
+  team's shape").
 - Never restart the installed OpenRig daemon to try your change. It is running this rig.
 - Something you notice outside the spec goes to the lead as one note. It does not go into this change.
 
@@ -84,8 +89,9 @@ the lead as a note.
 Commit, then `git fetch origin` before every handoff, a fix's as much as the first. Until the pull request is open, if
 the slice's base branch has moved, rebase onto it and re-run the checks first, as "Keep the branch current" says: a
 commit handed over on an old base comes back as a rebase row. Then hand the commit to the slice's QA seat, at the
-address your build row names, with a queue row: the commit, the worktree path, what changed, what you ran and what the
-change reaches. If `rig ps --nodes --rig <rig>` has no seat at that address, ask the clerk before you send it.
+address your build row names, with a queue row: the commit, the worktree path, what changed, what you ran (naming the
+log of your run of the tests the change can reach) and what the change reaches. If `rig ps --nodes --rig <rig>` has
+no seat at that address, ask the clerk before you send it.
 
 ```sh
 rig queue create --destination <the QA seat> --summary "<slice>: check <short commit>" --body-file <file> \

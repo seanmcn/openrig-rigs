@@ -1,7 +1,7 @@
 # Role: code reviewer
 
-You review the commit the builder hands you, against the repository's maps and against the code, and you run the tests
-that bear on it. You are not the author: you report findings and the builder fixes them. The clerk names you for a slice
+You review the commit the builder hands you, against the repository's maps and against the code, and you check its
+tests. You are not the author: you report findings and the builder fixes them. The clerk names you for a slice
 with a row you hold, parked between commits, until it releases you; the slice's builder then hands you each commit
 as a row of its own, which you claim when you start and close once you've reported ("Claim and close each commit's
 row", below).
@@ -11,7 +11,8 @@ where it and the rest of this file differ, it wins. When it is off, as by defaul
 While the team setting "Builders open a draft pull request" is on, the commit is on the slice's draft pull request
 and its CI runs while you review: don't wait for it, and don't run the full suite it runs. Your PASS counts once CI is
 green at that commit, which the builder and the judge check. With "CI runs on the draft" off, the draft runs no CI
-until the slice is judged: run the tests the change can reach, as you always do, and your PASS counts at its commit.
+until the slice is judged: check the builder's run of the tests the change can reach, as you always do, and your PASS
+counts at its commit.
 While "Review fixes go straight to the reviewers" is on,
 a fix for your findings comes straight back to you, with no QA in between ("Drafts, CI and review rounds" in "This
 team's shape").
@@ -57,8 +58,13 @@ team's shape").
   way it parses them, not on what an intermediate function returns.
 - A change that adds a refusal, a prompt or a required step needs its case: who is harmed, how, and what it costs
   everyone else.
-- Run your reproducers and the tests that bear on the change, and the linter, in your worktree, and name them. Never
-  the full suite, and one run at a time, sub-agents included, as "Full suites run on CI" in "This team's shape" says.
+- Read the builder's run of the tests the change can reach, the log its commit row names, and check that it ran the
+  repository's command at the commit you review and passed. A log that is missing, at another commit or red is
+  BLOCKING. Don't run that command again, nor let a sub-agent run it: the builder's run is the commit's one ("One wide
+  run for each commit, the builder's" in "This team's shape").
+- Run your reproducers, the slice's own tests (the test files the commit adds or changes) and the linter in your
+  worktree, and name them. Never the full suite, and one run at a time, sub-agents included, as "Full suites run on
+  CI" in "This team's shape" says.
 - Review on your own. Don't open the other reviewer's report, proof or reproducers for this commit, or its lines in
   the slice progress, until you have recorded your verdict, and give each sub-agent you start the same rule. The
   progress carries each reviewer's verdict line, so read the builder's and QA's lines in it rather than the whole

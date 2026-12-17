@@ -49,7 +49,7 @@ The words these docs use, such as seat, slice and proof, are in the repository's
 | `dev-backend-1` | Claude Code | Builds a backend slice in its own worktree, reviews its own diff and runs the repository's checks. |
 | `dev-frontend-1` | Claude Code | Builds on the backend builder's guidance for slices tagged UI or both: checks them in a real browser and runs impeccable's reviews and detector. |
 | `quality-qa-1`, `quality-qa-2` | Claude Code | One per builder: each runs the checks a slice calls for and records what each one proved. |
-| `review-reviewer-1` | Claude Code | Reviews the handed-off commit with the named review skills, and runs the tests that bear on it. |
+| `review-reviewer-1` | Claude Code | Reviews the handed-off commit with the named review skills, checks the builder's test run, and runs its own reproducers and the slice's own tests. |
 | `review-reviewer-2` | Codex | The same, on the other runtime: the clerk pairs one reviewer from each runtime for each slice, and they review independently. |
 | `review-judge-1` | Claude Code | Judges each slice from the record against the spec and proof contract the lead locked: compares the pair's reviews, settles a disagreement's first fix round, judges each proof item at its commit and sends a routine slice straight to the release manager. Passes the lead the hard or risky slices that [`team-shape.md`](startup/team-shape.md) lists. |
 | `release-manager-1` | Codex | Publishes each judged slice's pull requests with their merge gate, writes each description from the record and keeps it true, watches CI, pushes rebased commits with lease and approves each merged slice for delivery. |
@@ -208,10 +208,10 @@ straight to the reviewers" sends a fix for review findings back to both reviewer
 for a delta check of only the production code changed since QA's last PASS. "Blocking review rounds before the judge
 steps in" has the judge give the builder one direction once that many review rounds have blocked. Turn the first on
 only where your repositories' CI runs on draft pull requests, or turn "CI runs on the draft" off with it where their CI
-skips drafts so that fix rounds cost no CI: the draft still takes every commit, QA, the reviewers and the builder run
-the tests the change can reach, verdicts count without CI, and the release manager marks the draft ready once the slice
-is judged, which runs CI once, and sends a red run back to draft and to the builder. [`team-shape.md`](startup/team-shape.md)
-("Drafts, CI and review rounds") holds the rules.
+skips drafts so that fix rounds cost no CI: the draft still takes every commit, the builder runs the tests the change
+can reach and QA and the reviewers check that run, verdicts count without CI, and the release manager marks the draft
+ready once the slice is judged, which runs CI once, and sends a red run back to draft and to the builder.
+[`team-shape.md`](startup/team-shape.md) ("Drafts, CI and review rounds") holds the rules.
 
 With a draft from the first check on, "A conflict-only rebase is checked by" can also shorten a rebase. By default,
 `one reviewer`, a rebase that changed the slice only where it resolved conflicts goes through QA and one reviewer. Set
