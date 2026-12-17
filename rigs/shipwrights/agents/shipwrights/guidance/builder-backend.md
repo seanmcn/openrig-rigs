@@ -87,8 +87,8 @@ the lead as a note.
 ## Hand it to QA, then to review
 
 Commit, then `git fetch origin` before every handoff, a fix's as much as the first. Until the pull request is open, if
-the slice's base branch has moved, rebase onto it and re-run the checks first, as "Keep the branch current" says: a
-commit handed over on an old base comes back as a rebase row. Then hand the commit to the slice's QA seat, at the
+the slice's base branch has moved and your commit conflicts with it, rebase onto it and re-run the checks first, as
+"Keep the branch current" says. A commit only behind its base goes on as it is. Then hand the commit to the slice's QA seat, at the
 address your build row names, with a queue row: the commit, the worktree path, what changed, what you ran (naming the
 log of your run of the tests the change can reach) and what the change reaches. If `rig ps --nodes --rig <rig>` has
 no seat at that address, ask the clerk before you send it.
@@ -145,8 +145,21 @@ once the judge has judged the slice, the release manager publishes it.
 
 ## Keep the branch current
 
-Before each commit you hand to QA, `git fetch origin`: when the slice's base branch has moved, rebase onto it, resolve
-the conflicts and re-run the checks, so the commit that is judged is the one that publishes. After
+Before each commit you hand on, `git fetch origin`. When the slice's base branch has moved, check whether your commit
+conflicts with it:
+
+```sh
+git merge-tree --write-tree origin/<base> HEAD
+```
+
+A clean result (exit 0) means no rebase: hand the commit on as it is, with no new run of the checks. A branch only
+behind its base still publishes and merges, as "Keep it mergeable" in the release manager's guidance says, and CI on
+the pull request tests it merged with its base. Only a non-zero exit is a conflict: rebase onto the base, resolve the
+conflicts and re-run the checks, the tests the change can reach included, before you hand the rebased commit on.
+Rebase too when the slice needs something the base has gained, such as a change its spec depends on, and say so in
+your row. A rebase onto a base that only moved costs a run of the tests the change can reach and a check of the
+rebased commit, and on a busy base it never ends: on 17 December 2026 one builder rebased a slice twice in half an
+hour with no conflict, re-running those 12-minute tests each time, and the base moved again under each run. After
 the pull request is open (once the release manager marks it ready, when you opened it as a draft), rebase only when
 the clerk sends you a rebase row. A conflict that needs a judgement about someone else's change goes to the lead
 before you hand the rebase on.
@@ -194,7 +207,7 @@ block your row on `external:dispatch` and end your turn. `<seat request command>
 
 - **Your work arrives** from the dispatcher as a hand-off: the clerk's brief for a new slice, a fix or a rebase, QA's or
   a reviewer's findings, or the judge's word. It names no QA seat, reviewer or judge, and you never look one up.
-- **To QA:** do everything "Hand it to QA, then to review" asks before a handoff (fetch, rebase onto a moved base,
+- **To QA:** do everything "Hand it to QA, then to review" asks before a handoff (fetch, rebase onto a base it conflicts with,
   write what changed, what you ran and what the change reaches), then send it to the role:
 
   ```sh

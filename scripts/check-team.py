@@ -487,10 +487,16 @@ GUIDANCE_RULES = [
     ("qa.md", "Don't run that command again", "QA checks the builder's run rather than repeating it"),
     ("code-reviewer.md", "Don't run that command again, nor let a sub-agent run it", "a reviewer checks the builder's run rather than repeating it"),
     ("code-reviewer.md", "A log that is missing, at another commit or red is BLOCKING", "a reviewer blocks on a missing or red run"),
+    # A builder rebases onto a moved base only when its commit conflicts with it, as the release manager asks.
+    ("builder-backend.md", "git merge-tree --write-tree origin/<base> HEAD", "a builder rebases only on a conflict"),
+    ("builder-backend.md", "A commit only behind its base goes on as it is", "a builder hands on a commit only behind its base"),
 ]
 
 # (guidance file, startup/<file> or a doc at the team's root, phrase it must not contain, why)
 FORBIDDEN_RULES = [
+    # A builder no longer rebases whenever the base has moved, only on a conflict.
+    ("builder-backend.md", "rebase onto a moved base", "a builder rebases only on a conflict"),
+    ("builder-backend.md", "so the commit that is judged is the one that publishes", "a builder rebases only on a conflict"),
     # One wide run for each commit, the builder's: QA and the reviewers no longer run the tests the change can reach.
     ("code-reviewer.md", "run the tests the change can reach, as you always do", "a reviewer checks the builder's run rather than repeating it"),
     ("code-reviewer.md", "Run your reproducers and the tests that bear on the change", "a reviewer checks the builder's run rather than repeating it"),
