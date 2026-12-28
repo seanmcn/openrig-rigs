@@ -68,5 +68,7 @@ default here, or ship your own copy of this file in its place.
   assigns every seat a slice holds, as "Which seats a slice holds" says.
 - **Seat request command.** The command a seat runs to send a seat request to the rig's
   seat dispatcher, such as `<seat request command> qa --slice <mission>/<slice> ...`. The
-  rig that provides the dispatcher names it here. It has no default, and is read only while
-  "Seats are dispatched" is on.
+  rig that provides the dispatcher names it here, and its program also takes
+  `flagged <seat>` in place of `request`, for a seat a content filter stopped ("Security
+  advisories and content filters" in "This team's shape"). It has no default, and is read
+  only while "Seats are dispatched" is on.
