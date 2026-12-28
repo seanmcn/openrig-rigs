@@ -183,6 +183,11 @@ gate, `external:ci` or `external:expo`; another row, or the person through the l
 its time from "Waits". Add your "Where I am" note, block, and end your turn: the dispatcher shelves you, and brings the
 conversation back when the gate resolves, the row closes or the wake fires.
 
+While you are shelved on another row that is still open, the dispatcher puts your backstop wake off, by blocking your
+row on it again with the same wake and continuation, so set the wake "Waits" gives and don't lengthen it. Once a day it
+brings you back anyway, saying so. Check that the row you wait on is still being worked: if it is, block again and end
+your turn; if nobody works it, get it moving or tell the lead.
+
 A hand-off the dispatcher makes may say the slice's conversation moved from another seat, and carry a "Where I am" note
 and a transcript of that conversation. That history is your own earlier work on the slice: carry on from it, and don't
 ask anyone to repeat it.
