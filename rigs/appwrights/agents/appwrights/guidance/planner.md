@@ -187,9 +187,10 @@ in "This team's shape". "Long-lived" doesn't apply. `<seat request command>` is 
   (`rig scope mission progress <mission> --section "Where I am" --add "<your seat>: <note>"`), or, before there is a
   mission, only in `--note-file`.
 - **Waits:** park the goal's row as "Hand it on" says, and block your row on a question as "Asking the person" says,
-  then end your turn: the dispatcher shelves you, and gives the conversation back to a planner when that row closes or
-  the wake fires. The clerk hands back your row for a mission, and the lead answers a question, with
-  `planner --work <that row>`.
+  then end your turn: the dispatcher shelves you, and gives the conversation back to a planner when that row closes.
+  Still give the block its 1h wake: while that row is open the dispatcher puts the wake off, as "Dispatched seats"
+  says, and brings you back once a day to check on it. The clerk hands back your row for a mission, and the lead
+  answers a question, with `planner --work <that row>`.
 
 ## Long-lived
 
