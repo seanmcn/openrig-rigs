@@ -107,6 +107,25 @@ rig queue block <the planner's row> --on <that row> --wake-after 1h \
   --continuation "hand on what's ready; hand back to the planner when <mission> is complete"
 ```
 
+### Every slice a merge makes ready
+
+One merge can make several slices ready, and not all in one mission. At each delivery the release manager reports, and
+before your turn ends:
+
+1. Run `rig scope mission graph <mission>` for the delivered slice's own mission first, then for every other mission in
+   flight (`rig scope mission ls`), whichever slice or mission the row that woke you names.
+2. Hand on each slice in those ready sets that you haven't yet, and check for each hold you know of that rested on this
+   delivery.
+3. For a ready slice you don't hand on, say why in its progress, naming the row, pull request or person that ends the
+   hold.
+
+A hold is only as good as its reason now. Each time you would leave a slice waiting for one, check what it waits for
+where that thing lives (the pull request, the row, the machine), not in a note, a spec or an earlier row, which say what
+was true when they were written. When you can't check it, ask the lead.
+
+Something that only part of a slice needs, such as a machine its last tests run on, holds that part and never the
+slice: hand the slice on, with the note in its handoff.
+
 ### Slices ready ahead
 
 Each time you hand a slice on or release a slice's seats, count the slices you could hand on right now, beyond those in
@@ -206,8 +225,9 @@ relaunch row:
 rig seat launch <seat> --fresh --stop --reason "<slice> done"
 ```
 
-After each release, hand on the next ready slice ("Hand it on"): a slice in flight has just left. Then check the slices
-ready ahead ("Slices ready ahead").
+After each release and each delivery, hand on every slice that is now ready, in every mission in flight ("Every slice a
+merge makes ready"), as far as "Slices in flight" and the free builders allow. Then check the slices ready ahead
+("Slices ready ahead").
 
 ## Watch the long-lived seats
 
@@ -280,9 +300,10 @@ value. What changes:
   rig scope slice progress <slice> --mission <mission> --add "Build requested at <time>"
   ```
 
-  Each delivery the release manager reports wakes you: hand on what the mission graph has made ready then.
+  Each delivery the release manager reports wakes you: check every mission in flight and send every slice that is ready,
+  as "Every slice a merge makes ready" says.
 - **The planner's row for a mission,** or a lead's row that stands in for one: with no build or release rows of yours
-  to park it on, park it on the mission itself, and check the mission graph at each delivery and each wake:
+  to park it on, park it on the mission itself, and check the mission graph at each delivery, in whichever mission, and each wake:
   `rig queue block <the planner's row> --on external:mission:<mission> --wake-after 1h --continuation "hand on what's ready; hand back to the planner when <mission> is complete"`.
   Nothing resolves that gate, so its 1h wake is what keeps it in sight. When the mission is complete, hand the
   planner's row back with `planner --work <the planner's row>` rather than to a planner's seat, and block it on
