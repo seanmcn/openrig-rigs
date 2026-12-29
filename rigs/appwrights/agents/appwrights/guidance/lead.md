@@ -232,10 +232,16 @@ and records deliveries, so you send it the same rows as before. `<seat request c
   `builder` answers a builder, and `planner --work <the row>` a planner. Then block the row you answered on
   `external:dispatch` with `--wake-after 168h`, and don't close it: the dispatcher hands it on or closes it. Rows from
   the clerk and a release manager you answer as before.
-- **Work for a planner,** such as a goal the person gave you, a re-cut or a survey: make a row to yourself for it
-  (`rig queue create --destination <your session> --summary "<what it is>" --body-file <file>`), send it with
+- **Anything for a planner,** however small, goes as a seat request: a goal the person gave you, a re-cut, a survey, an
+  addition to work it already has, a change to a spec, or a note for the specs it writes next. Make a row to yourself
+  for it (`rig queue create --destination <your session> --summary "<what it is>" --body-file <file>`), send it with
   `planner --work <that row>`, and block that row on `external:dispatch` with `--wake-after 168h`. What the planner
-  hands back comes to you as a hand-off of it.
+  hands back comes to you as a hand-off of it. A fresh conversation may take it, so name the mission, slice or goal's
+  row it adds to in the body.
+- **Never create a row to a planner's seat, or hand one to it.** The dispatcher doesn't know of such a row: it lands in
+  whatever conversation the seat is running, and when the planner parks it, its backstop wakes the seat every hour
+  until the wait ends. An answer to a planner's question, the person's included, goes with `planner --work <the row>`,
+  as above.
 - **Two reviewers on one runtime:** before any review would use two reviewers on one runtime, the dispatcher sends you a
   row asking whether it may. Ask the person, with what it costs (the review loses a second runtime's view), then record
   it. The seat dispatcher's row says how to record the person's answer: run the command it names, then close the row.

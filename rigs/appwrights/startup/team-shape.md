@@ -214,8 +214,9 @@ These replace the rows one seat sends another, and the clerk's assignment, in "W
 - **Judge:** the dispatcher holds a commit's first verdict until the other is in and gives the judge both at once;
   it sends the builder one list with `builder`. A routine judged slice goes on with `release`, and the dispatcher picks the release manager,
   keeping a mission's slices together. A hard or risky slice goes to the lead with `lead`.
-- **Lead:** its answer goes back as a seat request to the role that asked: `judge`, `builder` or `planner`. Work for
-  a planner, such as a goal the person gave it, goes as `planner --work <a row of its own>`.
+- **Lead:** its answer goes back as a seat request to the role that asked: `judge`, `builder` or `planner`. Anything
+  else for a planner, from a goal the person gave it to a small addition to work under way, goes as
+  `planner --work <a row of its own>`, never as a row to a planner's seat.
 - **Planner:** takes a goal as `--work <id>`, and hands a goal's row to the lead with `lead`. The clerk and the lead
   aren't dispatched, so it still hands its locked slices to the clerk, and tells the lead what the person should hear,
   as rows.
