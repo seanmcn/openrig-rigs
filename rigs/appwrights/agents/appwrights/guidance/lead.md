@@ -240,6 +240,11 @@ and records deliveries, so you send it the same rows as before. `<seat request c
   row asking whether it may. Ask the person, with what it costs (the review loses a second runtime's view), then record
   it. The seat dispatcher's row says how to record the person's answer: run the command it names, then close the row.
   The one-runtime setting isn't read, and the clerk no longer asks you.
+- **A seat a content filter flagged:** tell the dispatcher with its `flagged` command rather than relaunching the seat,
+  as "Security advisories and content filters" in "This team's shape" says. After a second flag on one slice and role, it
+  may send you a row. One asking whether a review may move to the other runtime is a question for the person, as above.
+  One saying no seat can take the step is news for them: the slice waits until a seat of that role runs on the other
+  runtime, or a planner re-cuts it.
 - **A hold** until another pull request merges: name that pull request in your row to the clerk, which sends the
   request at once with `--after-merge`. Any other hold names its row, as "Stop and pause" says.
 - **Stop and pause:** a row on the slice still blocked on `external:dispatch` is closed, not blocked: its seat's "Where
