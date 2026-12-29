@@ -300,6 +300,9 @@ value. What changes:
   sends you no release row, and you relaunch no worker seat. Before any review runs on one runtime, the dispatcher asks
   the person through the lead.
 - **Watch the long-lived seats:** the lead and the release managers. A planner is shelved, and the dispatcher starts it.
+- **A seat a content filter flagged:** when it is a builder, QA seat, code reviewer, judge or planner, tell the
+  dispatcher with its `flagged` command, as "Security advisories and content filters" in "This team's shape" says. Don't
+  relaunch it or move its part of the slice to another seat: the dispatcher does both.
 - **Stopped and paused slices:** send no seat request for one. When the lead tells you the person resumed a paused
   slice, send it to `builder` with its brief and the "Where I am" notes in its progress, and add a "Build requested"
   line.

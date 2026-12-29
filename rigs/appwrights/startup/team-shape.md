@@ -284,6 +284,23 @@ conversation: every turn re-sends it, so each later turn fails within seconds, w
   fresh seat is flagged again on the same slice, the clerk moves that seat's part of the slice to a seat of the same
   role on the other runtime, as a one-runtime pair when it is a reviewer, and tells the lead.
 
+With seats dispatched, a flagged builder, QA seat, code reviewer, judge or planner is the seat dispatcher's to restart,
+since it would otherwise bring the flagged conversation back on another seat. It notices most flags on Codex seats
+itself. When you see one it hasn't acted on within two minutes, or one on a Claude Code seat, the lead or the clerk,
+whichever sees it first, tells it: run the program the team setting "Seat request command" names, with `flagged` in
+place of `request`:
+
+```sh
+<the dispatcher's program> flagged <seat>
+```
+
+Never run `rig seat launch` on that seat, before or after, and don't move its work by hand. The dispatcher drops the
+conversation, starts the seat fresh with its open rows, and adds the line to the slice progress. The slice's next step
+in that role starts from the record, so nobody needs the old conversation. On a second flag on the same slice and role,
+it gives that step to a seat on the other runtime. It asks the person first, through the lead, when that step is a
+review, and tells the lead when no seat of the role runs there. The lead, the clerk and the release managers aren't
+shelved, so a flagged one of those is still relaunched and moved as the rule above says.
+
 ## Taken issues
 
 An issue with an assignee is taken: someone is working on it outside this team, such as the person fixing it on their
